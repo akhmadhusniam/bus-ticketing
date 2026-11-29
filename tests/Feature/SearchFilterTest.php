@@ -23,6 +23,9 @@ class SearchFilterTest extends TestCase
         $this->get($this->searchUrl($fixture, ['min_rating' => '4.50']))
             ->assertOk()
             ->assertSee('Lihat detail')
+            ->assertSee('results-toolbar', false)
+            ->assertSee('Termurah')
+            ->assertSee('seat-progress', false)
             ->assertDontSee('Belum ada perjalanan');
     }
 

@@ -145,11 +145,18 @@
             function stopLoading() {
                 document.body.classList.remove('is-loading');
                 document.body.removeAttribute('aria-busy');
+                document.querySelectorAll('.is-busy').forEach(function (button) {
+                    button.classList.remove('is-busy');
+                });
             }
 
             function init() {
                 document.querySelectorAll('form:not([data-no-loader])').forEach(function (form) {
                     form.addEventListener('submit', function () {
+                        var submit = form.querySelector('[type="submit"]');
+                        if (submit) {
+                            submit.classList.add('is-busy');
+                        }
                         window.setTimeout(startLoading, loaderDelay);
                     });
                 });

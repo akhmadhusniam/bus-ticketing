@@ -111,6 +111,14 @@
             </table>
         </div>
 
+        @if ($booking->status === 'paid')
+            <div class="ticket-section ticket-qr">
+                {!! \App\Support\QrCode::svg($booking->code, 4, 2) !!}
+                <span>{{ $booking->code }}</span>
+                <small class="muted">Tunjukkan QR ini atau kode booking kepada petugas di titik naik.</small>
+            </div>
+        @endif
+
         <div class="ticket-section">
             <h2>Pembayaran</h2>
             <dl class="info-list">

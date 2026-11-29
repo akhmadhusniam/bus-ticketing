@@ -236,6 +236,19 @@
         </div>
     @endif
 
+    @if ($summary['filtered'] > 0)
+        <div class="results-toolbar" aria-label="Urutkan hasil pencarian">
+            <span>Urutkan:</span>
+            @foreach ($sortOptions as $option)
+                <a class="sort-chip {{ $option['value'] === $filters['sort'] ? 'is-active' : '' }}"
+                   href="{{ $queryUrl(['sort' => $option['value']]) }}"
+                   @if ($option['value'] === $filters['sort']) aria-current="true" @endif>
+                    {{ $option['label'] }}
+                </a>
+            @endforeach
+        </div>
+    @endif
+
     <div class="mobile-filter-bar">
         <span class="mobile-filter-count">{{ $summary['filtered'] }} jadwal</span>
         <button type="button" class="mobile-filter-chip" data-filter-open data-filter-focus="sort"
@@ -414,6 +427,20 @@
                         ? $trip->departure_at->copy()->setTimezone($destinationTimezone)->addMinutes($dropping->offset_minutes)->format('H:i')
                         : $arrive->format('H:i');
                     $duration = (int) $trip->duration_minutes;
+                    $seatPercent = (int) $trip->total_seats > 0
+                        ? (int) round(((int) $trip->available_seats / (int) $trip->total_seats) * 100)
+                        : 0;
+                    $tripBadges = [];
+                    if ((int) $trip->base_price === (int) $highlights['min_price']) {
+                        $tripBadges[] = 'Termurah';
+                    }
+                    if ((int) $duration === (int) $highlights['min_duration']) {
+                        $tripBadges[] = 'Tercepat';
+                    }
+                    if ((float) $trip->operator_rating > 0
+                        && (float) $trip->operator_rating === (float) $highlights['max_rating']) {
+                        $tripBadges[] = 'Rating tertinggi';
+                    }
                 @endphp
 
                 <article class="trip-card">
@@ -428,23 +455,36 @@
                             {{ $trip->service_mode === 'shuttle' ? 'Shuttle' : 'Bus' }} &middot;
                             {{ $trip->vehicle_label }} &middot; {{ $trip->layout_name }}
                         </div>
+                        @if ($tripBadges !== [])
+                            <div class="highlight-badges" aria-label="Keunggulan jadwal">
+                                @foreach ($tripBadges as $tripBadge)
+                                    <span class="highlight-badge">{{ $tripBadge }}</span>
+                                @endforeach
+                            </div>
+                        @endif
 
                         <div class="trip-time">
                             {{ $depart->format('H:i') }} <span>&rarr;</span> {{ $arrive->format('H:i') }}
                         </div>
 
-                        <div class="trip-stops">
-                            <div><strong>{{ $boardingTime }}</strong> {{ $boarding?->busStop?->name ?? $origin->name }}</div>
-                            <div><strong>{{ $droppingTime }}</strong> {{ $dropping?->busStop?->name ?? $destination->name }}</div>
-                        </div>
+                        <ol class="stop-timeline">
+                            <li><strong>{{ $boardingTime }}</strong> {{ $boarding?->busStop?->name ?? $origin->name }}</li>
+                            <li><strong>{{ $droppingTime }}</strong> {{ $dropping?->busStop?->name ?? $destination->name }}</li>
+                        </ol>
 
                         <div class="trip-meta">
                             <span>{{ intdiv($duration, 60) }}j {{ $duration % 60 }}m</span>
                             @if ($trip->distance_km)
                                 <span>{{ $trip->distance_km }} km</span>
                             @endif
-                            <span>Kapasitas {{ $trip->total_seats }} kursi &middot; Sisa {{ $trip->available_seats }}</span>
+                            <span>Kapasitas {{ $trip->total_seats }} kursi</span>
                         </div>
+
+                        <div class="seat-progress" role="img"
+                             aria-label="Sisa {{ $trip->available_seats }} dari {{ $trip->total_seats }} kursi">
+                            <span style="width: {{ $seatPercent }}%"></span>
+                        </div>
+                        <span class="seat-progress-label">Sisa {{ $trip->available_seats }} dari {{ $trip->total_seats }} kursi</span>
 
                         <div class="badges">
                             @foreach ((array) $trip->amenities as $amenity)
@@ -471,6 +511,7 @@
                 </article>
             @empty
                 <div class="card empty">
+                    <div class="empty-graphic" aria-hidden="true"></div>
                     @if ($mode === 'shuttle')
                         <h2>Belum ada shuttle</h2>
                         <p>Belum ada shuttle aktif untuk rute dan tanggal ini. Coba tanggal lain atau beralih ke bus.</p>

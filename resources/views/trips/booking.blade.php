@@ -108,6 +108,7 @@
                         <span><i class="dot dot-taken" aria-hidden="true"></i><b class="legend-symbol" aria-hidden="true">×</b> Dikunci/dibooked</span>
                     </div>
                     <p class="seat-map-note muted small">Denah ilustratif; posisi kursi mengikuti konfigurasi armada.</p>
+                    <p class="seat-scroll-hint muted small">Geser denah ke samping untuk melihat semua kursi &rarr;</p>
 
                     @if ($seatCount === 0)
                         <div class="alert" role="status">Semua kursi pada perjalanan ini sudah tidak tersedia.</div>
@@ -132,14 +133,29 @@
                                                     $label = (string) $item['label'];
                                                     $price = (int) $item['price'];
                                                     $checked = in_array($label, old('seats', []), true);
+                                                    $column = (int) $item['col'];
+                                                    $position = 'middle';
+                                                    if ($column === 1 || $column === (int) $seatColumns) {
+                                                        $position = 'window';
+                                                    } elseif ($aisleAfter > 0
+                                                        && in_array($column, [(int) $aisleAfter, (int) $aisleAfter + 1], true)) {
+                                                        $position = 'aisle';
+                                                    }
+                                                    $positionLabel = match ($position) {
+                                                        'window' => 'Jendela',
+                                                        'aisle'  => 'Lorong',
+                                                        default  => 'Tengah',
+                                                    };
                                                     $description = 'Kursi '.$label.', '.$item['state_label']
                                                         .', Rp '.number_format($price, 0, ',', '.')
+                                                        .', '.$positionLabel
                                                         .', baris '.$item['row'].', kolom '.$item['col'];
                                                 @endphp
                                                 <label class="seat seat-{{ $item['selectable'] ? 'available' : 'taken' }} seat-{{ $item['type'] }}"
                                                        data-row="{{ $item['row'] }}" data-col="{{ $item['col'] }}"
                                                        data-deck="{{ $item['deck'] }}" data-type="{{ $item['type'] }}"
-                                                       title="{{ $label }} &middot; {{ $item['state_label'] }} &middot; Rp {{ number_format($price, 0, ',', '.') }}">
+                                                       data-position="{{ $position }}"
+                                                       title="{{ $label }} &middot; {{ $item['state_label'] }} &middot; {{ $positionLabel }} &middot; Rp {{ number_format($price, 0, ',', '.') }}">
                                                     <input type="checkbox" name="seats[]" value="{{ $label }}"
                                                            data-price="{{ $price }}" data-label="{{ $label }}"
                                                            data-status="{{ $item['status'] }}"
@@ -147,6 +163,9 @@
                                                            @checked($checked) @disabled(! $item['selectable'])>
                                                     <span class="seat-symbol" aria-hidden="true">{{ $item['symbol'] }}</span>
                                                     <span class="seat-label" aria-hidden="true">{{ $label }}</span>
+                                                    @if ($position !== 'middle')
+                                                        <span class="seat-tag" aria-hidden="true">{{ $position === 'window' ? 'J' : 'L' }}</span>
+                                                    @endif
                                                 </label>
 
                                                 @if ($aisleAfter > 0 && (int) $item['col'] === $aisleAfter)
@@ -270,6 +289,14 @@
                 </div>
             </aside>
         </div>
+
+        <div class="mobile-checkout-bar" aria-label="Ringkasan pemesanan">
+            <span class="mobile-checkout-copy">
+                <span class="muted small" id="mobile-seat-count">0 kursi dipilih</span>
+                <strong id="mobile-total">Rp {{ number_format($estimate, 0, ',', '.') }}</strong>
+            </span>
+            <button class="btn btn-primary" type="submit" id="mobile-submit" @disabled($seatCount === 0)>Lanjut bayar</button>
+        </div>
     </form>
 </section>
 @endsection
@@ -284,6 +311,9 @@
         const counter = document.getElementById('seat-counter');
         const list = document.getElementById('selected-seats');
         const total = document.getElementById('total-amount');
+        const mobileCount = document.getElementById('mobile-seat-count');
+        const mobileTotal = document.getElementById('mobile-total');
+        const mobileSubmit = document.getElementById('mobile-submit');
         const limit = {{ (int) $limit }};
 
         const money = (value) => 'Rp ' + new Intl.NumberFormat('id-ID').format(value);
@@ -313,7 +343,11 @@
                 });
             }
 
-            total.textContent = money(selected.reduce((sum, box) => sum + Number(box.dataset.price), 0));
+            const amount = selected.reduce((sum, box) => sum + Number(box.dataset.price), 0);
+            total.textContent = money(amount);
+            if (mobileCount) mobileCount.textContent = selected.length + ' kursi dipilih';
+            if (mobileTotal) mobileTotal.textContent = money(amount);
+            if (mobileSubmit) mobileSubmit.disabled = selected.length === 0;
 
             checkboxes.forEach((box) => {
                 const limited = !box.checked && selected.length >= limit;

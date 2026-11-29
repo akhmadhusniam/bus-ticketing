@@ -123,6 +123,7 @@ app/
                         TripDetailController, BookingController, PaymentController,
                         TicketLookupController, RouteLandingController
   Models/               14 model Eloquent + relasi
+  Support/              SeatMap, Schedule, Vehicle, QrCode
   Services/Booking/     SeatLockService (inti booking)
 bootstrap/              app.php, providers.php, cache/
 config/                 konfigurasi Laravel
@@ -146,6 +147,7 @@ setup-localhost.ps1     bantu setup VirtualHost Apache
 - Skema database satu sumber kebenaran: `database/schema.sql`.
 - Kapasitas konsisten: `bus_layouts.total_seats` = jumlah `seat_map.seats` = jumlah `trip_seats` per trip. Switcher Bus/Shuttle menyaring `buses.service_mode`.
 - Identitas armada (`manufacturer`, `vehicle_model`, `model_year`) tampil lewat satu helper `App\Support\Vehicle::label()` di semua halaman.
+- UI/UX: hero + rute cepat + pencarian terakhir, kartu hasil dengan badge/timeline/sisa kursi, seat map dengan penanda jendela/lorong, sticky CTA mobile, timer bayar, dan QR e-tiket lokal.
 - `SeatLockService` mengunci booking dan kursi dengan `lockForUpdate()` saat reserve/confirm/release/cancel/refund.
 - `payments` memiliki `UNIQUE (provider, provider_ref)` untuk idempotensi webhook.
 - Kode booking dibuat dengan retry agar tidak tabrakan.

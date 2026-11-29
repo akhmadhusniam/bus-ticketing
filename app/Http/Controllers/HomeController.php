@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Booking;
 use App\Models\City;
 use App\Models\Operator;
 use App\Models\Route as RouteModel;
@@ -36,6 +37,8 @@ class HomeController extends Controller
                 'operators' => $operators->count(),
                 'routes'    => $activeRoutes->count(),
                 'trips'     => Trip::query()->where('status', 'scheduled')->count(),
+                'rating'    => round((float) ($operators->avg('rating') ?? 0), 1),
+                'bookings'  => Booking::query()->where('status', 'paid')->count(),
             ],
         ]);
     }

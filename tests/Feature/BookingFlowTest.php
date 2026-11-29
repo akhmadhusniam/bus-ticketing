@@ -30,6 +30,8 @@ class BookingFlowTest extends TestCase
             ->assertSee('Kapasitas 4 kursi', false)
             ->assertSee('Bus Uji 4')
             ->assertSee('name="seats[]"', false)
+            ->assertSee('data-position=', false)
+            ->assertSee('mobile-checkout-bar', false)
             ->assertSee('0 dari 4 kursi dipilih', false)
             ->assertSee('Data penumpang')
             ->assertSee('Lanjut ke pembayaran');
@@ -62,6 +64,7 @@ class BookingFlowTest extends TestCase
             ->assertSee('Langkah 4 dari 5', false)
             ->assertSee('Kembali ke pilih kursi')
             ->assertSee('Bus Uji 4')
+            ->assertSee('timer-ring', false)
             ->assertSee('QRIS');
     }
 
@@ -93,6 +96,7 @@ class BookingFlowTest extends TestCase
             ->assertSee($booking->code)
             ->assertSee('Langkah 5 dari 5', false)
             ->assertSee('Bus Uji 4')
+            ->assertSee('QR kode booking', false)
             ->assertSee('Penumpang Satu');
     }
 

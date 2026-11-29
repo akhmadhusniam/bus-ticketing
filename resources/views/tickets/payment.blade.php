@@ -27,7 +27,9 @@
         </div>
         <div class="payment-timer" role="timer" aria-live="polite">
             <span class="muted small">Kursi dikunci selama</span>
-            <strong id="countdown">15:00</strong>
+            <div class="timer-ring" id="timer-ring">
+                <strong id="countdown">15:00</strong>
+            </div>
         </div>
     </div>
 
@@ -54,7 +56,7 @@
                     <h2>Metode pembayaran</h2>
                     <div class="payment-methods">
                         @foreach ($methods as $key => $method)
-                            <label class="payment-method">
+                            <label class="payment-method" data-method="{{ $key }}">
                                 <input type="radio" name="method" value="{{ $key }}"
                                        @checked(old('method', 'qris') === $key)>
                                 <span class="payment-icon">{{ $method['icon'] }}</span>
@@ -70,6 +72,7 @@
                         Bayar Rp {{ number_format($booking->total_amount, 0, ',', '.') }}
                     </button>
                     <p class="muted small">Setelah bayar, e-tiket langsung tersedia dan kursi menjadi milik Anda.</p>
+                    <p class="payment-assurance"><span aria-hidden="true">&#128274;</span> Data pemesan hanya dipakai untuk e-tiket.</p>
                 </div>
             </div>
 
@@ -111,16 +114,22 @@
         const el = document.getElementById('countdown');
         if (!el) return;
 
-        let left = {{ (int) $secondsLeft }};
+        const ring = document.getElementById('timer-ring');
+        const initial = Math.max(1, {{ (int) $secondsLeft }});
+        let left = initial;
         const tick = () => {
             const minutes = Math.floor(left / 60);
             const seconds = left % 60;
             el.textContent = String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+            if (ring) {
+                ring.style.setProperty('--timer-progress', Math.round((left / initial) * 100));
+            }
             if (left > 0) {
                 left--;
                 window.setTimeout(tick, 1000);
             } else {
                 el.textContent = '00:00';
+                if (ring) ring.style.setProperty('--timer-progress', 0);
                 const button = document.querySelector('#payment-form button[type="submit"]');
                 if (button) button.disabled = true;
             }

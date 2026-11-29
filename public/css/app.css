@@ -30,6 +30,7 @@
   --danger: #b91c1c;
   --danger-soft: #fef2f2;
   --focus: rgba(194, 65, 12, .35);
+  --timer-progress: 100;
 
   /* Bentuk & bayangan */
   --radius: 12px;
@@ -918,6 +919,318 @@ body.is-loading .page-skeleton {
 }
 .toast-close:hover { color: var(--text); }
 .toast-close:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- Roadmap UI/UX: fondasi interaksi & tahap 1-4 ---------- */
+.btn { transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+.btn:not(:disabled):hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.btn:not(:disabled):active { transform: translateY(0); }
+.btn.is-busy { position: relative; color: transparent; pointer-events: none; }
+.btn.is-busy::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, .55);
+  border-top-color: var(--brand-contrast);
+  border-radius: 50%;
+  animation: ui-spin .7s linear infinite;
+}
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+
+/* Tahap 1 - landing */
+.hero { position: relative; overflow: hidden; }
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(194, 65, 12, .16) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 55%, transparent);
+  pointer-events: none;
+}
+.hero > .container { position: relative; z-index: 1; }
+.hero-highlights { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; }
+.hero-highlights span {
+  color: var(--brand-strong);
+  font-size: .86rem;
+  font-weight: 700;
+}
+.hero-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.hero-quick-label {
+  color: var(--ink-soft);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.quick-route {
+  padding: 7px 12px;
+  border: 1px solid var(--brand-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .7);
+  color: var(--brand-strong);
+  font-size: .82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.quick-route:hover { background: var(--surface); transform: translateY(-1px); }
+.quick-route span { color: var(--brand); }
+.search-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--brand-line);
+}
+.search-card-head > div { display: flex; flex-direction: column; }
+.search-card-head span { color: var(--muted); font-size: .75rem; font-weight: 700; }
+.search-card-head strong { color: var(--brand-strong); font-size: 1rem; }
+.hero-search .swap.is-swapping { animation: ui-spin .35s ease; }
+.recent-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 14px;
+  color: var(--brand-strong);
+  font-size: .82rem;
+}
+.recent-search[hidden] { display: none; }
+.recent-label { font-weight: 800; }
+.recent-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.recent-chip {
+  padding: 6px 11px;
+  border: 1px solid var(--brand-line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: .8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.recent-chip:hover { border-color: var(--brand); color: var(--brand); }
+.trust-item strong { font-variant-numeric: tabular-nums; }
+.faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .2s ease;
+}
+.faq-answer > p { min-height: 0; overflow: hidden; }
+.faq-item[open] .faq-answer { grid-template-rows: 1fr; }
+
+/* Tahap 2 - hasil pencarian */
+.results-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  position: sticky;
+  top: 76px;
+  z-index: 12;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, .96);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  font-size: .82rem;
+  color: var(--muted);
+}
+.sort-chip {
+  padding: 6px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.sort-chip:hover { border-color: var(--brand); color: var(--brand); }
+.sort-chip.is-active { background: var(--brand); border-color: var(--brand); color: var(--brand-contrast); }
+.trip-card { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.trip-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--brand-line); }
+.trip-side {
+  padding: 14px;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-line);
+  border-radius: 12px;
+}
+.trip-side .price { font-size: 1.5rem; }
+.highlight-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.highlight-badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--brand-soft-strong);
+  color: var(--brand-strong);
+  font-size: .72rem;
+  font-weight: 800;
+}
+.stop-timeline {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0 0 0 14px;
+  border-left: 2px solid var(--brand-line);
+}
+.stop-timeline li { position: relative; padding-bottom: 8px; color: var(--muted); font-size: .88rem; }
+.stop-timeline li:last-child { padding-bottom: 0; }
+.stop-timeline li::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+.stop-timeline strong { color: var(--text); }
+.seat-progress {
+  height: 6px;
+  margin-top: 10px;
+  overflow: hidden;
+  background: var(--surface-alt);
+  border-radius: 999px;
+}
+.seat-progress span { display: block; height: 100%; background: var(--brand); border-radius: inherit; }
+.seat-progress-label { display: block; margin-top: 4px; color: var(--muted); font-size: .75rem; }
+.empty-graphic {
+  position: relative;
+  width: 64px;
+  height: 38px;
+  margin: 0 auto 18px;
+  background: var(--brand-soft);
+  border: 2px solid var(--brand-line);
+  border-radius: 10px;
+}
+.empty-graphic::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 8px;
+  border-bottom: 2px solid var(--brand-line);
+}
+.empty-graphic::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  bottom: -9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-line-strong);
+  box-shadow: 32px 0 0 var(--brand-line-strong);
+}
+
+/* Tahap 3 - booking & pembayaran */
+.seat-scroll-hint { display: none; }
+.seat-tag {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  color: var(--muted-light);
+  font-size: .58rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.seat:has(input:checked) .seat-tag { color: var(--brand-contrast); }
+.seat[data-position="window"] { border-left: 3px solid var(--brand-line-strong); }
+.seat[data-position="aisle"] { border-right: 3px solid var(--brand-line-strong); }
+.mobile-checkout-bar { display: none; }
+.payment-timer { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.payment-timer strong { font-size: 1.1rem; }
+.timer-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: conic-gradient(var(--danger) calc(var(--timer-progress, 100) * 1%), var(--surface-alt) 0);
+}
+.timer-ring::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+}
+.timer-ring strong { position: relative; }
+.payment-method[data-method="qris"] .payment-icon { background: var(--brand-soft); color: var(--brand); }
+.payment-method[data-method="va_bca"] .payment-icon { background: var(--tone-blue-bg); color: var(--tone-blue-ink); }
+.payment-method[data-method="gopay"] .payment-icon { background: var(--tone-purple-bg); color: var(--tone-purple-ink); }
+.payment-assurance {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--success);
+  font-size: .82rem;
+  font-weight: 600;
+}
+
+/* Tahap 4 - e-tiket */
+.ticket-qr {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  padding: 16px;
+  background: var(--surface-warm);
+  border-top: 1px dashed var(--brand-line);
+}
+.ticket-qr svg { width: 132px; height: 132px; image-rendering: pixelated; }
+.ticket-qr span {
+  color: var(--brand-strong);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+.ticket-qr small { color: var(--muted); font-size: .75rem; text-align: center; }
+
+@media (max-width: 860px) {
+  .results-toolbar { display: none; }
+  .trip-side { border-left: 0; border-top: 1px solid var(--brand-line); text-align: left; }
+  .seat-scroll-hint { display: block; }
+  .mobile-checkout-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 19;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, .97);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -8px 24px rgba(15, 23, 42, .12);
+  }
+  .mobile-checkout-copy { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .mobile-checkout-copy strong { color: var(--brand); font-size: 1.05rem; }
+  .mobile-checkout-bar .btn { flex: 0 0 auto; width: auto; min-width: 140px; height: 44px; }
+  .page:has(.mobile-checkout-bar) { padding-bottom: 96px; }
+}
+@media (max-width: 520px) {
+  .hero-highlights { gap: 6px 12px; }
+  .hero-quick-label { flex-basis: 100%; }
+  .search-card-head > span { display: none; }
+  .payment-timer { align-items: flex-start; }
+}
+@media print {
+  .results-toolbar, .mobile-checkout-bar, .recent-search { display: none !important; }
+  .ticket-qr { background: var(--surface); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:not(:disabled):hover, .trip-card:hover, .quick-route:hover { transform: none; }
+  .faq-answer, .toast, .filter-card { transition: none; }
+  .btn.is-busy::after, .skeleton::after { animation: none; }
+}
 
 @media (max-width: 760px) {
   .skeleton-grid { grid-template-columns: 1fr; gap: 12px; }

@@ -41,10 +41,35 @@
             <span class="hero-eyebrow">{{ $isShuttle ? 'Shuttle antar kota' : 'Bus antar kota' }}</span>
             <h1>{{ $isShuttle ? 'Naik shuttle, sampai tepat waktu.' : 'Perjalanan nyaman dimulai di sini.' }}</h1>
             <p class="lead">Bandingkan jadwal, harga, dan fasilitas dalam satu pencarian. Pilih kursi favorit, lalu terima e-tiket tanpa antre.</p>
+            <div class="hero-highlights" aria-label="Keunggulan pencarian">
+                <span>&#10003; Tanpa antre</span>
+                <span>&#10003; Kursi pilihan</span>
+                <span>&#10003; E-tiket instan</span>
+            </div>
+            @if ($popularRoutes->isNotEmpty())
+                <div class="hero-quick">
+                    <span class="hero-quick-label">Rute cepat</span>
+                    @foreach ($popularRoutes->take(3) as $quickRoute)
+                        <button type="button" class="quick-route" data-search-form="cari"
+                                data-origin="{{ $quickRoute->origin_city_id }}"
+                                data-destination="{{ $quickRoute->destination_city_id }}">
+                            {{ $quickRoute->origin->name }} <span aria-hidden="true">&rarr;</span> {{ $quickRoute->destination->name }}
+                        </button>
+                    @endforeach
+                </div>
+            @endif
         </div>
 
         <form id="cari" class="search-card hero-search" method="GET" action="{{ route('search') }}">
             <input type="hidden" name="mode" value="{{ $mode }}">
+
+            <div class="search-card-head">
+                <div>
+                    <span>Cari tiket</span>
+                    <strong>{{ $isShuttle ? 'Shuttle antar kota' : 'Bus antar kota' }}</strong>
+                </div>
+                <span>Gratis biaya pencarian</span>
+            </div>
 
             @if ($errors->any())
                 <div class="alert" role="alert">
@@ -121,6 +146,11 @@
                 <span>Waktu ditampilkan sesuai zona kota setempat ({{ $displayTimezone }}).</span>
             </div>
         </form>
+
+        <div class="recent-search" id="recent-search" data-search-url="{{ route('search') }}" hidden>
+            <span class="recent-label">Pencarian terakhir</span>
+            <div class="recent-list" id="recent-list"></div>
+        </div>
     </div>
 </section>
 
@@ -151,10 +181,10 @@
 
 <section class="trust-band">
     <div class="container trust-grid">
-        <div class="trust-item"><strong>4.8<span>/5</span></strong><span>rata-rata ulasan penumpang</span></div>
-        <div class="trust-item"><strong>{{ $stats['cities'] }}+</strong><span>kota tujuan</span></div>
+        <div class="trust-item"><strong>{{ number_format($stats['rating'], 1) }}<span>/5</span></strong><span>rata-rata ulasan penumpang</span></div>
+        <div class="trust-item"><strong>{{ $stats['routes'] }}</strong><span>rute aktif</span></div>
         <div class="trust-item"><strong>{{ $stats['operators'] }}</strong><span>operator terverifikasi</span></div>
-        <div class="trust-item"><strong>{{ $stats['trips'] }}</strong><span>jadwal siap dipesan</span></div>
+        <div class="trust-item"><strong>{{ $stats['bookings'] }}</strong><span>tiket lunas</span></div>
     </div>
 </section>
 
@@ -277,7 +307,7 @@
             @foreach ($faqs as $faq)
                 <details class="faq-item">
                     <summary>{{ $faq['q'] }}</summary>
-                    <p>{{ $faq['a'] }}</p>
+                    <div class="faq-answer"><p>{{ $faq['a'] }}</p></div>
                 </details>
             @endforeach
         </div>
@@ -291,13 +321,101 @@
         var from = document.getElementById('origin');
         var to = document.getElementById('destination');
         var swap = document.getElementById('swap');
-        if (swap) {
+        if (swap && from && to) {
             swap.addEventListener('click', function () {
                 var current = from.value;
                 from.value = to.value;
                 to.value = current;
+                swap.classList.remove('is-swapping');
+                void swap.offsetWidth;
+                swap.classList.add('is-swapping');
+            });
+            swap.addEventListener('animationend', function () {
+                swap.classList.remove('is-swapping');
             });
         }
+
+        var searchForm = document.getElementById('cari');
+        var recentBox = document.getElementById('recent-search');
+        var recentList = document.getElementById('recent-list');
+        var recentKey = 'tiketku.recentSearches';
+
+        document.querySelectorAll('.quick-route').forEach(function (button) {
+            button.addEventListener('click', function () {
+                if (!from || !to) return;
+                from.value = button.getAttribute('data-origin') || '';
+                to.value = button.getAttribute('data-destination') || '';
+                if (depart && !depart.value) {
+                    depart.focus();
+                } else if (searchForm) {
+                    searchForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        });
+
+        function readRecent() {
+            try {
+                var raw = window.localStorage.getItem(recentKey);
+                var parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed.slice(0, 3) : [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function renderRecent() {
+            if (!recentBox || !recentList) return;
+            var entries = readRecent();
+            recentList.replaceChildren();
+            if (entries.length === 0) {
+                recentBox.hidden = true;
+                return;
+            }
+            recentBox.hidden = false;
+            entries.forEach(function (entry) {
+                var link = document.createElement('a');
+                link.className = 'recent-chip';
+                var params = new URLSearchParams({
+                    origin: String(entry.origin || ''),
+                    destination: String(entry.destination || ''),
+                    date: String(entry.date || ''),
+                    passengers: String(entry.passengers || 1),
+                    mode: String(entry.mode || 'bus')
+                });
+                link.href = (recentBox.getAttribute('data-search-url') || '/cari') + '?' + params.toString();
+                link.textContent = (entry.originName || 'Kota asal') + ' → ' + (entry.destinationName || 'Kota tujuan');
+                link.title = entry.date || '';
+                recentList.appendChild(link);
+            });
+        }
+
+        if (searchForm) {
+            searchForm.addEventListener('submit', function () {
+                if (!from || !to || !depart || !from.value || !to.value || !depart.value) return;
+                var passengers = searchForm.querySelector('[name="passengers"]');
+                var modeInput = searchForm.querySelector('[name="mode"]');
+                var entry = {
+                    origin: from.value,
+                    destination: to.value,
+                    date: depart.value,
+                    passengers: passengers ? passengers.value : '1',
+                    mode: modeInput ? modeInput.value : 'bus',
+                    originName: from.options[from.selectedIndex] ? from.options[from.selectedIndex].text : '',
+                    destinationName: to.options[to.selectedIndex] ? to.options[to.selectedIndex].text : ''
+                };
+                var entries = readRecent().filter(function (item) {
+                    return !(String(item.origin) === entry.origin && String(item.destination) === entry.destination);
+                });
+                entries.unshift(entry);
+                try {
+                    window.localStorage.setItem(recentKey, JSON.stringify(entries.slice(0, 3)));
+                } catch (error) {
+                    /* Penyimpanan pribadi opsional; abaikan bila diblokir. */
+                }
+            });
+        }
+
+        renderRecent();
 
         var depart = document.getElementById('departure-date');
         var back = document.getElementById('return-date');

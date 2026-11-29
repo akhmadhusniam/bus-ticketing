@@ -21,6 +21,7 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 | `app/Http/Controllers/BookingController.php` | Validasi kursi/penumpang/stop, hitung ringkasan, panggil `reserve()`, dan menyiapkan view model denah kursi. |
 | `app/Support/SeatMap.php` | View model denah skematis: grouping dek/baris, lokasi gang, status tekstual, simbol, rentang harga, kapasitas, dan jumlah kursi templat. |
 | `app/Support/Vehicle.php` | Helper tunggal label identitas armada: `Merek Model · Tahun`, atau cukup `vehicle_model` untuk data generik. |
+| `app/Support/QrCode.php` | Generator QR lokal (versi 1-3, level L, mask 0, mode byte) untuk e-tiket tanpa API/library eksternal. |
 | `app/Http/Controllers/PaymentController.php` | Halaman bayar, simulasi `Payment`, konfirmasi kursi. |
 | `app/Http/Controllers/TicketLookupController.php` | Cari tiket dengan kode + email, tampilkan e-tiket. |
 | `app/Http/Controllers/SearchResultsController.php` | Filter moda (`bus`/`shuttle`), operator, waktu, tipe bus, fasilitas, titik naik/turun, rating, sorting. |
@@ -76,6 +77,7 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 - Test memakai `bus_ticketing_test` dan `DatabaseTransactions`.
 - Invariansi kapasitas: `bus_layouts.total_seats` = jumlah `seat_map.seats` = jumlah `trip_seats` per trip (40/24/14 untuk data demo).
 - Identitas armada memakai satu helper `Vehicle::label()`, tampil di pencarian, rute, detail, booking, bayar, dan e-tiket.
+- UI/UX memakai vanilla JS + satu stylesheet; merah hanya untuk danger/countdown, QR e-tiket dibuat lokal oleh `QrCode`.
 - `mode` pada pencarian menyaring `buses.service_mode`; switcher kini bukan sekadar label.
 - `SeatLockService`, rute booking, dan format `seats[]` tidak berubah saat denah/kapasitas diperbarui.
 - `http://localhost/bus-ticketing` adalah alamat kanonik; `http://localhost/` tetap aktif.

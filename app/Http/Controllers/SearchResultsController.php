@@ -216,6 +216,13 @@ class SearchResultsController extends Controller
 
         $summary['filtered'] = $trips->count();
 
+        $sortedTrips = $this->sortTrips($trips, $filters['sort'])->values();
+        $highlights = [
+            'min_price'    => $sortedTrips->min('base_price'),
+            'min_duration' => $sortedTrips->min('duration_minutes'),
+            'max_rating'   => $sortedTrips->max('operator_rating'),
+        ];
+
         return view('search.results', [
             'origin'              => $originCity,
             'destination'         => $destinationCity,
@@ -224,8 +231,9 @@ class SearchResultsController extends Controller
             'returnUrl'           => $returnUrl,
             'mode'                => $mode,
             'passengers'          => (int) $data['passengers'],
-            'trips'               => $this->sortTrips($trips, $filters['sort'])->values(),
+            'trips'               => $sortedTrips,
             'summary'             => $summary,
+            'highlights'          => $highlights,
             'filters'             => $filters,
             'operators'           => $all->pluck('operator_name', 'operator_id')->unique()->sort()->all(),
             'amenities'           => $this->amenityOptions($all),
