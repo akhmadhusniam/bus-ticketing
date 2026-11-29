@@ -22,6 +22,7 @@ class TripDetailController extends Controller
             'stops'          => $trip->route->stops,
             'availableSeats' => $trip->seats->where('status', 'available')->count(),
             'capacity'       => (int) $trip->bus->layout->total_seats,
+            'vehicleLabel'   => $trip->bus->vehicleLabel(),
             'duration'       => (int) $trip->route->duration_minutes,
             'distance'       => $trip->route->distance_km,
             'amenities'      => (array) $trip->bus->amenities,

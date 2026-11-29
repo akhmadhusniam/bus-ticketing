@@ -20,6 +20,7 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 |---|---|
 | `app/Http/Controllers/BookingController.php` | Validasi kursi/penumpang/stop, hitung ringkasan, panggil `reserve()`, dan menyiapkan view model denah kursi. |
 | `app/Support/SeatMap.php` | View model denah skematis: grouping dek/baris, lokasi gang, status tekstual, simbol, rentang harga, kapasitas, dan jumlah kursi templat. |
+| `app/Support/Vehicle.php` | Helper tunggal label identitas armada: `Merek Model · Tahun`, atau cukup `vehicle_model` untuk data generik. |
 | `app/Http/Controllers/PaymentController.php` | Halaman bayar, simulasi `Payment`, konfirmasi kursi. |
 | `app/Http/Controllers/TicketLookupController.php` | Cari tiket dengan kode + email, tampilkan e-tiket. |
 | `app/Http/Controllers/SearchResultsController.php` | Filter moda (`bus`/`shuttle`), operator, waktu, tipe bus, fasilitas, titik naik/turun, rating, sorting. |
@@ -34,7 +35,8 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 |---|---|
 | `database/schema.sql` | Satu sumber kebenaran skema tabel, termasuk `buses.service_mode`. |
 | `database/upgrade-service-mode.sql` | SQL idempoten untuk menambah kolom/index `service_mode` pada DB yang sudah ada (tanpa `migrate`). |
-| `database/seed.sql` | Data demo: layout 40/24/14 kursi, bus + shuttle, trip 1-6, `trip_seats` sesuai kapasitas, dan booking `DEMO2026`. Jadwal trip diperbarui otomatis saat seed diimpor ulang. |
+| `database/upgrade-fleet-model.sql` | SQL idempoten untuk menambah `manufacturer`, `vehicle_model`, dan `model_year` pada `buses` (tanpa `migrate`). |
+| `database/seed.sql` | Data demo: layout 40/24/14 kursi, bus + shuttle dengan identitas generik, trip 1-6, `trip_seats` sesuai kapasitas, dan booking `DEMO2026`. Jadwal trip diperbarui otomatis saat seed diimpor ulang. |
 | `docs/skema-database.md` | Penjelasan hubungan tabel. |
 
 ## Frontend
@@ -73,6 +75,7 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 - Jangan menjalankan `php artisan migrate`.
 - Test memakai `bus_ticketing_test` dan `DatabaseTransactions`.
 - Invariansi kapasitas: `bus_layouts.total_seats` = jumlah `seat_map.seats` = jumlah `trip_seats` per trip (40/24/14 untuk data demo).
+- Identitas armada memakai satu helper `Vehicle::label()`, tampil di pencarian, rute, detail, booking, bayar, dan e-tiket.
 - `mode` pada pencarian menyaring `buses.service_mode`; switcher kini bukan sekadar label.
 - `SeatLockService`, rute booking, dan format `seats[]` tidak berubah saat denah/kapasitas diperbarui.
 - `http://localhost/bus-ticketing` adalah alamat kanonik; `http://localhost/` tetap aktif.

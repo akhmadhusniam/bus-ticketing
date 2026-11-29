@@ -122,6 +122,9 @@ CREATE TABLE buses (
   operator_id   BIGINT UNSIGNED NOT NULL,
   bus_layout_id BIGINT UNSIGNED NOT NULL,
   plate_number  VARCHAR(255) NULL,
+  manufacturer  VARCHAR(80) NULL,                  -- nama generik atau merek armada
+  vehicle_model VARCHAR(120) NULL,                 -- contoh: Bus Seater 40 / Shuttle 14
+  model_year    SMALLINT UNSIGNED NULL,
   bus_type      ENUM('seater','semi_sleeper','sleeper') NOT NULL,
   service_mode  ENUM('bus','shuttle') NOT NULL DEFAULT 'bus',
   amenities     JSON NULL,                       -- ["ac","wifi","toilet","charging"]

@@ -11,6 +11,7 @@ Pastikan MySQL/XAMPP aktif, lalu impor skema dan data awal sekali saja:
 ```powershell
 Get-Content database/schema.sql -Raw | mysql -u root -p
 Get-Content database/upgrade-service-mode.sql -Raw | mysql -u root bus_ticketing
+Get-Content database/upgrade-fleet-model.sql -Raw | mysql -u root bus_ticketing
 Get-Content database/seed.sql -Raw | mysql -u root -p
 ```
 
@@ -94,6 +95,7 @@ PHPUnit memakai database terpisah `bus_ticketing_test` agar data utama tidak ter
 & 'C:\xampp\mysql\bin\mysql.exe' -u root -e "CREATE DATABASE IF NOT EXISTS bus_ticketing_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
 Get-Content database/schema.sql -Raw | & 'C:\xampp\mysql\bin\mysql.exe' -u root bus_ticketing_test
 Get-Content database/upgrade-service-mode.sql -Raw | & 'C:\xampp\mysql\bin\mysql.exe' -u root bus_ticketing_test
+Get-Content database/upgrade-fleet-model.sql -Raw | & 'C:\xampp\mysql\bin\mysql.exe' -u root bus_ticketing_test
 Get-Content database/seed.sql -Raw | & 'C:\xampp\mysql\bin\mysql.exe' -u root bus_ticketing_test
 php artisan test
 php artisan test --filter=SeatExpiryTest
@@ -124,7 +126,7 @@ app/
   Services/Booking/     SeatLockService (inti booking)
 bootstrap/              app.php, providers.php, cache/
 config/                 konfigurasi Laravel
-database/               schema.sql, upgrade-service-mode.sql, seed.sql
+database/               schema.sql, upgrade-service-mode.sql, upgrade-fleet-model.sql, seed.sql
 docs/                   skema-database.md
 public/                 index.php, .htaccess, css/app.css
 resources/              views/, css/
@@ -143,6 +145,7 @@ setup-localhost.ps1     bantu setup VirtualHost Apache
 
 - Skema database satu sumber kebenaran: `database/schema.sql`.
 - Kapasitas konsisten: `bus_layouts.total_seats` = jumlah `seat_map.seats` = jumlah `trip_seats` per trip. Switcher Bus/Shuttle menyaring `buses.service_mode`.
+- Identitas armada (`manufacturer`, `vehicle_model`, `model_year`) tampil lewat satu helper `App\Support\Vehicle::label()` di semua halaman.
 - `SeatLockService` mengunci booking dan kursi dengan `lockForUpdate()` saat reserve/confirm/release/cancel/refund.
 - `payments` memiliki `UNIQUE (provider, provider_ref)` untuk idempotensi webhook.
 - Kode booking dibuat dengan retry agar tidak tabrakan.
@@ -157,10 +160,10 @@ setup-localhost.ps1     bantu setup VirtualHost Apache
 
 Data demo yang bisa dipakai:
 
-- Trip bus bookable: `id=5`, Jakarta → Bandung, **H+1 15:00 WIB**, kapasitas **40 kursi**.
-- Trip shuttle bookable: `id=6`, Jakarta → Bandung, **H+1 17:00 WIB**, kapasitas **14 kursi** (pilih `mode=shuttle`).
+- Trip bus bookable: `id=5`, Jakarta → Bandung, **H+1 15:00 WIB**, kapasitas **40 kursi**, armada `Bus Seater 40`.
+- Trip shuttle bookable: `id=6`, Jakarta → Bandung, **H+1 17:00 WIB**, kapasitas **14 kursi**, armada `Shuttle 14` (pilih `mode=shuttle`).
 - Booking sudah lunas: `DEMO2026` / `pemesan@example.com` (kursi `L1` pada trip 4).
-- Contoh alur: `/trip/5?origin=1&destination=2&date=2026-11-29&passengers=1&mode=bus` (sesuaikan tanggal setelah import seed).
+- Contoh alur: `/trip/5?origin=1&destination=2&date=2026-11-30&passengers=1&mode=bus` (sesuaikan tanggal setelah import seed).
 
 Import ulang `database/seed.sql` kapan saja untuk menggeser jadwal demo ke tanggal depan. Query memakai `ON DUPLICATE KEY UPDATE` pada tabel `trips`, sehingga booking yang sudah ada tidak dihapus.
 

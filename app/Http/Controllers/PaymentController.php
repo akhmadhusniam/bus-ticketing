@@ -57,9 +57,10 @@ class PaymentController extends Controller
         ]);
 
         return view('tickets.payment', [
-            'booking'     => $booking,
-            'methods'     => self::METHODS,
-            'secondsLeft' => max(0, (int) $booking->expires_at->diffInSeconds(now())),
+            'booking'      => $booking,
+            'methods'      => self::METHODS,
+            'vehicleLabel' => $booking->trip->bus->vehicleLabel(),
+            'secondsLeft'  => max(0, (int) $booking->expires_at->diffInSeconds(now())),
             'backUrl'     => route('booking.show', ['trip' => $booking->trip_id] + $this->bookingParams($booking)),
         ]);
     }

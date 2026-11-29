@@ -21,6 +21,7 @@ bookings 1─* payments
 | Waktu | `departure_at` / `arrival_at` disimpan UTC. `cities.timezone` dipakai saat menampilkan. |
 | Kursi | `bus_layouts.seat_map` = templat; `trip_seats` = status nyata per perjalanan (dibuat saat trip dibuat). Invariannya: `total_seats` = jumlah entri `seat_map.seats` = jumlah `trip_seats` per trip. |
 | Moda | `buses.service_mode` (`bus`/`shuttle`) menentukan hasil pencarian. `bus_type` (`seater`/`semi_sleeper`/`sleeper`) tetap dipakai sebagai filter tipe armada. |
+| Identitas armada | `buses.manufacturer`, `vehicle_model`, dan `model_year` bersifat opsional. Label tampil lewat `App\Support\Vehicle::label()`: `Merek Model · Tahun`; untuk demo generik cukup `vehicle_model` (misalnya `Shuttle 14`). |
 | Dobel booking | `unique(trip_id, seat_label)` + `lockForUpdate()` di `SeatLockService::reserve()`. |
 | Kursi tertahan | Status `locked` + `locked_until` (15 menit); command per menit melepas yang kedaluwarsa. |
 | Guest checkout | `bookings.user_id` nullable; kontak disimpan langsung di booking. |

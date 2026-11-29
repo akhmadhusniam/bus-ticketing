@@ -55,6 +55,7 @@ class BookingController extends Controller
             'priceRange'      => $seatMap->priceRange(),
             'capacity'        => $seatMap->capacity(),
             'layoutSeatCount' => $seatMap->seatCount(),
+            'vehicleLabel'    => $trip->bus->vehicleLabel(),
             'seatCount'       => $seatCount,
             'passengerCount'  => $wanted,
             'estimate'        => $available->sortBy('price')->take($wanted)->sum('price'),

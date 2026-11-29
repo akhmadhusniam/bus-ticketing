@@ -70,7 +70,7 @@
     <div class="card ticket-card">
         <div class="ticket-section">
             <h2>{{ $trip->bus->operator->name }}</h2>
-            <p class="muted">{{ $trip->bus->layout->name }} &middot; {{ ucfirst(str_replace('_', ' ', $trip->bus->bus_type)) }}</p>
+            <p class="muted">{{ $vehicleLabel }} &middot; {{ $trip->bus->layout->name }}</p>
 
             <div class="ticket-route">
                 <div>

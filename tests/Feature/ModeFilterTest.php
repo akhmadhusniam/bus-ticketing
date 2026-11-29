@@ -49,6 +49,7 @@ class ModeFilterTest extends TestCase
             'operator_id'   => $baseBus->operator_id,
             'bus_layout_id' => $shuttleLayout->id,
             'plate_number'  => 'B 9999 SHT',
+            'vehicle_model' => 'Shuttle Uji 14',
             'bus_type'      => 'seater',
             'service_mode'  => 'shuttle',
             'amenities'     => [],
@@ -85,12 +86,14 @@ class ModeFilterTest extends TestCase
         $this->get(route('search', $params + ['mode' => 'bus']))
             ->assertOk()
             ->assertSee('Kapasitas 4 kursi', false)
+            ->assertSee('Bus Uji 4')
             ->assertSee('Layout Test 4 kursi')
             ->assertDontSee('Shuttle Test 14 kursi');
 
         $this->get(route('search', $params + ['mode' => 'shuttle']))
             ->assertOk()
             ->assertSee('Kapasitas 14 kursi', false)
+            ->assertSee('Shuttle Uji 14')
             ->assertSee('Shuttle Test 14 kursi')
             ->assertDontSee('Layout Test 4 kursi');
     }

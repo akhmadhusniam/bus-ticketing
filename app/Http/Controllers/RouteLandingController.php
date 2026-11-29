@@ -28,6 +28,9 @@ class RouteLandingController extends Controller
                 'routes.distance_km',
                 'operators.name as operator_name',
                 'buses.bus_type',
+                'buses.manufacturer',
+                'buses.vehicle_model',
+                'buses.model_year',
                 'buses.service_mode',
                 'bus_layouts.total_seats',
             ])

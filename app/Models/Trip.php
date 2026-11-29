@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Vehicle;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -22,7 +23,13 @@ class Trip extends Model
         'departure_at' => 'datetime',
         'arrival_at'   => 'datetime',
         'amenities'    => 'array',
+        'model_year'   => 'integer',
     ];
+
+    public function getVehicleLabelAttribute(): string
+    {
+        return Vehicle::label($this->manufacturer, $this->vehicle_model, $this->model_year);
+    }
 
     public function route(): BelongsTo
     {

@@ -52,6 +52,10 @@
             <span class="muted small">Kapasitas kursi</span>
             <strong>{{ $capacity }} kursi &middot; tersedia {{ $availableSeats }}</strong>
         </div>
+        <div>
+            <span class="muted small">Armada</span>
+            <strong>{{ $vehicleLabel }}</strong>
+        </div>
     </div>
 
     <div class="results-layout detail-layout">

@@ -56,14 +56,27 @@ UPDATE bus_layouts SET name = '2-2 Executive 40 kursi', decks = 1, total_seats =
 UPDATE bus_layouts SET name = '2-1 Sleeper 24 kursi', decks = 2, total_seats = 24, seat_map = '{"rows":6,"cols":2,"aisle_after":1,"seats":[{"label":"L1","row":1,"col":1,"deck":1,"type":"sleeper"},{"label":"L2","row":1,"col":2,"deck":1,"type":"sleeper"},{"label":"L3","row":2,"col":1,"deck":1,"type":"sleeper"},{"label":"L4","row":2,"col":2,"deck":1,"type":"sleeper"},{"label":"L5","row":3,"col":1,"deck":1,"type":"sleeper"},{"label":"L6","row":3,"col":2,"deck":1,"type":"sleeper"},{"label":"L7","row":4,"col":1,"deck":1,"type":"sleeper"},{"label":"L8","row":4,"col":2,"deck":1,"type":"sleeper"},{"label":"L9","row":5,"col":1,"deck":1,"type":"sleeper"},{"label":"L10","row":5,"col":2,"deck":1,"type":"sleeper"},{"label":"L11","row":6,"col":1,"deck":1,"type":"sleeper"},{"label":"L12","row":6,"col":2,"deck":1,"type":"sleeper"},{"label":"U1","row":1,"col":1,"deck":2,"type":"sleeper"},{"label":"U2","row":1,"col":2,"deck":2,"type":"sleeper"},{"label":"U3","row":2,"col":1,"deck":2,"type":"sleeper"},{"label":"U4","row":2,"col":2,"deck":2,"type":"sleeper"},{"label":"U5","row":3,"col":1,"deck":2,"type":"sleeper"},{"label":"U6","row":3,"col":2,"deck":2,"type":"sleeper"},{"label":"U7","row":4,"col":1,"deck":2,"type":"sleeper"},{"label":"U8","row":4,"col":2,"deck":2,"type":"sleeper"},{"label":"U9","row":5,"col":1,"deck":2,"type":"sleeper"},{"label":"U10","row":5,"col":2,"deck":2,"type":"sleeper"},{"label":"U11","row":6,"col":1,"deck":2,"type":"sleeper"},{"label":"U12","row":6,"col":2,"deck":2,"type":"sleeper"}]}', updated_at = NOW() WHERE id = 2;
 UPDATE bus_layouts SET name = 'Shuttle 14 kursi', decks = 1, total_seats = 14, seat_map = '{"rows":4,"cols":4,"aisle_after":2,"seats":[{"label":"1A","row":1,"col":1,"deck":1,"type":"regular"},{"label":"1B","row":1,"col":2,"deck":1,"type":"regular"},{"label":"1C","row":1,"col":3,"deck":1,"type":"regular"},{"label":"1D","row":1,"col":4,"deck":1,"type":"regular"},{"label":"2A","row":2,"col":1,"deck":1,"type":"regular"},{"label":"2B","row":2,"col":2,"deck":1,"type":"regular"},{"label":"2C","row":2,"col":3,"deck":1,"type":"regular"},{"label":"2D","row":2,"col":4,"deck":1,"type":"regular"},{"label":"3A","row":3,"col":1,"deck":1,"type":"regular"},{"label":"3B","row":3,"col":2,"deck":1,"type":"regular"},{"label":"3C","row":3,"col":3,"deck":1,"type":"regular"},{"label":"3D","row":3,"col":4,"deck":1,"type":"regular"},{"label":"4A","row":4,"col":1,"deck":1,"type":"regular"},{"label":"4B","row":4,"col":2,"deck":1,"type":"regular"}]}', updated_at = NOW() WHERE id = 3;
 
-INSERT IGNORE INTO buses (id, operator_id, bus_layout_id, plate_number, bus_type, service_mode, amenities, is_active, created_at, updated_at) VALUES
-  (1, 1, 1, 'B 1111 BAR', 'seater',       'bus',     '["ac","wifi","charging"]', 1, NOW(), NOW()),
-  (2, 2, 1, 'B 2222 DAY', 'seater',       'bus',     '["ac","wifi","toilet"]',   1, NOW(), NOW()),
-  (3, 3, 2, 'B 3333 SJY', 'sleeper',      'bus',     '["ac","charging","blanket"]', 1, NOW(), NOW()),
-  (4, 1, 2, 'B 4444 BAR', 'semi_sleeper', 'bus',     '["ac","wifi","blanket"]',  1, NOW(), NOW()),
-  (5, 1, 3, 'B 5555 SHY', 'seater',       'shuttle', '["ac","wifi","charging"]', 1, NOW(), NOW());
+INSERT IGNORE INTO buses (id, operator_id, bus_layout_id, plate_number, manufacturer, vehicle_model, model_year, bus_type, service_mode, amenities, is_active, created_at, updated_at) VALUES
+  (1, 1, 1, 'B 1111 BAR', NULL, 'Bus Seater 40',       NULL, 'seater',       'bus',     '["ac","wifi","charging"]', 1, NOW(), NOW()),
+  (2, 2, 1, 'B 2222 DAY', NULL, 'Bus Seater 40',       NULL, 'seater',       'bus',     '["ac","wifi","toilet"]',   1, NOW(), NOW()),
+  (3, 3, 2, 'B 3333 SJY', NULL, 'Bus Sleeper 24',      NULL, 'sleeper',      'bus',     '["ac","charging","blanket"]', 1, NOW(), NOW()),
+  (4, 1, 2, 'B 4444 BAR', NULL, 'Bus Semi Sleeper 24', NULL, 'semi_sleeper', 'bus',     '["ac","wifi","blanket"]',  1, NOW(), NOW()),
+  (5, 1, 3, 'B 5555 SHY', NULL, 'Shuttle 14',          NULL, 'seater',       'shuttle', '["ac","wifi","charging"]', 1, NOW(), NOW());
 
 UPDATE buses SET service_mode = CASE id WHEN 5 THEN 'shuttle' ELSE 'bus' END WHERE id BETWEEN 1 AND 5;
+
+-- Identitas armada generik: aman diimpor ulang karena memakai CASE per id.
+UPDATE buses
+SET manufacturer = NULL,
+    vehicle_model = CASE id
+        WHEN 1 THEN 'Bus Seater 40'
+        WHEN 2 THEN 'Bus Seater 40'
+        WHEN 3 THEN 'Bus Sleeper 24'
+        WHEN 4 THEN 'Bus Semi Sleeper 24'
+        WHEN 5 THEN 'Shuttle 14'
+    END,
+    model_year = NULL
+WHERE id BETWEEN 1 AND 5;
 
 INSERT IGNORE INTO routes (id, operator_id, origin_city_id, destination_city_id, distance_km, duration_minutes, is_active, created_at, updated_at) VALUES
   (1, 1, 1, 2, 150, 180, 1, NOW(), NOW()),

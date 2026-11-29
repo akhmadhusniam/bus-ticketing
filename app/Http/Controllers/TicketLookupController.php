@@ -77,9 +77,10 @@ class TicketLookupController extends Controller
         $timezone = $trip->route->origin?->timezone ?: env('APP_DISPLAY_TIMEZONE', 'Asia/Jakarta');
 
         return view('tickets.show', [
-            'booking'   => $booking,
-            'payment'   => $payment,
-            'searchUrl' => route('search', [
+            'booking'      => $booking,
+            'payment'      => $payment,
+            'vehicleLabel' => $trip->bus->vehicleLabel(),
+            'searchUrl'    => route('search', [
                 'origin'      => $trip->route->origin_city_id,
                 'destination' => $trip->route->destination_city_id,
                 'date'        => $trip->departure_at->copy()->setTimezone($timezone)->toDateString(),

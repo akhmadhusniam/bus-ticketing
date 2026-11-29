@@ -78,6 +78,7 @@
                     <h2>Ringkasan pesanan</h2>
                     <dl class="info-list">
                         <dt>Operator</dt><dd>{{ $trip->bus->operator->name }}</dd>
+                        <dt>Armada</dt><dd>{{ $vehicleLabel }}</dd>
                         <dt>Rute</dt><dd>{{ $trip->route->origin->name }} &rarr; {{ $trip->route->destination->name }}</dd>
                         <dt>Berangkat</dt><dd>{{ $depart->translatedFormat('D, d M Y · H:i') }}</dd>
                         <dt>Naik di</dt><dd>{{ $booking->boardingStop->name }}</dd>

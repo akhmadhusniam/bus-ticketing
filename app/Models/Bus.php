@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Vehicle;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -11,6 +12,9 @@ class Bus extends Model
         'operator_id',
         'bus_layout_id',
         'plate_number',
+        'manufacturer',
+        'vehicle_model',
+        'model_year',
         'bus_type',
         'service_mode',
         'amenities',
@@ -18,9 +22,15 @@ class Bus extends Model
     ];
 
     protected $casts = [
-        'amenities' => 'array',
-        'is_active' => 'boolean',
+        'amenities'  => 'array',
+        'is_active'  => 'boolean',
+        'model_year' => 'integer',
     ];
+
+    public function vehicleLabel(): string
+    {
+        return Vehicle::label($this->manufacturer, $this->vehicle_model, $this->model_year);
+    }
 
     public function operator(): BelongsTo
     {

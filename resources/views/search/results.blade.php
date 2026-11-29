@@ -426,7 +426,7 @@
                         </div>
                         <div class="muted small">
                             {{ $trip->service_mode === 'shuttle' ? 'Shuttle' : 'Bus' }} &middot;
-                            {{ $trip->layout_name }} &middot; {{ ucfirst(str_replace('_', ' ', $trip->bus_type)) }}
+                            {{ $trip->vehicle_label }} &middot; {{ $trip->layout_name }}
                         </div>
 
                         <div class="trip-time">

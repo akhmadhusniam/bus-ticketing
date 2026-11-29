@@ -72,6 +72,7 @@
                             {{ $trip->operator_name }}
                             <span class="badge">{{ $trip->service_mode === 'shuttle' ? 'Shuttle' : 'Bus' }}</span>
                         </div>
+                        <div class="muted small">{{ $trip->vehicle_label }}</div>
                         <div class="muted small">{{ $depart->translatedFormat('D, d M Y') }}</div>
                         <div class="trip-time">{{ $depart->format('H:i') }} <span>&rarr;</span> {{ $arrive->format('H:i') }}</div>
                         <div class="trip-meta">

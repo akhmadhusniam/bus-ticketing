@@ -35,6 +35,7 @@ class TicketLookupTest extends TestCase
             ->assertSee($booking->code)
             ->assertSee('Langkah 5 dari 5', false)
             ->assertSee('Lihat jadwal serupa')
+            ->assertSee('Bus Uji 4')
             ->assertSee('Penumpang Satu')
             ->assertSee('1A')
             ->assertSee('Lunas');

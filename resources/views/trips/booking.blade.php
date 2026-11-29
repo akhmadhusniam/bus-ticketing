@@ -50,6 +50,10 @@
             <strong>{{ $seatCount }} kursi</strong>
         </div>
         <div>
+            <span class="muted small">Armada</span>
+            <strong>{{ $vehicleLabel }}</strong>
+        </div>
+        <div>
             <span class="muted small">Layout</span>
             <strong>{{ $trip->bus->layout->name }}</strong>
         </div>
