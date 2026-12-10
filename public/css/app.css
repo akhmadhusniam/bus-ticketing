@@ -1801,3 +1801,9 @@ a:hover { text-decoration-color: var(--signal); text-decoration-thickness: 3px; 
 .admin-filter .field { flex: 1 1 220px; }
 .admin-scroll { overflow-x: auto; }
 .page .card + .card, .page .card + .ticket-actions { margin-top: 20px; }
+.admin-scroll .table select, .admin-scroll .table input[type="number"] { height: 40px; padding: 0 10px; font-size: .95rem; color: var(--text); border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.admin-scroll .table select { min-width: 220px; }
+.admin-scroll .table input[type="number"] { width: 110px; }
+.admin-fieldset { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; }
+.admin-fieldset legend { padding: 0 6px; font-weight: 600; font-size: .85rem; }
+form.card > .check { margin-bottom: 14px; }

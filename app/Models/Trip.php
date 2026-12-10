@@ -38,6 +38,12 @@ class Trip extends Model
             ->setTimezone($this->route->origin?->timezone ?: env('APP_DISPLAY_TIMEZONE', 'Asia/Jakarta'));
     }
 
+    /** Jadwal yang belum berangkat dan tidak dibatalkan. */
+    public function scopeUpcoming($query)
+    {
+        return $query->where('status', '!=', 'cancelled')->where('departure_at', '>', now());
+    }
+
     public function route(): BelongsTo
     {
         return $this->belongsTo(Route::class);

@@ -6,7 +6,7 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 
 | Langkah | URL | Controller | View |
 |---|---|---|---|
-| Beranda / pencarian | `/`, `/cari` | `HomeController`, `SearchController` | `home.blade.php`, `search/results.blade.php` |
+| Beranda / pencarian | `/`, `/cari` | `HomeController`, `SearchResultsController` | `home.blade.php`, `search/results.blade.php` |
 | Detail perjalanan | `/trip/{trip}` | `TripDetailController` | `trips/show.blade.php` |
 | Pilih kursi & penumpang | `/booking/{trip}` | `BookingController` | `trips/booking.blade.php` |
 | Pembayaran simulasi | `/pembayaran/{code}` | `PaymentController` | `tickets/payment.blade.php` |
@@ -15,6 +15,7 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 | Masuk / daftar / keluar | `/masuk`, `/daftar`, `/keluar` | `AuthController` | `auth/login.blade.php`, `auth/register.blade.php` |
 | Tiket saya (riwayat akun) | `/akun/tiket` | `AccountController` | `account/bookings.blade.php` |
 | Halaman rute (SEO) | `/rute/{origin}/{destination}` | `RouteLandingController` | `routes/landing.blade.php` |
+| Panel admin (khusus `super_admin`) | `/admin`, `/admin/pemesanan`, `/admin/jadwal`, `/admin/rute`, `/admin/armada` | `Admin\DashboardController`, `Admin\BookingController`, `Admin\TripController`, `Admin\RouteController`, `Admin\BusController` | `admin/*` |
 
 ## Backend penting
 

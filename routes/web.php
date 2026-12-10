@@ -59,6 +59,16 @@ Route::middleware(['auth', EnsureAdmin::class])->prefix('admin')->name('admin.')
     Route::get('/jadwal/baru', [Admin\TripController::class, 'create'])->name('trips.create');
     Route::post('/jadwal', [Admin\TripController::class, 'store'])->name('trips.store');
     Route::post('/jadwal/{trip}/batal', [Admin\TripController::class, 'cancel'])->name('trips.cancel');
+    Route::get('/rute', [Admin\RouteController::class, 'index'])->name('routes.index');
+    Route::get('/rute/baru', [Admin\RouteController::class, 'create'])->name('routes.create');
+    Route::post('/rute', [Admin\RouteController::class, 'store'])->name('routes.store');
+    Route::get('/rute/{route}/ubah', [Admin\RouteController::class, 'edit'])->name('routes.edit');
+    Route::put('/rute/{route}', [Admin\RouteController::class, 'update'])->name('routes.update');
+    Route::get('/armada', [Admin\BusController::class, 'index'])->name('buses.index');
+    Route::get('/armada/baru', [Admin\BusController::class, 'create'])->name('buses.create');
+    Route::post('/armada', [Admin\BusController::class, 'store'])->name('buses.store');
+    Route::get('/armada/{bus}/ubah', [Admin\BusController::class, 'edit'])->name('buses.edit');
+    Route::put('/armada/{bus}', [Admin\BusController::class, 'update'])->name('buses.update');
 });
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');

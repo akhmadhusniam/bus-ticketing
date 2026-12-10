@@ -65,6 +65,14 @@ CACHE_STORE=file
 
 **Jangan** menjalankan `php artisan migrate`. Tabel `sessions`, `cache`, dan `jobs` bawaan Laravel tidak dipakai.
 
+## Panel admin
+
+Buka `/admin` dengan akun ber-role `super_admin` untuk mengelola pemesanan, jadwal, rute (termasuk titik naik/turun), dan armada. Operator, kota, terminal, dan layout kursi masih diisi lewat `seed.sql`. Belum ada form untuk mengangkat admin, jadi ubah role lewat database:
+
+```powershell
+& 'C:\xampp\mysql\bin\mysql.exe' -u root bus_ticketing -e "UPDATE users SET role='super_admin' WHERE email='email@anda.com'"
+```
+
 ## Penjadwalan pelepasan kursi
 
 `routes/console.php` mendaftarkan:
@@ -112,6 +120,7 @@ php artisan test --filter=SeatExpiryTest
 | `tests/Feature/TripDetailTest.php` | Detail trip dan halaman 404. |
 | `tests/Feature/TicketLookupTest.php` | Cek tiket dengan kode + email. |
 | `tests/Feature/AccountTest.php` | Daftar/masuk, Tiket Saya, isolasi booking per akun. |
+| `tests/Feature/AdminTest.php` | Akses admin, batal/refund pemesanan, buat & batalkan jadwal, kelola rute (titik naik/turun) & armada. |
 | `tests/Feature/LandingPageTest.php`, `RouteLandingTest.php` | Beranda dan halaman rute/SEO. |
 
 ## Peta folder

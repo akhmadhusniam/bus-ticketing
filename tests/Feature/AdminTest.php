@@ -2,6 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\Bus;
+use App\Models\BusLayout;
+use App\Models\Route;
 use App\Models\Trip;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -91,5 +94,89 @@ class AdminTest extends TestCase
         $this->post(route('admin.bookings.cancel', $booking));
         $this->post(route('admin.trips.cancel', $fixture['trip']))->assertSessionHasNoErrors();
         $this->assertSame('cancelled', $fixture['trip']->fresh()->status);
+    }
+
+    public function test_admin_menambah_dan_mengubah_armada(): void
+    {
+        $bus = $this->makeTrip()['trip']->bus;
+        $fields = [
+            'operator_id'   => $bus->operator_id,
+            'bus_layout_id' => $bus->bus_layout_id,
+            'bus_type'      => 'semi_sleeper',
+            'service_mode'  => 'shuttle',
+            'amenities'     => ['ac', 'wifi'],
+            'is_active'     => '1',
+        ];
+
+        $this->actingAs($this->admin());
+        $this->get(route('admin.buses.index'))->assertOk()->assertSee($bus->plate_number);
+        $this->get(route('admin.buses.create'))->assertOk();
+
+        $this->post(route('admin.buses.store'), $fields + ['plate_number' => 'B 9999 UJI'])
+            ->assertRedirect(route('admin.buses.index'));
+        $created = Bus::where('plate_number', 'B 9999 UJI')->firstOrFail();
+        $this->assertSame(['ac', 'wifi'], $created->amenities);
+        $this->assertSame('shuttle', $created->service_mode);
+
+        $this->post(route('admin.buses.store'), $fields + ['plate_number' => 'B 9999 UJI'])
+            ->assertSessionHasErrors('plate_number');
+
+        // Armada dengan jadwal mendatang tidak boleh ganti layout, tapi boleh dinonaktifkan.
+        $this->get(route('admin.buses.edit', $bus))->assertOk()->assertSee('tidak bisa diubah dulu');
+        $otherLayout = BusLayout::create(['name' => 'Layout lain', 'decks' => 1, 'total_seats' => 1, 'seat_map' => ['seats' => [['label' => '1A']]]]);
+        $this->put(route('admin.buses.update', $bus), ['bus_layout_id' => $otherLayout->id, 'plate_number' => $bus->plate_number] + $fields)
+            ->assertSessionHasErrors('bus_layout_id');
+        $this->assertSame($bus->bus_layout_id, $bus->fresh()->bus_layout_id);
+
+        $this->put(route('admin.buses.update', $bus), ['plate_number' => $bus->plate_number, 'is_active' => null] + $fields)
+            ->assertRedirect(route('admin.buses.index'));
+        $this->assertFalse($bus->fresh()->is_active);
+    }
+
+    public function test_admin_membuat_dan_mengubah_rute_dengan_titik(): void
+    {
+        $fixture = $this->makeTrip();
+        $route = $fixture['trip']->route;
+        $fields = [
+            'operator_id'         => $route->operator_id,
+            'origin_city_id'      => $route->origin_city_id,
+            'destination_city_id' => $route->destination_city_id,
+            'duration_minutes'    => 180,
+            'is_active'           => '1',
+        ];
+        $stops = [
+            ['bus_stop_id' => $fixture['boarding']->id, 'offset_minutes' => 0, 'is_boarding' => '1'],
+            ['bus_stop_id' => '', 'offset_minutes' => ''],
+            ['bus_stop_id' => $fixture['dropping']->id, 'offset_minutes' => 170, 'is_dropping' => '1'],
+        ];
+
+        $this->actingAs($this->admin());
+        $this->get(route('admin.routes.index'))->assertOk();
+        $this->get(route('admin.routes.create'))->assertOk();
+
+        $this->post(route('admin.routes.store'), $fields + ['stops' => $stops])->assertRedirect(route('admin.routes.index'));
+        $created = Route::latest('id')->firstOrFail();
+        $this->assertNotSame($route->id, $created->id);
+        $this->assertSame([[1, 0, true, false], [2, 170, false, true]], $created->stops->map(
+            fn ($stop) => [$stop->stop_order, $stop->offset_minutes, $stop->is_boarding, $stop->is_dropping]
+        )->all());
+
+        // Titik terbalik (mulai di kota tujuan) ditolak.
+        $this->post(route('admin.routes.store'), $fields + ['stops' => array_reverse($stops)])->assertSessionHasErrors('stops');
+        // Menit melebihi durasi ditolak.
+        $this->post(route('admin.routes.store'), ['duration_minutes' => 100] + $fields + ['stops' => $stops])->assertSessionHasErrors('stops');
+
+        // Rute yang sudah punya jadwal: kota terkunci, titik terkunci selama ada pemesanan aktif.
+        $this->get(route('admin.routes.edit', $route))->assertOk()->assertSee($fixture['boarding']->name);
+        $this->put(route('admin.routes.update', $route), ['origin_city_id' => $created->destination_city_id, 'destination_city_id' => $created->origin_city_id] + $fields + ['stops' => $stops])
+            ->assertSessionHasErrors('operator_id');
+
+        $booking = $this->makeBookingWithLockedSeat($fixture, expired: false);
+        $this->put(route('admin.routes.update', $route), $fields + ['stops' => $stops])->assertSessionHasErrors('stops');
+
+        $booking->update(['status' => 'cancelled']);
+        $this->put(route('admin.routes.update', $route), $fields + ['stops' => $stops])->assertRedirect(route('admin.routes.index'));
+        $this->assertSame(180, $route->fresh()->duration_minutes);
+        $this->assertSame(170, $route->stops()->get()->last()->offset_minutes);
     }
 }

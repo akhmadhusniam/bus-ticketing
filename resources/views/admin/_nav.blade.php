@@ -2,6 +2,8 @@
     <a class="chip" href="{{ route('admin.dashboard') }}" @if (request()->routeIs('admin.dashboard')) aria-current="page" @endif>Ringkasan</a>
     <a class="chip" href="{{ route('admin.bookings.index') }}" @if (request()->routeIs('admin.bookings.*')) aria-current="page" @endif>Pemesanan</a>
     <a class="chip" href="{{ route('admin.trips.index') }}" @if (request()->routeIs('admin.trips.*')) aria-current="page" @endif>Jadwal</a>
+    <a class="chip" href="{{ route('admin.routes.index') }}" @if (request()->routeIs('admin.routes.*')) aria-current="page" @endif>Rute</a>
+    <a class="chip" href="{{ route('admin.buses.index') }}" @if (request()->routeIs('admin.buses.*')) aria-current="page" @endif>Armada</a>
 </nav>
 
 @if (session('status'))
