@@ -60,7 +60,7 @@ class PaymentController extends Controller
             'booking'      => $booking,
             'methods'      => self::METHODS,
             'vehicleLabel' => $booking->trip->bus->vehicleLabel(),
-            'secondsLeft'  => max(0, (int) $booking->expires_at->diffInSeconds(now())),
+            'secondsLeft'  => max(0, (int) now()->diffInSeconds($booking->expires_at)), // Carbon 3: diff bertanda, urutan penting
             'backUrl'     => route('booking.show', ['trip' => $booking->trip_id] + $this->bookingParams($booking)),
         ]);
     }

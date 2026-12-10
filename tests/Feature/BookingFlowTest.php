@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Booking;
 use App\Models\Payment;
 use App\Models\TripSeat;
+use App\Services\Booking\SeatLockService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\Concerns\MakesBusFixtures;
 use Tests\TestCase;
@@ -65,7 +66,9 @@ class BookingFlowTest extends TestCase
             ->assertSee('Kembali ke pilih kursi')
             ->assertSee('Bus Uji 4')
             ->assertSee('timer-ring', false)
-            ->assertSee('QRIS');
+            ->assertSee('QRIS')
+            // Regresi Carbon 3: sisa waktu harus positif, bukan 0.
+            ->assertViewHas('secondsLeft', fn (int $seconds) => $seconds > 0 && $seconds <= SeatLockService::LOCK_MINUTES * 60);
     }
 
     public function test_pembayaran_simulasi_menyelesaikan_booking_dan_menampilkan_etiket(): void
