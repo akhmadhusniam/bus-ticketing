@@ -110,4 +110,37 @@ class SeatMapTest extends TestCase
 
         $this->assertSame(2, SeatMap::from($layout, collect())->aisleAfter());
     }
+    public function test_fixtures_and_aisle_seats_get_grid_positions(): void
+    {
+        $layout = ['decks' => 1, 'total_seats' => 3, 'seat_map' => [
+            'cols' => 3, 'aisle_after' => 1,
+            'seats' => [
+                ['label' => '1', 'row' => 1, 'col' => 1],
+                ['label' => '2', 'row' => 1, 'col' => 1, 'aisle' => true],
+                ['label' => '3', 'row' => 1, 'col' => 3],
+            ],
+            'fixtures' => [['kind' => 'driver', 'row' => 0, 'col' => 3], ['kind' => 'door', 'row' => 0, 'col' => 1]],
+        ]];
+
+        $map = SeatMap::from($layout, collect());
+        $rows = $map->decks()[0]['rows'];
+
+        $this->assertSame(2, $map->gridRows());
+        $this->assertSame('repeat(1, minmax(44px, 58px)) minmax(44px, 58px) repeat(2, minmax(44px, 58px))', $map->gridTracks());
+        $this->assertSame(['door', 'driver'], array_column($rows[0]['items'], 'kind'));
+        $this->assertSame([], $rows[0]['seats']);
+        $this->assertSame([1, 4], array_column($rows[0]['items'], 'grid_col'));
+        $this->assertSame([[2, 1, 'window'], [2, 2, 'aisle'], [2, 4, 'window']], array_map(
+            fn ($seat) => [$seat['grid_row'], $seat['grid_col'], $seat['position']],
+            $rows[1]['seats'],
+        ));
+        $this->assertSame(3, $map->seatCount());
+    }
+
+    public function test_aisle_track_is_narrow_without_aisle_seats(): void
+    {
+        $map = SeatMap::from(['seat_map' => ['cols' => 4, 'aisle_after' => 2]], collect());
+
+        $this->assertSame('repeat(2, minmax(44px, 58px)) 22px repeat(2, minmax(44px, 58px))', $map->gridTracks());
+    }
 }

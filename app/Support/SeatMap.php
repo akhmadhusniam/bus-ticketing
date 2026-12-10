@@ -53,28 +53,54 @@ class SeatMap
         return (int) ceil($columns / 2);
     }
 
+    /** CSS grid-template-columns: kolom kursi + satu jalur lorong (lebar penuh bila ada kursi di lorong). */
+    public function gridTracks(): string
+    {
+        $seat = 'minmax(44px, 58px)';
+        $columns = $this->columns();
+        $aisleAfter = $this->aisleAfter();
+
+        if ($aisleAfter === 0) {
+            return 'repeat('.$columns.', '.$seat.')';
+        }
+
+        $aisle = $this->meta()->contains('aisle', true) ? $seat : '22px';
+
+        return 'repeat('.$aisleAfter.', '.$seat.') '.$aisle.' repeat('.($columns - $aisleAfter).', '.$seat.')';
+    }
+
+    /** Jumlah baris grid, sama untuk semua dek agar dek atas & bawah sejajar. */
+    public function gridRows(): int
+    {
+        return max(1, (int) $this->placed()->max('grid_row'));
+    }
+
     /**
+     * Setiap baris memuat "items" (kursi + perabot seperti sopir/pintu, urut kolom)
+     * dan "seats" (hanya kursi).
+     *
      * @return array<int, array{
      *     number: int,
      *     label: string,
-     *     rows: array<int, array{number: int, seats: array<int, array<string, mixed>>}>
+     *     rows: array<int, array{number: int, items: array<int, array<string, mixed>>, seats: array<int, array<string, mixed>>}>
      * }>
      */
     public function decks(): array
     {
-        return $this->decorated()
+        return $this->placed()
             ->groupBy('deck')
             ->sortKeys(SORT_NATURAL)
-            ->map(function (Collection $seats, $deck) {
+            ->map(function (Collection $items, $deck) {
                 return [
                     'number' => (int) $deck,
                     'label'  => $this->deckLabel((int) $deck),
-                    'rows'   => $seats
+                    'rows'   => $items
                         ->groupBy('row')
                         ->sortKeys(SORT_NATURAL)
                         ->map(fn (Collection $row) => [
                             'number' => (int) $row->first()['row'],
-                            'seats'  => $row->sortBy('col')->values()->all(),
+                            'items'  => $row->sortBy('grid_col')->values()->all(),
+                            'seats'  => $row->where('kind', 'seat')->sortBy('col')->values()->all(),
                         ])
                         ->values()
                         ->all(),
@@ -82,6 +108,47 @@ class SeatMap
             })
             ->values()
             ->all();
+    }
+
+    private function placed(): Collection
+    {
+        $items = $this->decorated()->concat($this->fixtures());
+        $firstRow = (int) $items->min('row');
+        $aisleAfter = $this->aisleAfter();
+
+        return $items->map(fn (array $item) => array_merge($item, [
+            'grid_row' => $item['row'] - $firstRow + 1,
+            'grid_col' => $aisleAfter > 0 && $item['aisle']
+                ? $aisleAfter + 1
+                : $item['col'] + ($aisleAfter > 0 && $item['col'] > $aisleAfter ? 1 : 0),
+        ]));
+    }
+
+    private function fixtures(): Collection
+    {
+        return collect((array) data_get($this->layout, 'seat_map.fixtures', []))
+            ->map(fn ($fixture) => [
+                'kind'  => (string) ($fixture['kind'] ?? 'fixture'),
+                'row'   => (int) ($fixture['row'] ?? 0),
+                'col'   => (int) ($fixture['col'] ?? 1),
+                'deck'  => (int) ($fixture['deck'] ?? 1),
+                'aisle' => (bool) ($fixture['aisle'] ?? false),
+            ]);
+    }
+
+    private function position(array $item): string
+    {
+        $aisleAfter = $this->aisleAfter();
+
+        if ($item['aisle']) {
+            return 'aisle';
+        }
+
+        if ($item['col'] === 1 || $item['col'] === $this->columns()) {
+            return 'window';
+        }
+
+        return $aisleAfter > 0 && in_array($item['col'], [$aisleAfter, $aisleAfter + 1], true) ? 'aisle' : 'middle';
     }
 
     /** @return array{min: int, max: int}|null */
@@ -119,6 +186,7 @@ class SeatMap
                 'state_label' => $this->stateLabel($status),
                 'symbol'      => $status === 'available' ? '○' : '×',
                 'price'       => (int) ($seat?->price ?? 0),
+                'position'    => $this->position($item),
             ]);
         });
     }
@@ -134,6 +202,8 @@ class SeatMap
                 'col'   => (int) ($seat['col'] ?? 1),
                 'deck'  => (int) ($seat['deck'] ?? 1),
                 'type'  => (string) ($seat['type'] ?? 'regular'),
+                'kind'  => 'seat',
+                'aisle' => (bool) ($seat['aisle'] ?? false),
             ]);
         }
 
@@ -145,6 +215,8 @@ class SeatMap
             'col'   => ($index % $columns) + 1,
             'deck'  => (int) $seat->deck,
             'type'  => 'regular',
+            'kind'  => 'seat',
+            'aisle' => false,
         ]);
     }
 

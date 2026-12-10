@@ -50,8 +50,6 @@ class BookingController extends Controller
             'boardingStops'   => $stops->where('is_boarding', true)->values(),
             'droppingStops'   => $stops->where('is_dropping', true)->values(),
             'seatMap'         => $seatMap,
-            'seatColumns'     => $seatMap->columns(),
-            'aisleAfter'      => $seatMap->aisleAfter(),
             'priceRange'      => $seatMap->priceRange(),
             'capacity'        => $seatMap->capacity(),
             'layoutSeatCount' => $seatMap->seatCount(),

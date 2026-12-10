@@ -47,20 +47,22 @@ UPDATE operators SET rating = CASE id WHEN 1 THEN 4.70 WHEN 2 THEN 4.40 WHEN 3 T
 WHERE id IN (1, 2, 3);
 
 INSERT IGNORE INTO bus_layouts (id, name, decks, total_seats, seat_map, created_at, updated_at) VALUES
-  (1, '2-2 Executive 40 kursi', 1, 40, '{"rows":10,"cols":4,"aisle_after":2,"seats":[{"label":"1A","row":1,"col":1,"deck":1,"type":"regular"},{"label":"1B","row":1,"col":2,"deck":1,"type":"regular"},{"label":"1C","row":1,"col":3,"deck":1,"type":"regular"},{"label":"1D","row":1,"col":4,"deck":1,"type":"regular"},{"label":"2A","row":2,"col":1,"deck":1,"type":"regular"},{"label":"2B","row":2,"col":2,"deck":1,"type":"regular"},{"label":"2C","row":2,"col":3,"deck":1,"type":"regular"},{"label":"2D","row":2,"col":4,"deck":1,"type":"regular"},{"label":"3A","row":3,"col":1,"deck":1,"type":"regular"},{"label":"3B","row":3,"col":2,"deck":1,"type":"regular"},{"label":"3C","row":3,"col":3,"deck":1,"type":"regular"},{"label":"3D","row":3,"col":4,"deck":1,"type":"regular"},{"label":"4A","row":4,"col":1,"deck":1,"type":"regular"},{"label":"4B","row":4,"col":2,"deck":1,"type":"regular"},{"label":"4C","row":4,"col":3,"deck":1,"type":"regular"},{"label":"4D","row":4,"col":4,"deck":1,"type":"regular"},{"label":"5A","row":5,"col":1,"deck":1,"type":"regular"},{"label":"5B","row":5,"col":2,"deck":1,"type":"regular"},{"label":"5C","row":5,"col":3,"deck":1,"type":"regular"},{"label":"5D","row":5,"col":4,"deck":1,"type":"regular"},{"label":"6A","row":6,"col":1,"deck":1,"type":"regular"},{"label":"6B","row":6,"col":2,"deck":1,"type":"regular"},{"label":"6C","row":6,"col":3,"deck":1,"type":"regular"},{"label":"6D","row":6,"col":4,"deck":1,"type":"regular"},{"label":"7A","row":7,"col":1,"deck":1,"type":"regular"},{"label":"7B","row":7,"col":2,"deck":1,"type":"regular"},{"label":"7C","row":7,"col":3,"deck":1,"type":"regular"},{"label":"7D","row":7,"col":4,"deck":1,"type":"regular"},{"label":"8A","row":8,"col":1,"deck":1,"type":"regular"},{"label":"8B","row":8,"col":2,"deck":1,"type":"regular"},{"label":"8C","row":8,"col":3,"deck":1,"type":"regular"},{"label":"8D","row":8,"col":4,"deck":1,"type":"regular"},{"label":"9A","row":9,"col":1,"deck":1,"type":"regular"},{"label":"9B","row":9,"col":2,"deck":1,"type":"regular"},{"label":"9C","row":9,"col":3,"deck":1,"type":"regular"},{"label":"9D","row":9,"col":4,"deck":1,"type":"regular"},{"label":"10A","row":10,"col":1,"deck":1,"type":"regular"},{"label":"10B","row":10,"col":2,"deck":1,"type":"regular"},{"label":"10C","row":10,"col":3,"deck":1,"type":"regular"},{"label":"10D","row":10,"col":4,"deck":1,"type":"regular"}]}', NOW(), NOW()),
-  (2, '2-1 Sleeper 24 kursi', 2, 24, '{"rows":6,"cols":2,"aisle_after":1,"seats":[{"label":"L1","row":1,"col":1,"deck":1,"type":"sleeper"},{"label":"L2","row":1,"col":2,"deck":1,"type":"sleeper"},{"label":"L3","row":2,"col":1,"deck":1,"type":"sleeper"},{"label":"L4","row":2,"col":2,"deck":1,"type":"sleeper"},{"label":"L5","row":3,"col":1,"deck":1,"type":"sleeper"},{"label":"L6","row":3,"col":2,"deck":1,"type":"sleeper"},{"label":"L7","row":4,"col":1,"deck":1,"type":"sleeper"},{"label":"L8","row":4,"col":2,"deck":1,"type":"sleeper"},{"label":"L9","row":5,"col":1,"deck":1,"type":"sleeper"},{"label":"L10","row":5,"col":2,"deck":1,"type":"sleeper"},{"label":"L11","row":6,"col":1,"deck":1,"type":"sleeper"},{"label":"L12","row":6,"col":2,"deck":1,"type":"sleeper"},{"label":"U1","row":1,"col":1,"deck":2,"type":"sleeper"},{"label":"U2","row":1,"col":2,"deck":2,"type":"sleeper"},{"label":"U3","row":2,"col":1,"deck":2,"type":"sleeper"},{"label":"U4","row":2,"col":2,"deck":2,"type":"sleeper"},{"label":"U5","row":3,"col":1,"deck":2,"type":"sleeper"},{"label":"U6","row":3,"col":2,"deck":2,"type":"sleeper"},{"label":"U7","row":4,"col":1,"deck":2,"type":"sleeper"},{"label":"U8","row":4,"col":2,"deck":2,"type":"sleeper"},{"label":"U9","row":5,"col":1,"deck":2,"type":"sleeper"},{"label":"U10","row":5,"col":2,"deck":2,"type":"sleeper"},{"label":"U11","row":6,"col":1,"deck":2,"type":"sleeper"},{"label":"U12","row":6,"col":2,"deck":2,"type":"sleeper"}]}', NOW(), NOW()),
-  (3, 'Shuttle 14 kursi', 1, 14, '{"rows":4,"cols":4,"aisle_after":2,"seats":[{"label":"1A","row":1,"col":1,"deck":1,"type":"regular"},{"label":"1B","row":1,"col":2,"deck":1,"type":"regular"},{"label":"1C","row":1,"col":3,"deck":1,"type":"regular"},{"label":"1D","row":1,"col":4,"deck":1,"type":"regular"},{"label":"2A","row":2,"col":1,"deck":1,"type":"regular"},{"label":"2B","row":2,"col":2,"deck":1,"type":"regular"},{"label":"2C","row":2,"col":3,"deck":1,"type":"regular"},{"label":"2D","row":2,"col":4,"deck":1,"type":"regular"},{"label":"3A","row":3,"col":1,"deck":1,"type":"regular"},{"label":"3B","row":3,"col":2,"deck":1,"type":"regular"},{"label":"3C","row":3,"col":3,"deck":1,"type":"regular"},{"label":"3D","row":3,"col":4,"deck":1,"type":"regular"},{"label":"4A","row":4,"col":1,"deck":1,"type":"regular"},{"label":"4B","row":4,"col":2,"deck":1,"type":"regular"}]}', NOW(), NOW());
+  (1, '2-2 Executive 40 kursi', 1, 40, '{"rows":10,"cols":4,"aisle_after":2,"seats":[{"label":"1A","row":1,"col":1,"deck":1,"type":"regular"},{"label":"1B","row":1,"col":2,"deck":1,"type":"regular"},{"label":"1C","row":1,"col":3,"deck":1,"type":"regular"},{"label":"1D","row":1,"col":4,"deck":1,"type":"regular"},{"label":"2A","row":2,"col":1,"deck":1,"type":"regular"},{"label":"2B","row":2,"col":2,"deck":1,"type":"regular"},{"label":"2C","row":2,"col":3,"deck":1,"type":"regular"},{"label":"2D","row":2,"col":4,"deck":1,"type":"regular"},{"label":"3A","row":3,"col":1,"deck":1,"type":"regular"},{"label":"3B","row":3,"col":2,"deck":1,"type":"regular"},{"label":"3C","row":3,"col":3,"deck":1,"type":"regular"},{"label":"3D","row":3,"col":4,"deck":1,"type":"regular"},{"label":"4A","row":4,"col":1,"deck":1,"type":"regular"},{"label":"4B","row":4,"col":2,"deck":1,"type":"regular"},{"label":"4C","row":4,"col":3,"deck":1,"type":"regular"},{"label":"4D","row":4,"col":4,"deck":1,"type":"regular"},{"label":"5A","row":5,"col":1,"deck":1,"type":"regular"},{"label":"5B","row":5,"col":2,"deck":1,"type":"regular"},{"label":"5C","row":5,"col":3,"deck":1,"type":"regular"},{"label":"5D","row":5,"col":4,"deck":1,"type":"regular"},{"label":"6A","row":6,"col":1,"deck":1,"type":"regular"},{"label":"6B","row":6,"col":2,"deck":1,"type":"regular"},{"label":"6C","row":6,"col":3,"deck":1,"type":"regular"},{"label":"6D","row":6,"col":4,"deck":1,"type":"regular"},{"label":"7A","row":7,"col":1,"deck":1,"type":"regular"},{"label":"7B","row":7,"col":2,"deck":1,"type":"regular"},{"label":"7C","row":7,"col":3,"deck":1,"type":"regular"},{"label":"7D","row":7,"col":4,"deck":1,"type":"regular"},{"label":"8A","row":8,"col":1,"deck":1,"type":"regular"},{"label":"8B","row":8,"col":2,"deck":1,"type":"regular"},{"label":"8C","row":8,"col":3,"deck":1,"type":"regular"},{"label":"8D","row":8,"col":4,"deck":1,"type":"regular"},{"label":"9A","row":9,"col":1,"deck":1,"type":"regular"},{"label":"9B","row":9,"col":2,"deck":1,"type":"regular"},{"label":"9C","row":9,"col":3,"deck":1,"type":"regular"},{"label":"9D","row":9,"col":4,"deck":1,"type":"regular"},{"label":"10A","row":10,"col":1,"deck":1,"type":"regular"},{"label":"10B","row":10,"col":2,"deck":1,"type":"regular"},{"label":"10C","row":10,"col":3,"deck":1,"type":"regular"},{"label":"10D","row":10,"col":4,"deck":1,"type":"regular"}],"fixtures":[{"kind":"door","row":0,"col":1,"deck":1},{"kind":"driver","row":0,"col":4,"deck":1}]}', NOW(), NOW()),
+  (2, 'Sleeper 1-1 bertingkat 24 kabin', 2, 24, '{"rows":6,"cols":2,"aisle_after":1,"deck_labels":{"1":"Kabin bawah","2":"Kabin atas"},"seats":[{"label":"L1","row":1,"col":1,"deck":1,"type":"sleeper"},{"label":"L2","row":1,"col":2,"deck":1,"type":"sleeper"},{"label":"L3","row":2,"col":1,"deck":1,"type":"sleeper"},{"label":"L4","row":2,"col":2,"deck":1,"type":"sleeper"},{"label":"L5","row":3,"col":1,"deck":1,"type":"sleeper"},{"label":"L6","row":3,"col":2,"deck":1,"type":"sleeper"},{"label":"L7","row":4,"col":1,"deck":1,"type":"sleeper"},{"label":"L8","row":4,"col":2,"deck":1,"type":"sleeper"},{"label":"L9","row":5,"col":1,"deck":1,"type":"sleeper"},{"label":"L10","row":5,"col":2,"deck":1,"type":"sleeper"},{"label":"L11","row":6,"col":1,"deck":1,"type":"sleeper"},{"label":"L12","row":6,"col":2,"deck":1,"type":"sleeper"},{"label":"U1","row":1,"col":1,"deck":2,"type":"sleeper"},{"label":"U2","row":1,"col":2,"deck":2,"type":"sleeper"},{"label":"U3","row":2,"col":1,"deck":2,"type":"sleeper"},{"label":"U4","row":2,"col":2,"deck":2,"type":"sleeper"},{"label":"U5","row":3,"col":1,"deck":2,"type":"sleeper"},{"label":"U6","row":3,"col":2,"deck":2,"type":"sleeper"},{"label":"U7","row":4,"col":1,"deck":2,"type":"sleeper"},{"label":"U8","row":4,"col":2,"deck":2,"type":"sleeper"},{"label":"U9","row":5,"col":1,"deck":2,"type":"sleeper"},{"label":"U10","row":5,"col":2,"deck":2,"type":"sleeper"},{"label":"U11","row":6,"col":1,"deck":2,"type":"sleeper"},{"label":"U12","row":6,"col":2,"deck":2,"type":"sleeper"}],"fixtures":[{"kind":"door","row":0,"col":1,"deck":1},{"kind":"driver","row":0,"col":2,"deck":1}]}', NOW(), NOW()),
+  (3, 'Shuttle van 14 kursi', 1, 14, '{"rows":5,"cols":3,"aisle_after":1,"seats":[{"label":"1","row":1,"col":1,"deck":1,"type":"regular"},{"label":"2","row":1,"col":2,"deck":1,"type":"regular"},{"label":"3","row":2,"col":2,"deck":1,"type":"regular"},{"label":"4","row":2,"col":3,"deck":1,"type":"regular"},{"label":"5","row":3,"col":1,"deck":1,"type":"regular"},{"label":"6","row":3,"col":2,"deck":1,"type":"regular"},{"label":"7","row":3,"col":3,"deck":1,"type":"regular"},{"label":"8","row":4,"col":1,"deck":1,"type":"regular"},{"label":"9","row":4,"col":2,"deck":1,"type":"regular"},{"label":"10","row":4,"col":3,"deck":1,"type":"regular"},{"label":"11","row":5,"col":1,"deck":1,"type":"regular"},{"label":"12","row":5,"col":1,"deck":1,"type":"regular","aisle":true},{"label":"13","row":5,"col":2,"deck":1,"type":"regular"},{"label":"14","row":5,"col":3,"deck":1,"type":"regular"}],"fixtures":[{"kind":"driver","row":1,"col":3,"deck":1},{"kind":"door","row":2,"col":1,"deck":1}]}', NOW(), NOW()),
+  (4, '2-1 Semi Sleeper 24 kursi', 1, 24, '{"rows":8,"cols":3,"aisle_after":2,"seats":[{"label":"1A","row":1,"col":1,"deck":1,"type":"semi_sleeper"},{"label":"1B","row":1,"col":2,"deck":1,"type":"semi_sleeper"},{"label":"1C","row":1,"col":3,"deck":1,"type":"semi_sleeper"},{"label":"2A","row":2,"col":1,"deck":1,"type":"semi_sleeper"},{"label":"2B","row":2,"col":2,"deck":1,"type":"semi_sleeper"},{"label":"2C","row":2,"col":3,"deck":1,"type":"semi_sleeper"},{"label":"3A","row":3,"col":1,"deck":1,"type":"semi_sleeper"},{"label":"3B","row":3,"col":2,"deck":1,"type":"semi_sleeper"},{"label":"3C","row":3,"col":3,"deck":1,"type":"semi_sleeper"},{"label":"4A","row":4,"col":1,"deck":1,"type":"semi_sleeper"},{"label":"4B","row":4,"col":2,"deck":1,"type":"semi_sleeper"},{"label":"4C","row":4,"col":3,"deck":1,"type":"semi_sleeper"},{"label":"5A","row":5,"col":1,"deck":1,"type":"semi_sleeper"},{"label":"5B","row":5,"col":2,"deck":1,"type":"semi_sleeper"},{"label":"5C","row":5,"col":3,"deck":1,"type":"semi_sleeper"},{"label":"6A","row":6,"col":1,"deck":1,"type":"semi_sleeper"},{"label":"6B","row":6,"col":2,"deck":1,"type":"semi_sleeper"},{"label":"6C","row":6,"col":3,"deck":1,"type":"semi_sleeper"},{"label":"7A","row":7,"col":1,"deck":1,"type":"semi_sleeper"},{"label":"7B","row":7,"col":2,"deck":1,"type":"semi_sleeper"},{"label":"7C","row":7,"col":3,"deck":1,"type":"semi_sleeper"},{"label":"8A","row":8,"col":1,"deck":1,"type":"semi_sleeper"},{"label":"8B","row":8,"col":2,"deck":1,"type":"semi_sleeper"},{"label":"8C","row":8,"col":3,"deck":1,"type":"semi_sleeper"}],"fixtures":[{"kind":"door","row":0,"col":1,"deck":1},{"kind":"driver","row":0,"col":3,"deck":1}]}', NOW(), NOW());
 
 -- Setiap import menyelaraskan kapasitas dengan daftar kursi pada templat.
-UPDATE bus_layouts SET name = '2-2 Executive 40 kursi', decks = 1, total_seats = 40, seat_map = '{"rows":10,"cols":4,"aisle_after":2,"seats":[{"label":"1A","row":1,"col":1,"deck":1,"type":"regular"},{"label":"1B","row":1,"col":2,"deck":1,"type":"regular"},{"label":"1C","row":1,"col":3,"deck":1,"type":"regular"},{"label":"1D","row":1,"col":4,"deck":1,"type":"regular"},{"label":"2A","row":2,"col":1,"deck":1,"type":"regular"},{"label":"2B","row":2,"col":2,"deck":1,"type":"regular"},{"label":"2C","row":2,"col":3,"deck":1,"type":"regular"},{"label":"2D","row":2,"col":4,"deck":1,"type":"regular"},{"label":"3A","row":3,"col":1,"deck":1,"type":"regular"},{"label":"3B","row":3,"col":2,"deck":1,"type":"regular"},{"label":"3C","row":3,"col":3,"deck":1,"type":"regular"},{"label":"3D","row":3,"col":4,"deck":1,"type":"regular"},{"label":"4A","row":4,"col":1,"deck":1,"type":"regular"},{"label":"4B","row":4,"col":2,"deck":1,"type":"regular"},{"label":"4C","row":4,"col":3,"deck":1,"type":"regular"},{"label":"4D","row":4,"col":4,"deck":1,"type":"regular"},{"label":"5A","row":5,"col":1,"deck":1,"type":"regular"},{"label":"5B","row":5,"col":2,"deck":1,"type":"regular"},{"label":"5C","row":5,"col":3,"deck":1,"type":"regular"},{"label":"5D","row":5,"col":4,"deck":1,"type":"regular"},{"label":"6A","row":6,"col":1,"deck":1,"type":"regular"},{"label":"6B","row":6,"col":2,"deck":1,"type":"regular"},{"label":"6C","row":6,"col":3,"deck":1,"type":"regular"},{"label":"6D","row":6,"col":4,"deck":1,"type":"regular"},{"label":"7A","row":7,"col":1,"deck":1,"type":"regular"},{"label":"7B","row":7,"col":2,"deck":1,"type":"regular"},{"label":"7C","row":7,"col":3,"deck":1,"type":"regular"},{"label":"7D","row":7,"col":4,"deck":1,"type":"regular"},{"label":"8A","row":8,"col":1,"deck":1,"type":"regular"},{"label":"8B","row":8,"col":2,"deck":1,"type":"regular"},{"label":"8C","row":8,"col":3,"deck":1,"type":"regular"},{"label":"8D","row":8,"col":4,"deck":1,"type":"regular"},{"label":"9A","row":9,"col":1,"deck":1,"type":"regular"},{"label":"9B","row":9,"col":2,"deck":1,"type":"regular"},{"label":"9C","row":9,"col":3,"deck":1,"type":"regular"},{"label":"9D","row":9,"col":4,"deck":1,"type":"regular"},{"label":"10A","row":10,"col":1,"deck":1,"type":"regular"},{"label":"10B","row":10,"col":2,"deck":1,"type":"regular"},{"label":"10C","row":10,"col":3,"deck":1,"type":"regular"},{"label":"10D","row":10,"col":4,"deck":1,"type":"regular"}]}', updated_at = NOW() WHERE id = 1;
-UPDATE bus_layouts SET name = '2-1 Sleeper 24 kursi', decks = 2, total_seats = 24, seat_map = '{"rows":6,"cols":2,"aisle_after":1,"seats":[{"label":"L1","row":1,"col":1,"deck":1,"type":"sleeper"},{"label":"L2","row":1,"col":2,"deck":1,"type":"sleeper"},{"label":"L3","row":2,"col":1,"deck":1,"type":"sleeper"},{"label":"L4","row":2,"col":2,"deck":1,"type":"sleeper"},{"label":"L5","row":3,"col":1,"deck":1,"type":"sleeper"},{"label":"L6","row":3,"col":2,"deck":1,"type":"sleeper"},{"label":"L7","row":4,"col":1,"deck":1,"type":"sleeper"},{"label":"L8","row":4,"col":2,"deck":1,"type":"sleeper"},{"label":"L9","row":5,"col":1,"deck":1,"type":"sleeper"},{"label":"L10","row":5,"col":2,"deck":1,"type":"sleeper"},{"label":"L11","row":6,"col":1,"deck":1,"type":"sleeper"},{"label":"L12","row":6,"col":2,"deck":1,"type":"sleeper"},{"label":"U1","row":1,"col":1,"deck":2,"type":"sleeper"},{"label":"U2","row":1,"col":2,"deck":2,"type":"sleeper"},{"label":"U3","row":2,"col":1,"deck":2,"type":"sleeper"},{"label":"U4","row":2,"col":2,"deck":2,"type":"sleeper"},{"label":"U5","row":3,"col":1,"deck":2,"type":"sleeper"},{"label":"U6","row":3,"col":2,"deck":2,"type":"sleeper"},{"label":"U7","row":4,"col":1,"deck":2,"type":"sleeper"},{"label":"U8","row":4,"col":2,"deck":2,"type":"sleeper"},{"label":"U9","row":5,"col":1,"deck":2,"type":"sleeper"},{"label":"U10","row":5,"col":2,"deck":2,"type":"sleeper"},{"label":"U11","row":6,"col":1,"deck":2,"type":"sleeper"},{"label":"U12","row":6,"col":2,"deck":2,"type":"sleeper"}]}', updated_at = NOW() WHERE id = 2;
-UPDATE bus_layouts SET name = 'Shuttle 14 kursi', decks = 1, total_seats = 14, seat_map = '{"rows":4,"cols":4,"aisle_after":2,"seats":[{"label":"1A","row":1,"col":1,"deck":1,"type":"regular"},{"label":"1B","row":1,"col":2,"deck":1,"type":"regular"},{"label":"1C","row":1,"col":3,"deck":1,"type":"regular"},{"label":"1D","row":1,"col":4,"deck":1,"type":"regular"},{"label":"2A","row":2,"col":1,"deck":1,"type":"regular"},{"label":"2B","row":2,"col":2,"deck":1,"type":"regular"},{"label":"2C","row":2,"col":3,"deck":1,"type":"regular"},{"label":"2D","row":2,"col":4,"deck":1,"type":"regular"},{"label":"3A","row":3,"col":1,"deck":1,"type":"regular"},{"label":"3B","row":3,"col":2,"deck":1,"type":"regular"},{"label":"3C","row":3,"col":3,"deck":1,"type":"regular"},{"label":"3D","row":3,"col":4,"deck":1,"type":"regular"},{"label":"4A","row":4,"col":1,"deck":1,"type":"regular"},{"label":"4B","row":4,"col":2,"deck":1,"type":"regular"}]}', updated_at = NOW() WHERE id = 3;
+UPDATE bus_layouts SET name = '2-2 Executive 40 kursi', decks = 1, total_seats = 40, seat_map = '{"rows":10,"cols":4,"aisle_after":2,"seats":[{"label":"1A","row":1,"col":1,"deck":1,"type":"regular"},{"label":"1B","row":1,"col":2,"deck":1,"type":"regular"},{"label":"1C","row":1,"col":3,"deck":1,"type":"regular"},{"label":"1D","row":1,"col":4,"deck":1,"type":"regular"},{"label":"2A","row":2,"col":1,"deck":1,"type":"regular"},{"label":"2B","row":2,"col":2,"deck":1,"type":"regular"},{"label":"2C","row":2,"col":3,"deck":1,"type":"regular"},{"label":"2D","row":2,"col":4,"deck":1,"type":"regular"},{"label":"3A","row":3,"col":1,"deck":1,"type":"regular"},{"label":"3B","row":3,"col":2,"deck":1,"type":"regular"},{"label":"3C","row":3,"col":3,"deck":1,"type":"regular"},{"label":"3D","row":3,"col":4,"deck":1,"type":"regular"},{"label":"4A","row":4,"col":1,"deck":1,"type":"regular"},{"label":"4B","row":4,"col":2,"deck":1,"type":"regular"},{"label":"4C","row":4,"col":3,"deck":1,"type":"regular"},{"label":"4D","row":4,"col":4,"deck":1,"type":"regular"},{"label":"5A","row":5,"col":1,"deck":1,"type":"regular"},{"label":"5B","row":5,"col":2,"deck":1,"type":"regular"},{"label":"5C","row":5,"col":3,"deck":1,"type":"regular"},{"label":"5D","row":5,"col":4,"deck":1,"type":"regular"},{"label":"6A","row":6,"col":1,"deck":1,"type":"regular"},{"label":"6B","row":6,"col":2,"deck":1,"type":"regular"},{"label":"6C","row":6,"col":3,"deck":1,"type":"regular"},{"label":"6D","row":6,"col":4,"deck":1,"type":"regular"},{"label":"7A","row":7,"col":1,"deck":1,"type":"regular"},{"label":"7B","row":7,"col":2,"deck":1,"type":"regular"},{"label":"7C","row":7,"col":3,"deck":1,"type":"regular"},{"label":"7D","row":7,"col":4,"deck":1,"type":"regular"},{"label":"8A","row":8,"col":1,"deck":1,"type":"regular"},{"label":"8B","row":8,"col":2,"deck":1,"type":"regular"},{"label":"8C","row":8,"col":3,"deck":1,"type":"regular"},{"label":"8D","row":8,"col":4,"deck":1,"type":"regular"},{"label":"9A","row":9,"col":1,"deck":1,"type":"regular"},{"label":"9B","row":9,"col":2,"deck":1,"type":"regular"},{"label":"9C","row":9,"col":3,"deck":1,"type":"regular"},{"label":"9D","row":9,"col":4,"deck":1,"type":"regular"},{"label":"10A","row":10,"col":1,"deck":1,"type":"regular"},{"label":"10B","row":10,"col":2,"deck":1,"type":"regular"},{"label":"10C","row":10,"col":3,"deck":1,"type":"regular"},{"label":"10D","row":10,"col":4,"deck":1,"type":"regular"}],"fixtures":[{"kind":"door","row":0,"col":1,"deck":1},{"kind":"driver","row":0,"col":4,"deck":1}]}', updated_at = NOW() WHERE id = 1;
+UPDATE bus_layouts SET name = 'Sleeper 1-1 bertingkat 24 kabin', decks = 2, total_seats = 24, seat_map = '{"rows":6,"cols":2,"aisle_after":1,"deck_labels":{"1":"Kabin bawah","2":"Kabin atas"},"seats":[{"label":"L1","row":1,"col":1,"deck":1,"type":"sleeper"},{"label":"L2","row":1,"col":2,"deck":1,"type":"sleeper"},{"label":"L3","row":2,"col":1,"deck":1,"type":"sleeper"},{"label":"L4","row":2,"col":2,"deck":1,"type":"sleeper"},{"label":"L5","row":3,"col":1,"deck":1,"type":"sleeper"},{"label":"L6","row":3,"col":2,"deck":1,"type":"sleeper"},{"label":"L7","row":4,"col":1,"deck":1,"type":"sleeper"},{"label":"L8","row":4,"col":2,"deck":1,"type":"sleeper"},{"label":"L9","row":5,"col":1,"deck":1,"type":"sleeper"},{"label":"L10","row":5,"col":2,"deck":1,"type":"sleeper"},{"label":"L11","row":6,"col":1,"deck":1,"type":"sleeper"},{"label":"L12","row":6,"col":2,"deck":1,"type":"sleeper"},{"label":"U1","row":1,"col":1,"deck":2,"type":"sleeper"},{"label":"U2","row":1,"col":2,"deck":2,"type":"sleeper"},{"label":"U3","row":2,"col":1,"deck":2,"type":"sleeper"},{"label":"U4","row":2,"col":2,"deck":2,"type":"sleeper"},{"label":"U5","row":3,"col":1,"deck":2,"type":"sleeper"},{"label":"U6","row":3,"col":2,"deck":2,"type":"sleeper"},{"label":"U7","row":4,"col":1,"deck":2,"type":"sleeper"},{"label":"U8","row":4,"col":2,"deck":2,"type":"sleeper"},{"label":"U9","row":5,"col":1,"deck":2,"type":"sleeper"},{"label":"U10","row":5,"col":2,"deck":2,"type":"sleeper"},{"label":"U11","row":6,"col":1,"deck":2,"type":"sleeper"},{"label":"U12","row":6,"col":2,"deck":2,"type":"sleeper"}],"fixtures":[{"kind":"door","row":0,"col":1,"deck":1},{"kind":"driver","row":0,"col":2,"deck":1}]}', updated_at = NOW() WHERE id = 2;
+UPDATE bus_layouts SET name = 'Shuttle van 14 kursi', decks = 1, total_seats = 14, seat_map = '{"rows":5,"cols":3,"aisle_after":1,"seats":[{"label":"1","row":1,"col":1,"deck":1,"type":"regular"},{"label":"2","row":1,"col":2,"deck":1,"type":"regular"},{"label":"3","row":2,"col":2,"deck":1,"type":"regular"},{"label":"4","row":2,"col":3,"deck":1,"type":"regular"},{"label":"5","row":3,"col":1,"deck":1,"type":"regular"},{"label":"6","row":3,"col":2,"deck":1,"type":"regular"},{"label":"7","row":3,"col":3,"deck":1,"type":"regular"},{"label":"8","row":4,"col":1,"deck":1,"type":"regular"},{"label":"9","row":4,"col":2,"deck":1,"type":"regular"},{"label":"10","row":4,"col":3,"deck":1,"type":"regular"},{"label":"11","row":5,"col":1,"deck":1,"type":"regular"},{"label":"12","row":5,"col":1,"deck":1,"type":"regular","aisle":true},{"label":"13","row":5,"col":2,"deck":1,"type":"regular"},{"label":"14","row":5,"col":3,"deck":1,"type":"regular"}],"fixtures":[{"kind":"driver","row":1,"col":3,"deck":1},{"kind":"door","row":2,"col":1,"deck":1}]}', updated_at = NOW() WHERE id = 3;
+UPDATE bus_layouts SET name = '2-1 Semi Sleeper 24 kursi', decks = 1, total_seats = 24, seat_map = '{"rows":8,"cols":3,"aisle_after":2,"seats":[{"label":"1A","row":1,"col":1,"deck":1,"type":"semi_sleeper"},{"label":"1B","row":1,"col":2,"deck":1,"type":"semi_sleeper"},{"label":"1C","row":1,"col":3,"deck":1,"type":"semi_sleeper"},{"label":"2A","row":2,"col":1,"deck":1,"type":"semi_sleeper"},{"label":"2B","row":2,"col":2,"deck":1,"type":"semi_sleeper"},{"label":"2C","row":2,"col":3,"deck":1,"type":"semi_sleeper"},{"label":"3A","row":3,"col":1,"deck":1,"type":"semi_sleeper"},{"label":"3B","row":3,"col":2,"deck":1,"type":"semi_sleeper"},{"label":"3C","row":3,"col":3,"deck":1,"type":"semi_sleeper"},{"label":"4A","row":4,"col":1,"deck":1,"type":"semi_sleeper"},{"label":"4B","row":4,"col":2,"deck":1,"type":"semi_sleeper"},{"label":"4C","row":4,"col":3,"deck":1,"type":"semi_sleeper"},{"label":"5A","row":5,"col":1,"deck":1,"type":"semi_sleeper"},{"label":"5B","row":5,"col":2,"deck":1,"type":"semi_sleeper"},{"label":"5C","row":5,"col":3,"deck":1,"type":"semi_sleeper"},{"label":"6A","row":6,"col":1,"deck":1,"type":"semi_sleeper"},{"label":"6B","row":6,"col":2,"deck":1,"type":"semi_sleeper"},{"label":"6C","row":6,"col":3,"deck":1,"type":"semi_sleeper"},{"label":"7A","row":7,"col":1,"deck":1,"type":"semi_sleeper"},{"label":"7B","row":7,"col":2,"deck":1,"type":"semi_sleeper"},{"label":"7C","row":7,"col":3,"deck":1,"type":"semi_sleeper"},{"label":"8A","row":8,"col":1,"deck":1,"type":"semi_sleeper"},{"label":"8B","row":8,"col":2,"deck":1,"type":"semi_sleeper"},{"label":"8C","row":8,"col":3,"deck":1,"type":"semi_sleeper"}],"fixtures":[{"kind":"door","row":0,"col":1,"deck":1},{"kind":"driver","row":0,"col":3,"deck":1}]}', updated_at = NOW() WHERE id = 4;
 
 INSERT IGNORE INTO buses (id, operator_id, bus_layout_id, plate_number, manufacturer, vehicle_model, model_year, bus_type, service_mode, amenities, is_active, created_at, updated_at) VALUES
   (1, 1, 1, 'B 1111 BAR', NULL, 'Bus Seater 40',       NULL, 'seater',       'bus',     '["ac","wifi","charging"]', 1, NOW(), NOW()),
   (2, 2, 1, 'B 2222 DAY', NULL, 'Bus Seater 40',       NULL, 'seater',       'bus',     '["ac","wifi","toilet"]',   1, NOW(), NOW()),
   (3, 3, 2, 'B 3333 SJY', NULL, 'Bus Sleeper 24',      NULL, 'sleeper',      'bus',     '["ac","charging","blanket"]', 1, NOW(), NOW()),
-  (4, 1, 2, 'B 4444 BAR', NULL, 'Bus Semi Sleeper 24', NULL, 'semi_sleeper', 'bus',     '["ac","wifi","blanket"]',  1, NOW(), NOW()),
+  (4, 1, 4, 'B 4444 BAR', NULL, 'Bus Semi Sleeper 24', NULL, 'semi_sleeper', 'bus',     '["ac","wifi","blanket"]',  1, NOW(), NOW()),
   (5, 1, 3, 'B 5555 SHY', NULL, 'Shuttle 14',          NULL, 'seater',       'shuttle', '["ac","wifi","charging"]', 1, NOW(), NOW());
 
 UPDATE buses SET service_mode = CASE id WHEN 5 THEN 'shuttle' ELSE 'bus' END WHERE id BETWEEN 1 AND 5;
@@ -77,6 +79,8 @@ SET manufacturer = NULL,
     END,
     model_year = NULL
 WHERE id BETWEEN 1 AND 5;
+
+UPDATE buses SET bus_layout_id = 4 WHERE id = 4;
 
 INSERT IGNORE INTO routes (id, operator_id, origin_city_id, destination_city_id, distance_km, duration_minutes, is_active, created_at, updated_at) VALUES
   (1, 1, 1, 2, 150, 180, 1, NOW(), NOW()),
@@ -140,10 +144,6 @@ UPDATE trip_seats SET seat_label = '1C', deck = 1, updated_at = NOW() WHERE id =
 UPDATE trip_seats SET seat_label = '1D', deck = 1, updated_at = NOW() WHERE id = 8;
 UPDATE trip_seats SET seat_label = '1C', deck = 1, updated_at = NOW() WHERE id = 19;
 UPDATE trip_seats SET seat_label = '1D', deck = 1, updated_at = NOW() WHERE id = 20;
-UPDATE trip_seats SET seat_label = 'L1', deck = 1, updated_at = NOW() WHERE id = 9;
-UPDATE trip_seats SET seat_label = 'L2', deck = 1, updated_at = NOW() WHERE id = 10;
-UPDATE trip_seats SET seat_label = 'L3', deck = 1, updated_at = NOW() WHERE id = 11;
-UPDATE trip_seats SET seat_label = 'L4', deck = 1, updated_at = NOW() WHERE id = 12;
 UPDATE trip_seats SET seat_label = 'L3', deck = 1, updated_at = NOW() WHERE id = 15;
 UPDATE trip_seats SET seat_label = 'L4', deck = 1, updated_at = NOW() WHERE id = 16;
 
@@ -156,10 +156,10 @@ INSERT IGNORE INTO trip_seats (id, trip_id, seat_label, deck, price, status, cre
   (6, 2, '1B', 1, 120000, 'available', NOW(), NOW()),
   (7, 2, '1C', 1, 120000, 'available', NOW(), NOW()),
   (8, 2, '1D', 1, 120000, 'available', NOW(), NOW()),
-  (9, 3, 'L1', 1, 78000, 'available', NOW(), NOW()),
-  (10, 3, 'L2', 1, 78000, 'available', NOW(), NOW()),
-  (11, 3, 'L3', 1, 78000, 'available', NOW(), NOW()),
-  (12, 3, 'L4', 1, 78000, 'available', NOW(), NOW()),
+  (9, 3, '1A', 1, 78000, 'available', NOW(), NOW()),
+  (10, 3, '1B', 1, 78000, 'available', NOW(), NOW()),
+  (11, 3, '1C', 1, 78000, 'available', NOW(), NOW()),
+  (12, 3, '2A', 1, 78000, 'available', NOW(), NOW()),
   (13, 4, 'L1', 1, 250000, 'booked', NOW(), NOW()),
   (14, 4, 'L2', 1, 250000, 'available', NOW(), NOW()),
   (15, 4, 'L3', 1, 250000, 'available', NOW(), NOW()),
@@ -240,26 +240,26 @@ INSERT IGNORE INTO trip_seats (id, trip_id, seat_label, deck, price, status, cre
   (90, 2, '10B', 1, 120000, 'available', NOW(), NOW()),
   (91, 2, '10C', 1, 120000, 'available', NOW(), NOW()),
   (92, 2, '10D', 1, 120000, 'available', NOW(), NOW()),
-  (93, 3, 'L5', 1, 78000, 'available', NOW(), NOW()),
-  (94, 3, 'L6', 1, 78000, 'available', NOW(), NOW()),
-  (95, 3, 'L7', 1, 78000, 'available', NOW(), NOW()),
-  (96, 3, 'L8', 1, 78000, 'available', NOW(), NOW()),
-  (97, 3, 'L9', 1, 78000, 'available', NOW(), NOW()),
-  (98, 3, 'L10', 1, 78000, 'available', NOW(), NOW()),
-  (99, 3, 'L11', 1, 78000, 'available', NOW(), NOW()),
-  (100, 3, 'L12', 1, 78000, 'available', NOW(), NOW()),
-  (101, 3, 'U1', 2, 78000, 'available', NOW(), NOW()),
-  (102, 3, 'U2', 2, 78000, 'available', NOW(), NOW()),
-  (103, 3, 'U3', 2, 78000, 'available', NOW(), NOW()),
-  (104, 3, 'U4', 2, 78000, 'available', NOW(), NOW()),
-  (105, 3, 'U5', 2, 78000, 'available', NOW(), NOW()),
-  (106, 3, 'U6', 2, 78000, 'available', NOW(), NOW()),
-  (107, 3, 'U7', 2, 78000, 'available', NOW(), NOW()),
-  (108, 3, 'U8', 2, 78000, 'available', NOW(), NOW()),
-  (109, 3, 'U9', 2, 78000, 'available', NOW(), NOW()),
-  (110, 3, 'U10', 2, 78000, 'available', NOW(), NOW()),
-  (111, 3, 'U11', 2, 78000, 'available', NOW(), NOW()),
-  (112, 3, 'U12', 2, 78000, 'available', NOW(), NOW()),
+  (93, 3, '2B', 1, 78000, 'available', NOW(), NOW()),
+  (94, 3, '2C', 1, 78000, 'available', NOW(), NOW()),
+  (95, 3, '3A', 1, 78000, 'available', NOW(), NOW()),
+  (96, 3, '3B', 1, 78000, 'available', NOW(), NOW()),
+  (97, 3, '3C', 1, 78000, 'available', NOW(), NOW()),
+  (98, 3, '4A', 1, 78000, 'available', NOW(), NOW()),
+  (99, 3, '4B', 1, 78000, 'available', NOW(), NOW()),
+  (100, 3, '4C', 1, 78000, 'available', NOW(), NOW()),
+  (101, 3, '5A', 1, 78000, 'available', NOW(), NOW()),
+  (102, 3, '5B', 1, 78000, 'available', NOW(), NOW()),
+  (103, 3, '5C', 1, 78000, 'available', NOW(), NOW()),
+  (104, 3, '6A', 1, 78000, 'available', NOW(), NOW()),
+  (105, 3, '6B', 1, 78000, 'available', NOW(), NOW()),
+  (106, 3, '6C', 1, 78000, 'available', NOW(), NOW()),
+  (107, 3, '7A', 1, 78000, 'available', NOW(), NOW()),
+  (108, 3, '7B', 1, 78000, 'available', NOW(), NOW()),
+  (109, 3, '7C', 1, 78000, 'available', NOW(), NOW()),
+  (110, 3, '8A', 1, 78000, 'available', NOW(), NOW()),
+  (111, 3, '8B', 1, 78000, 'available', NOW(), NOW()),
+  (112, 3, '8C', 1, 78000, 'available', NOW(), NOW()),
   (113, 4, 'L5', 1, 250000, 'available', NOW(), NOW()),
   (114, 4, 'L6', 1, 250000, 'available', NOW(), NOW()),
   (115, 4, 'L7', 1, 250000, 'available', NOW(), NOW()),
@@ -316,20 +316,60 @@ INSERT IGNORE INTO trip_seats (id, trip_id, seat_label, deck, price, status, cre
   (166, 5, '10B', 1, 105000, 'available', NOW(), NOW()),
   (167, 5, '10C', 1, 105000, 'available', NOW(), NOW()),
   (168, 5, '10D', 1, 105000, 'available', NOW(), NOW()),
-  (169, 6, '1A', 1, 65000, 'available', NOW(), NOW()),
-  (170, 6, '1B', 1, 65000, 'available', NOW(), NOW()),
-  (171, 6, '1C', 1, 65000, 'available', NOW(), NOW()),
-  (172, 6, '1D', 1, 65000, 'available', NOW(), NOW()),
-  (173, 6, '2A', 1, 65000, 'available', NOW(), NOW()),
-  (174, 6, '2B', 1, 65000, 'available', NOW(), NOW()),
-  (175, 6, '2C', 1, 65000, 'available', NOW(), NOW()),
-  (176, 6, '2D', 1, 65000, 'available', NOW(), NOW()),
-  (177, 6, '3A', 1, 65000, 'available', NOW(), NOW()),
-  (178, 6, '3B', 1, 65000, 'available', NOW(), NOW()),
-  (179, 6, '3C', 1, 65000, 'available', NOW(), NOW()),
-  (180, 6, '3D', 1, 65000, 'available', NOW(), NOW()),
-  (181, 6, '4A', 1, 65000, 'available', NOW(), NOW()),
-  (182, 6, '4B', 1, 65000, 'available', NOW(), NOW());
+  (169, 6, '1', 1, 65000, 'available', NOW(), NOW()),
+  (170, 6, '2', 1, 65000, 'available', NOW(), NOW()),
+  (171, 6, '3', 1, 65000, 'available', NOW(), NOW()),
+  (172, 6, '4', 1, 65000, 'available', NOW(), NOW()),
+  (173, 6, '5', 1, 65000, 'available', NOW(), NOW()),
+  (174, 6, '6', 1, 65000, 'available', NOW(), NOW()),
+  (175, 6, '7', 1, 65000, 'available', NOW(), NOW()),
+  (176, 6, '8', 1, 65000, 'available', NOW(), NOW()),
+  (177, 6, '9', 1, 65000, 'available', NOW(), NOW()),
+  (178, 6, '10', 1, 65000, 'available', NOW(), NOW()),
+  (179, 6, '11', 1, 65000, 'available', NOW(), NOW()),
+  (180, 6, '12', 1, 65000, 'available', NOW(), NOW()),
+  (181, 6, '13', 1, 65000, 'available', NOW(), NOW()),
+  (182, 6, '14', 1, 65000, 'available', NOW(), NOW());
+
+-- Trip 3 (semi sleeper 2-1) dan trip 6 (van shuttle) memakai label denah baru.
+UPDATE trip_seats SET seat_label = '1A', deck = 1, updated_at = NOW() WHERE id = 9;
+UPDATE trip_seats SET seat_label = '1B', deck = 1, updated_at = NOW() WHERE id = 10;
+UPDATE trip_seats SET seat_label = '1C', deck = 1, updated_at = NOW() WHERE id = 11;
+UPDATE trip_seats SET seat_label = '2A', deck = 1, updated_at = NOW() WHERE id = 12;
+UPDATE trip_seats SET seat_label = '2B', deck = 1, updated_at = NOW() WHERE id = 93;
+UPDATE trip_seats SET seat_label = '2C', deck = 1, updated_at = NOW() WHERE id = 94;
+UPDATE trip_seats SET seat_label = '3A', deck = 1, updated_at = NOW() WHERE id = 95;
+UPDATE trip_seats SET seat_label = '3B', deck = 1, updated_at = NOW() WHERE id = 96;
+UPDATE trip_seats SET seat_label = '3C', deck = 1, updated_at = NOW() WHERE id = 97;
+UPDATE trip_seats SET seat_label = '4A', deck = 1, updated_at = NOW() WHERE id = 98;
+UPDATE trip_seats SET seat_label = '4B', deck = 1, updated_at = NOW() WHERE id = 99;
+UPDATE trip_seats SET seat_label = '4C', deck = 1, updated_at = NOW() WHERE id = 100;
+UPDATE trip_seats SET seat_label = '5A', deck = 1, updated_at = NOW() WHERE id = 101;
+UPDATE trip_seats SET seat_label = '5B', deck = 1, updated_at = NOW() WHERE id = 102;
+UPDATE trip_seats SET seat_label = '5C', deck = 1, updated_at = NOW() WHERE id = 103;
+UPDATE trip_seats SET seat_label = '6A', deck = 1, updated_at = NOW() WHERE id = 104;
+UPDATE trip_seats SET seat_label = '6B', deck = 1, updated_at = NOW() WHERE id = 105;
+UPDATE trip_seats SET seat_label = '6C', deck = 1, updated_at = NOW() WHERE id = 106;
+UPDATE trip_seats SET seat_label = '7A', deck = 1, updated_at = NOW() WHERE id = 107;
+UPDATE trip_seats SET seat_label = '7B', deck = 1, updated_at = NOW() WHERE id = 108;
+UPDATE trip_seats SET seat_label = '7C', deck = 1, updated_at = NOW() WHERE id = 109;
+UPDATE trip_seats SET seat_label = '8A', deck = 1, updated_at = NOW() WHERE id = 110;
+UPDATE trip_seats SET seat_label = '8B', deck = 1, updated_at = NOW() WHERE id = 111;
+UPDATE trip_seats SET seat_label = '8C', deck = 1, updated_at = NOW() WHERE id = 112;
+UPDATE trip_seats SET seat_label = '1', deck = 1, updated_at = NOW() WHERE id = 169;
+UPDATE trip_seats SET seat_label = '2', deck = 1, updated_at = NOW() WHERE id = 170;
+UPDATE trip_seats SET seat_label = '3', deck = 1, updated_at = NOW() WHERE id = 171;
+UPDATE trip_seats SET seat_label = '4', deck = 1, updated_at = NOW() WHERE id = 172;
+UPDATE trip_seats SET seat_label = '5', deck = 1, updated_at = NOW() WHERE id = 173;
+UPDATE trip_seats SET seat_label = '6', deck = 1, updated_at = NOW() WHERE id = 174;
+UPDATE trip_seats SET seat_label = '7', deck = 1, updated_at = NOW() WHERE id = 175;
+UPDATE trip_seats SET seat_label = '8', deck = 1, updated_at = NOW() WHERE id = 176;
+UPDATE trip_seats SET seat_label = '9', deck = 1, updated_at = NOW() WHERE id = 177;
+UPDATE trip_seats SET seat_label = '10', deck = 1, updated_at = NOW() WHERE id = 178;
+UPDATE trip_seats SET seat_label = '11', deck = 1, updated_at = NOW() WHERE id = 179;
+UPDATE trip_seats SET seat_label = '12', deck = 1, updated_at = NOW() WHERE id = 180;
+UPDATE trip_seats SET seat_label = '13', deck = 1, updated_at = NOW() WHERE id = 181;
+UPDATE trip_seats SET seat_label = '14', deck = 1, updated_at = NOW() WHERE id = 182;
 
 -- Booking demo untuk halaman "Cek Tiket Saya": DEMO2026 / pemesan@example.com
 INSERT IGNORE INTO bookings (id, code, user_id, trip_id, boarding_stop_id, dropping_stop_id, contact_name, contact_email, contact_phone, total_amount, currency, status, expires_at, created_at, updated_at) VALUES

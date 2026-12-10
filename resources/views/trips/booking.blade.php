@@ -7,6 +7,7 @@
     $arrive = $trip->arrival_at->copy()->setTimezone($destinationTimezone);
     $passengerForms = max($passengerCount, count(old('passenger', [])));
     $limit = min(8, max(1, $seatCount));
+    $aisleColumn = $seatMap->aisleAfter() > 0 ? $seatMap->aisleAfter() + 1 : null;
 @endphp
 
 @section('title', 'Pesan tiket '.$trip->bus->operator->name)
@@ -113,71 +114,75 @@
                     @if ($seatCount === 0)
                         <div class="alert" role="status">Semua kursi pada perjalanan ini sudah tidak tersedia.</div>
                     @else
-                        @php
-                            $seatTracks = $aisleAfter > 0
-                                ? 'repeat('.$aisleAfter.', minmax(44px, 58px)) 22px repeat('.max(1, $seatColumns - $aisleAfter).', minmax(44px, 58px))'
-                                : 'repeat('.$seatColumns.', minmax(44px, 58px))';
-                        @endphp
                         <div class="bus-map" role="group" aria-labelledby="seat-map-title"
-                             style="--seat-tracks: {{ $seatTracks }}">
-                            <div class="bus-front" aria-hidden="true">Depan bus</div>
-
+                             style="--seat-tracks: {{ $seatMap->gridTracks() }}; --seat-rows: {{ $seatMap->gridRows() }}">
                             @foreach ($seatMap->decks() as $deck)
                                 <section class="seat-deck" aria-labelledby="deck-{{ $deck['number'] }}">
-                                    <h3 class="seat-deck-label" id="deck-{{ $deck['number'] }}">{{ $deck['label'] }}</h3>
+                                    <h3 class="seat-deck-label {{ $loop->count === 1 ? 'visually-hidden' : '' }}" id="deck-{{ $deck['number'] }}">{{ $deck['label'] }}</h3>
 
-                                    @foreach ($deck['rows'] as $row)
-                                        <div class="seat-row" role="group" aria-label="Baris {{ $row['number'] }}">
-                                            @foreach ($row['seats'] as $item)
-                                                @php
-                                                    $label = (string) $item['label'];
-                                                    $price = (int) $item['price'];
-                                                    $checked = in_array($label, old('seats', []), true);
-                                                    $column = (int) $item['col'];
-                                                    $position = 'middle';
-                                                    if ($column === 1 || $column === (int) $seatColumns) {
-                                                        $position = 'window';
-                                                    } elseif ($aisleAfter > 0
-                                                        && in_array($column, [(int) $aisleAfter, (int) $aisleAfter + 1], true)) {
-                                                        $position = 'aisle';
-                                                    }
-                                                    $positionLabel = match ($position) {
-                                                        'window' => 'Jendela',
-                                                        'aisle'  => 'Lorong',
-                                                        default  => 'Tengah',
-                                                    };
-                                                    $description = 'Kursi '.$label.', '.$item['state_label']
-                                                        .', Rp '.number_format($price, 0, ',', '.')
-                                                        .', '.$positionLabel
-                                                        .', baris '.$item['row'].', kolom '.$item['col'];
-                                                @endphp
-                                                <label class="seat seat-{{ $item['selectable'] ? 'available' : 'taken' }} seat-{{ $item['type'] }}"
-                                                       data-row="{{ $item['row'] }}" data-col="{{ $item['col'] }}"
-                                                       data-deck="{{ $item['deck'] }}" data-type="{{ $item['type'] }}"
-                                                       data-position="{{ $position }}"
-                                                       title="{{ $label }} &middot; {{ $item['state_label'] }} &middot; {{ $positionLabel }} &middot; Rp {{ number_format($price, 0, ',', '.') }}">
-                                                    <input type="checkbox" name="seats[]" value="{{ $label }}"
-                                                           data-price="{{ $price }}" data-label="{{ $label }}"
-                                                           data-status="{{ $item['status'] }}"
-                                                           aria-label="{{ $description }}"
-                                                           @checked($checked) @disabled(! $item['selectable'])>
-                                                    <span class="seat-symbol" aria-hidden="true">{{ $item['symbol'] }}</span>
-                                                    <span class="seat-label" aria-hidden="true">{{ $label }}</span>
-                                                    @if ($position !== 'middle')
-                                                        <span class="seat-tag" aria-hidden="true">{{ $position === 'window' ? 'J' : 'L' }}</span>
+                                    <div class="coach">
+                                        <div class="coach-nose" aria-hidden="true">Depan bus</div>
+                                        <div class="coach-grid">
+                                            @if ($aisleColumn)
+                                                <span class="coach-aisle" style="grid-column: {{ $aisleColumn }}" aria-hidden="true"></span>
+                                            @endif
+
+                                            @foreach ($deck['rows'] as $row)
+                                                @foreach ($row['items'] as $item)
+                                                    @php
+                                                        $place = 'grid-row: '.$item['grid_row'].'; grid-column: '.$item['grid_col'];
+                                                    @endphp
+                                                    @if ($item['kind'] !== 'seat')
+                                                        <span class="fixture fixture-{{ $item['kind'] }}" style="{{ $place }}">
+                                                            <i aria-hidden="true"></i>
+                                                            {{ match ($item['kind']) {
+                                                                'driver' => 'Sopir',
+                                                                'door'   => 'Pintu',
+                                                                'toilet' => 'Toilet',
+                                                                'stairs' => 'Tangga',
+                                                                default  => ucfirst($item['kind']),
+                                                            } }}
+                                                        </span>
+                                                        @continue
                                                     @endif
-                                                </label>
-
-                                                @if ($aisleAfter > 0 && (int) $item['col'] === $aisleAfter)
-                                                    <span class="bus-aisle" aria-hidden="true"></span>
-                                                @endif
+                                                    @php
+                                                        $label = (string) $item['label'];
+                                                        $price = (int) $item['price'];
+                                                        $checked = in_array($label, old('seats', []), true);
+                                                        $positionLabel = match ($item['position']) {
+                                                            'window' => 'Jendela',
+                                                            'aisle'  => 'Lorong',
+                                                            default  => 'Tengah',
+                                                        };
+                                                        $description = 'Kursi '.$label.', '.$item['state_label']
+                                                            .', Rp '.number_format($price, 0, ',', '.')
+                                                            .', '.$positionLabel
+                                                            .', baris '.$item['row'].', kolom '.$item['col'];
+                                                    @endphp
+                                                    <label class="seat seat-{{ $item['selectable'] ? 'available' : 'taken' }} seat-{{ $item['type'] }}"
+                                                           style="{{ $place }}"
+                                                           data-row="{{ $item['row'] }}" data-col="{{ $item['col'] }}"
+                                                           data-deck="{{ $item['deck'] }}" data-type="{{ $item['type'] }}"
+                                                           data-position="{{ $item['position'] }}"
+                                                           title="{{ $label }} &middot; {{ $item['state_label'] }} &middot; {{ $positionLabel }} &middot; Rp {{ number_format($price, 0, ',', '.') }}">
+                                                        <input type="checkbox" name="seats[]" value="{{ $label }}"
+                                                               data-price="{{ $price }}" data-label="{{ $label }}"
+                                                               data-status="{{ $item['status'] }}"
+                                                               aria-label="{{ $description }}"
+                                                               @checked($checked) @disabled(! $item['selectable'])>
+                                                        <span class="seat-symbol" aria-hidden="true">{{ $item['symbol'] }}</span>
+                                                        <span class="seat-label" aria-hidden="true">{{ $label }}</span>
+                                                        @if ($item['position'] !== 'middle')
+                                                            <span class="seat-tag" aria-hidden="true">{{ $item['position'] === 'window' ? 'J' : 'L' }}</span>
+                                                        @endif
+                                                    </label>
+                                                @endforeach
                                             @endforeach
                                         </div>
-                                    @endforeach
+                                        <div class="coach-tail" aria-hidden="true">Belakang</div>
+                                    </div>
                                 </section>
                             @endforeach
-
-                            <div class="bus-rear" aria-hidden="true">Belakang bus</div>
                         </div>
                     @endif
                 </div>

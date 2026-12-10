@@ -673,22 +673,33 @@ a { color: var(--brand); }
 .dot-selected { background: var(--brand); }
 .dot-taken { background: var(--border-strong); }
 .seat-map-note { margin: 0 0 10px; }
-.bus-map { overflow-x: auto; padding: 10px 8px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-alt); }
-.bus-front, .bus-rear { width: max-content; margin: 0 auto 10px; padding: 3px 14px; border: 1px dashed var(--border-strong); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.bus-rear { margin: 12px auto 0; }
-.seat-deck { margin-bottom: 14px; }
-.seat-deck:last-child { margin-bottom: 0; }
-.seat-deck-label { margin: 0 0 8px; font-size: .78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
-.seat-row { display: grid; grid-template-columns: var(--seat-tracks, repeat(2, minmax(44px, 58px))); gap: 8px; justify-content: center; align-items: center; min-width: max-content; margin-bottom: 8px; }
-.seat-row:last-child { margin-bottom: 0; }
-.bus-aisle { width: 100%; height: 52px; border-left: 1px dashed var(--border-strong); border-right: 1px dashed var(--border-strong); background: var(--surface); }
+/* Denah kursi: bodi bus tampak atas. Kemudi di kanan, pintu di kiri (lajur kiri Indonesia). */
+.bus-map { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 22px; overflow-x: auto; padding: 14px 10px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-alt); }
+.seat-deck { margin: 0; }
+.seat-deck-label { margin: 0 0 8px; font-family: var(--font-display); font-size: .85rem; font-weight: 700; color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: .1em; }
+.coach { position: relative; width: max-content; margin: 0 auto; padding: 0 14px; background: var(--surface); border: 3px solid var(--ink-900); border-radius: 48px 48px 16px 16px; box-shadow: var(--shadow-hard); }
+.coach::before, .coach::after { content: ""; position: absolute; top: 56px; bottom: 34px; width: 4px; border-radius: 2px; background: repeating-linear-gradient(to bottom, rgba(47, 107, 255, .45) 0 30px, transparent 30px 36px); }
+.coach::before { left: 3px; }
+.coach::after { right: 3px; }
+.coach-nose { margin: 0 -14px 12px; padding: 13px 0 7px; border-radius: 45px 45px 0 0; border-bottom: 3px solid var(--ink-900); background: linear-gradient(var(--ink-3), var(--ink-2)); color: var(--board-text); font-family: var(--font-display); font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-align: center; text-transform: uppercase; }
+.coach-tail { margin: 12px -14px 0; padding: 5px 0; border-radius: 0 0 13px 13px; border-top: 2px solid var(--ink-900); background: var(--surface-alt); color: var(--muted); font-size: .62rem; font-weight: 700; letter-spacing: .16em; text-align: center; text-transform: uppercase; }
+.coach-grid { display: grid; grid-template-columns: var(--seat-tracks); grid-template-rows: repeat(var(--seat-rows, 1), auto); gap: 8px; justify-content: center; }
+.coach-aisle { grid-row: 1 / -1; margin: 0 4px; border-left: 1px dashed var(--border-strong); border-right: 1px dashed var(--border-strong); }
+.fixture { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; color: var(--muted); font-size: .6rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.fixture-driver i { width: 26px; height: 26px; border: 3px solid var(--ink-900); border-radius: 50%; background: radial-gradient(circle, var(--ink-900) 0 3px, transparent 3.5px), linear-gradient(var(--ink-900), var(--ink-900)) center / 100% 3px no-repeat; }
+/* Pintu menembus dinding kiri bodi */
+.fixture-door { position: relative; z-index: 1; margin-left: -17px; border-left: 5px solid var(--signal); border-radius: 0 8px 8px 0; background: repeating-linear-gradient(135deg, var(--surface) 0 6px, rgba(var(--signal-rgb), .3) 6px 9px); color: var(--text); }
+.fixture-toilet, .fixture-stairs { border: 1px dashed var(--border-strong); border-radius: 8px; background: var(--surface-alt); }
+.seat::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 4px; height: 4px; border-radius: 2px; background: currentColor; opacity: .3; }
+.seat.seat-semi_sleeper { min-height: 64px; }
+.seat.seat-sleeper { min-height: 88px; border-radius: 12px 12px 8px 8px; }
+.seat.seat-sleeper::after { top: 6px; bottom: auto; height: 10px; left: 10px; right: 10px; border-radius: 5px; }
 .seat { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; min-height: 52px; padding: 4px 2px; border: 1px solid var(--border); border-radius: 10px; font-weight: 700; cursor: pointer; user-select: none; transition: background .15s ease, border-color .15s ease, transform .15s ease; }
 .seat input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .seat-symbol { font-size: .85rem; line-height: 1; }
 .seat-label { font-size: .72rem; line-height: 1; letter-spacing: .02em; }
 .seat-available { background: var(--surface); border-color: var(--success-border); color: var(--success); }
 .seat-available:hover { background: var(--success-soft); transform: translateY(-1px); }
-.seat-sleeper { border-radius: 14px; }
 .seat-taken { background: var(--surface-alt); border-color: var(--border-strong); color: var(--muted-light); cursor: not-allowed; }
 .seat-taken .seat-symbol { font-size: .95rem; }
 .seat:has(input:checked) { background: var(--brand); border-color: var(--brand); color: var(--brand-contrast); }
@@ -718,7 +729,7 @@ a { color: var(--brand); }
 }
 @media (max-width: 520px) {
   .form-grid { grid-template-columns: 1fr; }
-  .seat-row { gap: 6px; }
+  .coach-grid { gap: 6px; }
   .payment-timer { text-align: left; }
 }
 /* ---------- Filter drawer mobile ---------- */
@@ -1181,8 +1192,6 @@ body.is-loading .page-skeleton {
   line-height: 1;
 }
 .seat:has(input:checked) .seat-tag { color: var(--brand-contrast); }
-.seat[data-position="window"] { border-left: 3px solid var(--brand-line-strong); }
-.seat[data-position="aisle"] { border-right: 3px solid var(--brand-line-strong); }
 .mobile-checkout-bar { display: none; }
 .payment-timer { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .payment-timer strong { font-size: 1.1rem; }
@@ -1554,8 +1563,6 @@ a:hover { text-decoration-color: var(--signal); text-decoration-thickness: 3px; 
 .trip-card.mode-shuttle:hover { border-left-color: var(--line-shuttle); }
 .trip-side { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); }
 .highlight-badge { background: var(--ink-900); color: var(--board-text); font-family: var(--font-display); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-.seat[data-position="window"] { border-left-color: var(--line-bus); }
-.seat[data-position="aisle"] { border-right-color: var(--text-tertiary); }
 .trip-operator { font-weight: 700; }
 .seat-progress span { background: var(--ink-900); }
 .sort-chip.is-active { background: var(--ink-900); color: var(--signal); border-color: var(--ink-900); }
