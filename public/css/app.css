@@ -76,6 +76,14 @@ a { color: var(--brand); }
 .site-header nav { display: flex; align-items: center; gap: 22px; }
 .site-header nav a { text-decoration: none; color: var(--text); font-weight: 500; font-size: .92rem; }
 .site-header nav a:hover { color: var(--brand); }
+.nav-form { margin: 0; }
+.site-header .nav-link { padding: 0; background: none; border: 0; cursor: pointer; font: inherit; font-weight: 500; font-size: .92rem; color: var(--text); }
+.site-header .nav-link:hover { color: var(--brand); }
+.account-list { display: grid; gap: 12px; margin: 24px 0; padding: 0; list-style: none; }
+.account-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.account-item h2 { margin: 0 0 4px; font-size: 1.05rem; }
+.account-item p { margin: 0; }
+.check { display: flex; align-items: center; gap: 8px; font-size: .9rem; }
 .site-footer { padding: 28px 0; background: var(--brand-soft); color: var(--brand-strong); font-size: .9rem; }
 .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 

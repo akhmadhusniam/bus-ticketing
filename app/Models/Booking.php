@@ -8,6 +8,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Booking extends Model
 {
+    public const STATUS_LABELS = [
+        'pending'   => 'Menunggu pembayaran',
+        'paid'      => 'Lunas',
+        'expired'   => 'Kedaluwarsa',
+        'cancelled' => 'Dibatalkan',
+        'refunded'  => 'Dikembalikan',
+    ];
+
     protected $fillable = [
         'code',
         'user_id',

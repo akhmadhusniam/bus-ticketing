@@ -45,6 +45,15 @@
                     <a href="{{ route('home') }}">Beranda</a>
                     <a href="{{ route('home', ['mode' => $activeMode]) }}#cari">Cari Tiket</a>
                     <a href="{{ route('ticket.lookup') }}">Cek Tiket</a>
+                    @auth
+                        <a href="{{ route('account.bookings') }}">Tiket Saya</a>
+                        <form method="POST" action="{{ route('logout') }}" class="nav-form">
+                            @csrf
+                            <button type="submit" class="nav-link">Keluar</button>
+                        </form>
+                    @else
+                        <a href="{{ route('login') }}">Masuk</a>
+                    @endauth
                 </nav>
             </div>
         </div>

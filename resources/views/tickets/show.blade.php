@@ -18,14 +18,7 @@
         ? \App\Support\Schedule::timeAt($trip, $droppingRouteStop)
         : $arrive;
 
-    $statuses = [
-        'pending'   => 'Menunggu pembayaran',
-        'paid'      => 'Lunas',
-        'expired'   => 'Kedaluwarsa',
-        'cancelled' => 'Dibatalkan',
-        'refunded'  => 'Dikembalikan',
-    ];
-    $statusLabel = $statuses[$booking->status] ?? ucfirst($booking->status);
+    $statusLabel = \App\Models\Booking::STATUS_LABELS[$booking->status] ?? ucfirst($booking->status);
 @endphp
 
 @section('title', 'E-tiket '.$booking->code)

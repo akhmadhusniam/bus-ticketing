@@ -12,6 +12,8 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 | Pembayaran simulasi | `/pembayaran/{code}` | `PaymentController` | `tickets/payment.blade.php` |
 | E-tiket | `/tiket/{code}` | `TicketLookupController` | `tickets/show.blade.php` |
 | Cek tiket | `/cek-tiket` | `TicketLookupController` | `tickets/lookup.blade.php` |
+| Masuk / daftar / keluar | `/masuk`, `/daftar`, `/keluar` | `AuthController` | `auth/login.blade.php`, `auth/register.blade.php` |
+| Tiket saya (riwayat akun) | `/akun/tiket` | `AccountController` | `account/bookings.blade.php` |
 | Halaman rute (SEO) | `/rute/{origin}/{destination}` | `RouteLandingController` | `routes/landing.blade.php` |
 
 ## Backend penting
@@ -61,6 +63,7 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 |---|---|
 | `tests/Feature/BookingFlowTest.php` | Halaman booking (denah, legenda, counter, `seats[]`), pending booking, pembayaran, konflik kursi. |
 | `tests/Unit/SeatMapTest.php` | Grouping dek/baris, gang, status/simbol, fallback kursi, kapasitas 40/24/14, dan rentang harga. |
+| `tests/Feature/AccountTest.php` | Daftar, masuk/keluar, redirect tamu, booking tersimpan ke `user_id` dan hanya terlihat pemiliknya. |
 | `tests/Feature/ModeFilterTest.php` | Pencarian `mode=bus` vs `mode=shuttle` beserta kapasitas yang tampil. |
 | `tests/Feature/SeatReservationTest.php` | Validasi reservation, stop order, batal/refund. |
 | `tests/Feature/SeatExpiryTest.php` | Kedaluwarsa kursi dan idempotensi. |

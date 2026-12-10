@@ -111,6 +111,7 @@ php artisan test --filter=SeatExpiryTest
 | `tests/Feature/SearchFilterTest.php` | Filter dan sorting hasil pencarian. |
 | `tests/Feature/TripDetailTest.php` | Detail trip dan halaman 404. |
 | `tests/Feature/TicketLookupTest.php` | Cek tiket dengan kode + email. |
+| `tests/Feature/AccountTest.php` | Daftar/masuk, Tiket Saya, isolasi booking per akun. |
 | `tests/Feature/LandingPageTest.php`, `RouteLandingTest.php` | Beranda dan halaman rute/SEO. |
 
 ## Peta folder
@@ -159,6 +160,8 @@ setup-localhost.ps1     bantu setup VirtualHost Apache
 3. Di `/booking/{trip}`, pilih kursi, isi penumpang, titik naik/turun, dan kontak.
 4. Kursi dikunci 15 menit; lanjut ke `/pembayaran/{code}` untuk pembayaran simulasi.
 5. Setelah bayar, e-tiket langsung tersedia di `/tiket/{code}`.
+
+Pemesanan tetap bisa tanpa akun. Bila pelanggan masuk (`/masuk` atau `/daftar`), form kontak terisi otomatis dan pesanan tersimpan ke `bookings.user_id`, lalu tampil di **Tiket Saya** (`/akun/tiket`).
 
 Data demo yang bisa dipakai:
 

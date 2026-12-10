@@ -253,15 +253,15 @@
                     <div class="form-grid">
                         <label class="field">
                             Nama pemesan
-                            <input type="text" name="contact_name" value="{{ old('contact_name') }}" maxlength="120" required>
+                            <input type="text" name="contact_name" value="{{ old('contact_name', auth()->user()?->name) }}" maxlength="120" required>
                         </label>
                         <label class="field">
                             Email
-                            <input type="email" name="contact_email" value="{{ old('contact_email') }}" maxlength="150" required>
+                            <input type="email" name="contact_email" value="{{ old('contact_email', auth()->user()?->email) }}" maxlength="150" required>
                         </label>
                         <label class="field">
                             Nomor telepon
-                            <input type="tel" name="contact_phone" value="{{ old('contact_phone') }}" maxlength="30" required>
+                            <input type="tel" name="contact_phone" value="{{ old('contact_phone', auth()->user()?->phone) }}" maxlength="30" required>
                         </label>
                     </div>
                 </div>
