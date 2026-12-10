@@ -33,7 +33,7 @@
         </div>
     </div>
 
-    <div class="alert" role="status">
+    <div class="alert alert-info" role="status">
         Ini adalah pembayaran simulasi untuk demo. Tidak ada uang sungguhan yang ditagihkan.
     </div>
 
@@ -123,6 +123,7 @@
             el.textContent = String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
             if (ring) {
                 ring.style.setProperty('--timer-progress', Math.round((left / initial) * 100));
+                ring.classList.toggle('is-critical', left <= 180); // merah hanya saat kritis
             }
             if (left > 0) {
                 left--;

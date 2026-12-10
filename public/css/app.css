@@ -1605,6 +1605,14 @@ a:hover { text-decoration-color: var(--signal); text-decoration-thickness: 3px; 
 /* ---------- Halaman umum ---------- */
 .page .lead { color: var(--text-secondary); }
 .lookup-card { border-top: 6px solid var(--signal); }
+.lookup-card form { display: grid; gap: 16px; margin-top: 8px; }
+.lookup-card form .btn { margin-top: 4px; }
+.lookup-card:focus-within { border-top-color: var(--signal); }
+.timer-ring { background: conic-gradient(var(--ink-900) calc(var(--timer-progress, 100) * 1%), var(--surface-alt) 0); }
+.payment-timer strong { color: var(--ink); font-family: var(--font-display); font-size: 1.5rem; letter-spacing: .04em; }
+.timer-ring.is-critical { background: conic-gradient(var(--error) calc(var(--timer-progress, 100) * 1%), var(--surface-alt) 0); }
+.timer-ring.is-critical strong { color: var(--error); }
+.alert-info { background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border); border-left: 4px solid var(--line-bus); }
 .account-item { border-left: 6px solid var(--line-bus); }
 .toast { border-radius: var(--radius-sm); }
 
