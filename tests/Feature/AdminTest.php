@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\Bus;
 use App\Models\BusLayout;
+use App\Models\City;
+use App\Models\Operator;
 use App\Models\Route;
 use App\Models\Trip;
 use App\Models\User;
@@ -178,5 +180,64 @@ class AdminTest extends TestCase
         $this->put(route('admin.routes.update', $route), $fields + ['stops' => $stops])->assertRedirect(route('admin.routes.index'));
         $this->assertSame(180, $route->fresh()->duration_minutes);
         $this->assertSame(170, $route->stops()->get()->last()->offset_minutes);
+    }
+
+    public function test_admin_mengelola_kota_terminal_dan_operator(): void
+    {
+        $fixture = $this->makeTrip();
+        $city = $fixture['boarding']->city;
+        $country = $city->country_id;
+
+        $this->actingAs($this->admin());
+        $this->get(route('admin.cities.index'))->assertOk();
+        $this->get(route('admin.cities.create'))->assertOk();
+
+        $this->post(route('admin.cities.store'), [
+            'name' => 'Kota Uji Baru', 'country_id' => $country, 'timezone' => 'Asia/Makassar', 'is_popular' => '1',
+            'stops' => [['name' => 'Terminal Uji', 'address' => 'Jl. Uji 1'], ['name' => '', 'address' => '']],
+        ])->assertRedirect(route('admin.cities.index'));
+        $created = City::where('name', 'Kota Uji Baru')->firstOrFail();
+        $this->assertSame('kota-uji-baru', $created->slug);
+        $this->assertSame(['Terminal Uji'], $created->busStops()->pluck('name')->all());
+
+        // Nama sama → slug unik; zona waktu di luar daftar ditolak.
+        $this->post(route('admin.cities.store'), ['name' => 'Kota Uji Baru', 'country_id' => $country, 'timezone' => 'Asia/Jakarta']);
+        $this->assertTrue(City::where('slug', 'kota-uji-baru-2')->exists());
+        $this->post(route('admin.cities.store'), ['name' => 'X', 'country_id' => $country, 'timezone' => 'Mars/Base'])->assertSessionHasErrors('timezone');
+
+        // Ubah kota: terminal lama diganti nama di tempat, terminal baru ditambah, slug tetap.
+        $this->get(route('admin.cities.edit', $city))->assertOk()->assertSee($fixture['boarding']->name);
+        $this->put(route('admin.cities.update', $city), [
+            'name' => 'Asal Diganti', 'country_id' => $country, 'timezone' => 'Asia/Jakarta',
+            'stops' => [['id' => $fixture['boarding']->id, 'name' => 'Terminal Asal Baru'], ['name' => 'Agen Kedua']],
+        ])->assertRedirect(route('admin.cities.index'));
+        $this->assertSame($city->slug, $city->fresh()->slug);
+        $this->assertSame('Terminal Asal Baru', $fixture['boarding']->fresh()->name);
+        $this->assertSame(2, $city->busStops()->count());
+
+        // Terminal kota lain tidak bisa diubah lewat form kota ini; nama terminal lama tidak boleh dikosongkan.
+        $this->put(route('admin.cities.update', $city), [
+            'name' => 'Asal Diganti', 'country_id' => $country, 'timezone' => 'Asia/Jakarta',
+            'stops' => [['id' => $fixture['dropping']->id, 'name' => 'Bajakan']],
+        ])->assertSessionHasErrors('stops.0.id');
+        $this->put(route('admin.cities.update', $city), [
+            'name' => 'Asal Diganti', 'country_id' => $country, 'timezone' => 'Asia/Jakarta',
+            'stops' => [['id' => $fixture['boarding']->id, 'name' => '']],
+        ])->assertSessionHasErrors('stops.0.name');
+        $this->assertSame('Terminal Tujuan', $fixture['dropping']->fresh()->name);
+
+        // Operator.
+        $operator = $fixture['trip']->route->operator;
+        $this->get(route('admin.operators.index'))->assertOk()->assertSee($operator->name);
+        $this->get(route('admin.operators.create'))->assertOk();
+        $this->post(route('admin.operators.store'), ['name' => 'PO Uji Baru', 'contact_email' => 'po@example.com', 'is_active' => '1'])
+            ->assertRedirect(route('admin.operators.index'));
+        $this->assertTrue(Operator::where('slug', 'po-uji-baru')->where('is_active', true)->exists());
+        $this->post(route('admin.operators.store'), ['name' => 'PO', 'contact_email' => 'bukan-email'])->assertSessionHasErrors('contact_email');
+
+        $this->get(route('admin.operators.edit', $operator))->assertOk();
+        $this->put(route('admin.operators.update', $operator), ['name' => 'Operator Diganti'])->assertRedirect(route('admin.operators.index'));
+        $this->assertFalse($operator->fresh()->is_active);
+        $this->assertSame('Operator Diganti', $operator->fresh()->name);
     }
 }

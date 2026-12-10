@@ -69,6 +69,16 @@ Route::middleware(['auth', EnsureAdmin::class])->prefix('admin')->name('admin.')
     Route::post('/armada', [Admin\BusController::class, 'store'])->name('buses.store');
     Route::get('/armada/{bus}/ubah', [Admin\BusController::class, 'edit'])->name('buses.edit');
     Route::put('/armada/{bus}', [Admin\BusController::class, 'update'])->name('buses.update');
+    Route::get('/kota', [Admin\CityController::class, 'index'])->name('cities.index');
+    Route::get('/kota/baru', [Admin\CityController::class, 'create'])->name('cities.create');
+    Route::post('/kota', [Admin\CityController::class, 'store'])->name('cities.store');
+    Route::get('/kota/{city}/ubah', [Admin\CityController::class, 'edit'])->name('cities.edit');
+    Route::put('/kota/{city}', [Admin\CityController::class, 'update'])->name('cities.update');
+    Route::get('/operator', [Admin\OperatorController::class, 'index'])->name('operators.index');
+    Route::get('/operator/baru', [Admin\OperatorController::class, 'create'])->name('operators.create');
+    Route::post('/operator', [Admin\OperatorController::class, 'store'])->name('operators.store');
+    Route::get('/operator/{operator}/ubah', [Admin\OperatorController::class, 'edit'])->name('operators.edit');
+    Route::put('/operator/{operator}', [Admin\OperatorController::class, 'update'])->name('operators.update');
 });
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');

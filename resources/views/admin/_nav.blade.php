@@ -4,6 +4,8 @@
     <a class="chip" href="{{ route('admin.trips.index') }}" @if (request()->routeIs('admin.trips.*')) aria-current="page" @endif>Jadwal</a>
     <a class="chip" href="{{ route('admin.routes.index') }}" @if (request()->routeIs('admin.routes.*')) aria-current="page" @endif>Rute</a>
     <a class="chip" href="{{ route('admin.buses.index') }}" @if (request()->routeIs('admin.buses.*')) aria-current="page" @endif>Armada</a>
+    <a class="chip" href="{{ route('admin.cities.index') }}" @if (request()->routeIs('admin.cities.*')) aria-current="page" @endif>Kota &amp; terminal</a>
+    <a class="chip" href="{{ route('admin.operators.index') }}" @if (request()->routeIs('admin.operators.*')) aria-current="page" @endif>Operator</a>
 </nav>
 
 @if (session('status'))
