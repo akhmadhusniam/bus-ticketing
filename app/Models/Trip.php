@@ -31,6 +31,13 @@ class Trip extends Model
         return Vehicle::label($this->manufacturer, $this->vehicle_model, $this->model_year);
     }
 
+    /** Jam berangkat dalam zona kota asal, untuk ditampilkan. */
+    public function localDeparture(): \Illuminate\Support\Carbon
+    {
+        return $this->departure_at->copy()
+            ->setTimezone($this->route->origin?->timezone ?: env('APP_DISPLAY_TIMEZONE', 'Asia/Jakarta'));
+    }
+
     public function route(): BelongsTo
     {
         return $this->belongsTo(Route::class);

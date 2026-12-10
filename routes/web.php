@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\Admin;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\HomeController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\SearchResultsController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TicketLookupController;
 use App\Http\Controllers\TripDetailController;
+use App\Http\Middleware\EnsureAdmin;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -45,6 +47,18 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/keluar', [AuthController::class, 'logout'])->name('logout');
     Route::get('/akun/tiket', [AccountController::class, 'bookings'])->name('account.bookings');
+});
+
+Route::middleware(['auth', EnsureAdmin::class])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/pemesanan', [Admin\BookingController::class, 'index'])->name('bookings.index');
+    Route::get('/pemesanan/{booking}', [Admin\BookingController::class, 'show'])->name('bookings.show');
+    Route::post('/pemesanan/{booking}/batal', [Admin\BookingController::class, 'cancel'])->name('bookings.cancel');
+    Route::post('/pemesanan/{booking}/refund', [Admin\BookingController::class, 'refund'])->name('bookings.refund');
+    Route::get('/jadwal', [Admin\TripController::class, 'index'])->name('trips.index');
+    Route::get('/jadwal/baru', [Admin\TripController::class, 'create'])->name('trips.create');
+    Route::post('/jadwal', [Admin\TripController::class, 'store'])->name('trips.store');
+    Route::post('/jadwal/{trip}/batal', [Admin\TripController::class, 'cancel'])->name('trips.cancel');
 });
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');

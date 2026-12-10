@@ -67,6 +67,9 @@
                     <a href="{{ route('ticket.lookup') }}" @if (request()->routeIs('ticket.*')) aria-current="page" @endif>Cek Tiket</a>
                     @auth
                         <a href="{{ route('account.bookings') }}" @if (request()->routeIs('account.*')) aria-current="page" @endif>Tiket Saya</a>
+                        @if (auth()->user()->isAdmin())
+                            <a href="{{ route('admin.dashboard') }}" @if (request()->routeIs('admin.*')) aria-current="page" @endif>Admin</a>
+                        @endif
                         <form method="POST" action="{{ route('logout') }}" class="nav-form">
                             @csrf
                             <button type="submit" class="nav-link">Keluar</button>

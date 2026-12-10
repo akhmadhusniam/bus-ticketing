@@ -1790,3 +1790,14 @@ a:hover { text-decoration-color: var(--signal); text-decoration-thickness: 3px; 
   .hero-lines { transform: none; }
   .site-footer.is-in .footer-bus { animation: none; transform: translateX(24px); }
 }
+
+/* Panel admin */
+.admin-nav { margin: 0 0 20px; }
+.chip[aria-current="page"] { background: var(--ink-900); border-color: var(--ink-900); color: var(--board-text); }
+.admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.admin-stats .card p { margin: 0; }
+.admin-stat { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--text); }
+.admin-filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin-bottom: 20px; }
+.admin-filter .field { flex: 1 1 220px; }
+.admin-scroll { overflow-x: auto; }
+.page .card + .card, .page .card + .ticket-actions { margin-top: 20px; }

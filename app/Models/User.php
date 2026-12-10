@@ -49,6 +49,12 @@ class User extends Authenticatable
         ];
     }
 
+    // shortcut: operator_admin is not admitted because users has no operator_id to scope their data; add it before letting operators in.
+    public function isAdmin(): bool
+    {
+        return $this->role === 'super_admin';
+    }
+
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class);
