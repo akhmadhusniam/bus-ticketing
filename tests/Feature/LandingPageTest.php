@@ -2,10 +2,15 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Tests\Concerns\MakesBusFixtures;
 use Tests\TestCase;
 
 class LandingPageTest extends TestCase
 {
+    use DatabaseTransactions;
+    use MakesBusFixtures;
+
     public function test_beranda_menampilkan_blok_utama(): void
     {
         $this->get('/')
@@ -34,5 +39,23 @@ class LandingPageTest extends TestCase
             ->assertOk()
             ->assertSee('Cari Shuttle')
             ->assertSee('value="shuttle"', false);
+    }
+
+    public function test_papan_keberangkatan_menampilkan_jadwal_sesuai_moda(): void
+    {
+        $fixture = $this->makeTrip();
+        $trip = $fixture['trip']->load('route.origin');
+        $detailUrl = route('trip.detail', $trip);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Keberangkatan')
+            ->assertSee($trip->route->origin->name)
+            ->assertSee(e($detailUrl), false);
+
+        // Trip fixture memakai armada bus, jadi tidak tampil di papan shuttle.
+        $this->get('/?mode=shuttle')
+            ->assertOk()
+            ->assertDontSee(e($detailUrl).'?', false);
     }
 }

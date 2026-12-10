@@ -7,7 +7,13 @@
     <meta name="description" content="@yield('meta_description', 'Pesan tiket bus online: cari jadwal, bandingkan harga, dan lihat titik naik turun dengan mudah.')">
     <link rel="canonical" href="@yield('canonical', url()->current())">
     @yield('structured_data')
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <script>document.documentElement.classList.add('js');</script>
+    <meta name="theme-color" content="#0e1a2b">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}">
+    <script src="{{ asset('js/app.js') }}?v={{ filemtime(public_path('js/app.js')) }}" defer></script>
 </head>
 <body>
     <div class="page-skeleton" data-page-skeleton aria-hidden="true">
@@ -31,7 +37,10 @@
     @php($activeMode = request()->query('mode') === 'shuttle' ? 'shuttle' : 'bus')
     <header class="site-header">
         <div class="container header-inner">
-            <a href="{{ route('home') }}" class="brand">Tiket<span>ku</span></a>
+            <a href="{{ route('home') }}" class="brand" aria-label="Tiketku, ke beranda">
+                <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="7" /><path d="M8 11h16M8 16h10M8 21h6" /><circle cx="23" cy="21" r="3" /></svg>
+                Tiket<span>ku</span>
+            </a>
             <div class="header-actions">
                 <div class="mode-switch" role="group" aria-label="Switcher moda transportasi">
                     <a class="mode-option {{ $activeMode === 'bus' ? 'active' : '' }}"
@@ -42,17 +51,17 @@
                        @if ($activeMode === 'shuttle') aria-current="true" @endif>Shuttle</a>
                 </div>
                 <nav>
-                    <a href="{{ route('home') }}">Beranda</a>
+                    <a href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Beranda</a>
                     <a href="{{ route('home', ['mode' => $activeMode]) }}#cari">Cari Tiket</a>
-                    <a href="{{ route('ticket.lookup') }}">Cek Tiket</a>
+                    <a href="{{ route('ticket.lookup') }}" @if (request()->routeIs('ticket.*')) aria-current="page" @endif>Cek Tiket</a>
                     @auth
-                        <a href="{{ route('account.bookings') }}">Tiket Saya</a>
+                        <a href="{{ route('account.bookings') }}" @if (request()->routeIs('account.*')) aria-current="page" @endif>Tiket Saya</a>
                         <form method="POST" action="{{ route('logout') }}" class="nav-form">
                             @csrf
                             <button type="submit" class="nav-link">Keluar</button>
                         </form>
                     @else
-                        <a href="{{ route('login') }}">Masuk</a>
+                        <a href="{{ route('login') }}" @if (request()->routeIs('login', 'register')) aria-current="page" @endif>Masuk</a>
                     @endauth
                 </nav>
             </div>
@@ -63,10 +72,28 @@
         @yield('content')
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" data-footer>
+        <div class="footer-road" aria-hidden="true">
+            <svg class="footer-bus" viewBox="0 0 120 48" focusable="false">
+                <rect class="bus-body" x="2" y="4" width="112" height="34" rx="8" />
+                <rect class="bus-window" x="12" y="10" width="16" height="12" rx="2" /><rect class="bus-window" x="32" y="10" width="16" height="12" rx="2" />
+                <rect class="bus-window" x="52" y="10" width="16" height="12" rx="2" /><rect class="bus-window" x="72" y="10" width="16" height="12" rx="2" />
+                <rect class="bus-front" x="94" y="10" width="14" height="16" rx="2" />
+                <circle class="bus-wheel" cx="26" cy="40" r="6" /><circle class="bus-wheel" cx="92" cy="40" r="6" />
+            </svg>
+        </div>
         <div class="container footer-inner">
-            <span>&copy; {{ date('Y') }} Tiketku. Semua hak dilindungi.</span>
-            <span>Bus &amp; shuttle antar kota, satu tempat.</span>
+            <div class="footer-brand">
+                <strong>Tiket<span>ku</span></strong>
+                <span>Bus &amp; shuttle antar kota, satu tempat.</span>
+            </div>
+            <nav class="footer-links" aria-label="Tautan footer">
+                <a href="{{ route('home') }}#cari">Cari tiket</a>
+                <a href="{{ route('ticket.lookup') }}">Cek tiket</a>
+                <a href="{{ route('sitemap') }}">Peta situs</a>
+            </nav>
+            <p class="footer-last-stop">Halte terakhir. Terima kasih sudah ikut sampai ujung jalur.</p>
+            <span class="footer-copy">&copy; {{ date('Y') }} Tiketku. Semua hak dilindungi.</span>
         </div>
     </footer>
 

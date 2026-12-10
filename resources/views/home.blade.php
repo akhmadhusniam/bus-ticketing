@@ -36,28 +36,84 @@
 
 @section('content')
 <section class="hero">
+    <svg class="hero-lines" aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <path d="M-40 470 C 220 470, 260 300, 520 300 S 860 120, 1240 140" />
+        <path d="M-40 540 C 300 540, 420 420, 700 420 S 1000 300, 1240 320" />
+        <path d="M120 -20 C 120 160, 300 220, 460 220 S 760 360, 760 640" />
+        <circle cx="520" cy="300" r="7" /><circle cx="700" cy="420" r="7" /><circle cx="460" cy="220" r="7" />
+    </svg>
     <div class="container hero-container">
-        <div class="hero-copy">
-            <span class="hero-eyebrow">{{ $isShuttle ? 'Shuttle antar kota' : 'Bus antar kota' }}</span>
-            <h1>{{ $isShuttle ? 'Naik shuttle, sampai tepat waktu.' : 'Perjalanan nyaman dimulai di sini.' }}</h1>
-            <p class="lead">Bandingkan jadwal, harga, dan fasilitas dalam satu pencarian. Pilih kursi favorit, lalu terima e-tiket tanpa antre.</p>
-            <div class="hero-highlights" aria-label="Keunggulan pencarian">
-                <span>&#10003; Tanpa antre</span>
-                <span>&#10003; Kursi pilihan</span>
-                <span>&#10003; E-tiket instan</span>
-            </div>
-            @if ($popularRoutes->isNotEmpty())
-                <div class="hero-quick">
-                    <span class="hero-quick-label">Rute cepat</span>
-                    @foreach ($popularRoutes->take(3) as $quickRoute)
-                        <button type="button" class="quick-route" data-search-form="cari"
-                                data-origin="{{ $quickRoute->origin_city_id }}"
-                                data-destination="{{ $quickRoute->destination_city_id }}">
-                            {{ $quickRoute->origin->name }} <span aria-hidden="true">&rarr;</span> {{ $quickRoute->destination->name }}
-                        </button>
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <span class="hero-eyebrow" data-scramble>{{ $isShuttle ? 'Peron shuttle · antar kota' : 'Peron bus · antar kota' }}</span>
+                <h1 class="flip-title">
+                    @if ($isShuttle)
+                        Shuttle <mark>tepat waktu</mark>, kursi pasti.
+                    @else
+                        Jalur Anda <mark>berangkat</mark> dari sini.
+                    @endif
+                </h1>
+                <p class="lead">Bandingkan jadwal, harga, dan fasilitas dalam satu pencarian. Pilih kursi favorit, lalu terima e-tiket tanpa antre.</p>
+                <ul class="hero-highlights" aria-label="Keunggulan pencarian">
+                    @foreach (['Tanpa antre', 'Kursi pilihan', 'E-tiket instan'] as $highlight)
+                        <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{{ $highlight }}</li>
                     @endforeach
-                </div>
-            @endif
+                </ul>
+                @if ($popularRoutes->isNotEmpty())
+                    <div class="hero-quick">
+                        <span class="hero-quick-label">Rute cepat</span>
+                        @foreach ($popularRoutes->take(3) as $quickRoute)
+                            <button type="button" class="quick-route" data-search-form="cari"
+                                    data-origin="{{ $quickRoute->origin_city_id }}"
+                                    data-destination="{{ $quickRoute->destination_city_id }}">
+                                {{ $quickRoute->origin->name }} <span aria-hidden="true">&rarr;</span> {{ $quickRoute->destination->name }}
+                            </button>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+
+            <section class="board" aria-labelledby="board-title" data-board>
+                <header class="board-head">
+                    <span class="board-title" id="board-title">Keberangkatan</span>
+                    <span class="board-clock" data-clock data-timezone="{{ $displayTimezone }}">{{ now($displayTimezone)->format('H:i') }}</span>
+                </header>
+                <div class="board-cols" aria-hidden="true"><span>Jam</span><span>Tujuan</span><span>Status</span></div>
+                @if ($departures->isEmpty())
+                    <p class="board-empty">Belum ada jadwal terdekat. Impor ulang <code>database/seed.sql</code> untuk jadwal demo.</p>
+                @else
+                    <ol class="board-rows" data-board-rows>
+                        @foreach ($departures as $departure)
+                            @php
+                                $tz = $departure->route->origin->timezone ?: $displayTimezone;
+                                $local = $departure->departure_at->copy()->setTimezone($tz);
+                                $seatsLeft = (int) $departure->available_seats;
+                                $tripMode = $departure->bus->service_mode ?? 'bus';
+                            @endphp
+                            <li class="board-row" @if ($loop->index >= 5) hidden @endif>
+                                <a href="{{ route('trip.detail', [
+                                        'trip' => $departure,
+                                        'origin' => $departure->route->origin_city_id,
+                                        'destination' => $departure->route->destination_city_id,
+                                        'date' => $local->toDateString(),
+                                        'passengers' => 1,
+                                        'mode' => $tripMode,
+                                    ]) }}">
+                                    <span class="board-time" data-flap>{{ $local->format('H:i') }}</span>
+                                    <span class="board-dest">
+                                        <strong data-scramble>{{ $departure->route->origin->name }} → {{ $departure->route->destination->name }}</strong>
+                                        <small class="board-op"><i class="line-dot line-{{ $tripMode }}" aria-hidden="true"></i>{{ $departure->bus->operator?->name }} · {{ $local->translatedFormat('D d M') }}</small>
+                                    </span>
+                                    <span class="board-status {{ $seatsLeft === 0 ? 'is-full' : ($seatsLeft <= 5 ? 'is-low' : '') }}">
+                                        {{ $seatsLeft === 0 ? 'Penuh' : $seatsLeft.' kursi' }}
+                                    </span>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ol>
+                @endif
+                <footer class="board-foot">Ketuk baris untuk melihat detail perjalanan</footer>
+            </section>
         </div>
 
         <form id="cari" class="search-card hero-search" method="GET" action="{{ route('search') }}">
@@ -154,16 +210,29 @@
     </div>
 </section>
 
+@if ($cities->isNotEmpty())
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            @for ($pass = 0; $pass < 2; $pass++)
+                @foreach ($cities as $city)
+                    <span class="marquee-item">{{ $city->name }}</span>
+                    <svg class="marquee-sep" viewBox="0 0 32 20" focusable="false"><rect x="1" y="2" width="26" height="13" rx="3" /><circle cx="8" cy="17" r="2.4" /><circle cx="21" cy="17" r="2.4" /><path d="M5 6h7M15 6h7" /></svg>
+                @endforeach
+            @endfor
+        </div>
+    </div>
+@endif
+
 <section class="section promo-section">
     <div class="container">
         <div class="section-head">
             <div>
                 <span class="section-kicker">Hemat lebih banyak</span>
-                <h2>Promo dengan kode voucher</h2>
+                <h2 class="section-title"><span>Promo dengan kode voucher</span></h2>
             </div>
             <p class="section-note">Salin kode, lalu masukkan saat pembayaran.</p>
         </div>
-        <div class="promo-grid">
+        <div class="promo-grid reveal">
             @foreach ($promos as $promo)
                 <article class="promo-card">
                     <span class="promo-tag">Voucher</span>
@@ -179,7 +248,7 @@
     </div>
 </section>
 
-<section class="trust-band">
+<section class="trust-band" data-countup>
     <div class="container trust-grid">
         <div class="trust-item"><strong>{{ number_format($stats['rating'], 1) }}<span>/5</span></strong><span>rata-rata ulasan penumpang</span></div>
         <div class="trust-item"><strong>{{ $stats['routes'] }}</strong><span>rute aktif</span></div>
@@ -193,11 +262,11 @@
         <div class="section-head">
             <div>
                 <span class="section-kicker">Mitra perjalanan</span>
-                <h2>Operator bus & shuttle pilihan</h2>
+                <h2 class="section-title"><span>Operator bus & shuttle pilihan</span></h2>
             </div>
             <p class="section-note">Armada terawat dengan titik naik yang jelas.</p>
         </div>
-        <div class="operator-grid">
+        <div class="operator-grid reveal">
             @forelse ($operators as $operator)
                 <article class="operator-card">
                     @if ($operator->logo_path)
@@ -222,36 +291,39 @@
         <div class="section-head">
             <div>
                 <span class="section-kicker">Mulai dari mana</span>
-                <h2>Rute favorit penumpang</h2>
+                <h2 class="section-title"><span>Rute favorit penumpang</span></h2>
             </div>
             <p class="section-note">Klik rute untuk melihat jadwal dan halaman informasinya.</p>
         </div>
-        <div class="favorite-grid">
-            @if ($popular->isNotEmpty())
-                <div class="favorite-block">
-                    <h3>Kota populer</h3>
-                    <div class="chips">
-                        @foreach ($popular as $city)
-                            <a class="chip" href="{{ route('home', ['to' => $city->id, 'mode' => $mode]) }}#cari">{{ $city->name }}</a>
-                        @endforeach
-                    </div>
-                </div>
-            @endif
+        @if ($popularRoutes->isNotEmpty())
+            <div class="route-bento reveal-stagger">
+                @foreach ($popularRoutes as $popularRoute)
+                    <a class="route-card spot reveal" style="--i: {{ $loop->index }}"
+                       href="{{ route('route.landing', [
+                           'origin' => $popularRoute->origin->slug,
+                           'destination' => $popularRoute->destination->slug,
+                       ]) }}">
+                        <span class="route-card-line" aria-hidden="true"><i></i><i></i></span>
+                        <span class="route-card-cities">
+                            <strong>{{ $popularRoute->origin->name }}</strong>
+                            <strong>{{ $popularRoute->destination->name }}</strong>
+                        </span>
+                        <span class="route-card-cta">Lihat jadwal <span aria-hidden="true">&rarr;</span></span>
+                    </a>
+                @endforeach
+            </div>
+        @endif
 
-            @if ($popularRoutes->isNotEmpty())
-                <div class="favorite-block">
-                    <h3>Rute populer</h3>
-                    <div class="chips">
-                        @foreach ($popularRoutes as $popularRoute)
-                            <a class="chip" href="{{ route('route.landing', [
-                                'origin' => $popularRoute->origin->slug,
-                                'destination' => $popularRoute->destination->slug,
-                            ]) }}">{{ $popularRoute->origin->name }} – {{ $popularRoute->destination->name }}</a>
-                        @endforeach
-                    </div>
+        @if ($popular->isNotEmpty())
+            <div class="favorite-block">
+                <h3>Kota populer</h3>
+                <div class="chips">
+                    @foreach ($popular as $city)
+                        <a class="chip" href="{{ route('home', ['to' => $city->id, 'mode' => $mode]) }}#cari">{{ $city->name }}</a>
+                    @endforeach
                 </div>
-            @endif
-        </div>
+            </div>
+        @endif
     </div>
 </section>
 
@@ -260,11 +332,11 @@
         <div class="section-head">
             <div>
                 <span class="section-kicker">Cara kerja</span>
-                <h2>Tiga langkah sampai berangkat</h2>
+                <h2 class="section-title"><span>Tiga langkah sampai berangkat</span></h2>
             </div>
             <p class="section-note">Tanpa langkah tersembunyi.</p>
         </div>
-        <div class="steps steps-three">
+        <div class="steps steps-three reveal">
             <div class="step"><span class="num">1</span><h3>Cari & bandingkan</h3><p>Isi rute dan tanggal, lalu filter jadwal, harga, dan fasilitas.</p></div>
             <div class="step"><span class="num">2</span><h3>Pilih kursi</h3><p>Lihat denah kursi, titik naik, dan titik turun sebelum membayar.</p></div>
             <div class="step"><span class="num">3</span><h3>Simpan e-tiket</h3><p>Cek tiket kapan saja memakai kode booking dan email pemesan.</p></div>
@@ -277,11 +349,11 @@
         <div class="section-head">
             <div>
                 <span class="section-kicker">Dari penumpang</span>
-                <h2>Kata mereka yang sudah berangkat</h2>
+                <h2 class="section-title"><span>Kata mereka yang sudah berangkat</span></h2>
             </div>
             <p class="section-note">Ulasan dari perjalanan nyata.</p>
         </div>
-        <div class="review-grid">
+        <div class="review-grid reveal">
             @foreach ($reviews as $review)
                 <article class="review-card">
                     <div class="review-stars" aria-label="Rating 5 dari 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
@@ -300,7 +372,7 @@
     <div class="container faq-layout">
         <div class="faq-intro">
             <span class="section-kicker">Butuh bantuan?</span>
-            <h2>Pertanyaan umum</h2>
+            <h2 class="section-title"><span>Pertanyaan umum</span></h2>
             <p class="muted">Jawaban singkat sebelum Anda memesan.</p>
         </div>
         <div class="faq-list">

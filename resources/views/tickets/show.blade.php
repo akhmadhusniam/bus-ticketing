@@ -44,7 +44,12 @@
     <div class="ticket-top">
         <div>
             <h1>E-tiket</h1>
-            <p class="muted">Kode booking <strong>{{ $booking->code }}</strong></p>
+            <p class="muted">Kode booking
+                <button type="button" class="code-stamp" data-copy-code="{{ $booking->code }}" aria-label="Salin kode booking {{ $booking->code }}">
+                    <strong>{{ $booking->code }}</strong>
+                    <span class="stamp" aria-hidden="true">Disalin</span>
+                </button>
+            </p>
         </div>
         <div class="ticket-actions">
             <span class="status status-{{ $booking->status }}">{{ $statusLabel }}</span>

@@ -66,7 +66,7 @@
                     $arrive = $trip->arrival_at->copy()->setTimezone($destinationTz);
                 @endphp
 
-                <article class="trip-card">
+                <article class="trip-card mode-{{ $trip->service_mode ?? 'bus' }}">
                     <div class="trip-main">
                         <div class="trip-operator">
                             {{ $trip->operator_name }}

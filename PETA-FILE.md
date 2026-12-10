@@ -47,7 +47,7 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 | Berkas | Fungsi |
 |---|---|
 | `resources/views/layouts/app.blade.php` | Header, switcher Bus/Shuttle, footer, meta/JSON-LD, skeleton navigasi, dan toast global. |
-| `resources/views/home.blade.php` | Hero, search bar ringkas (tanggal pulang opsional lewat toggle), promo voucher, trust band, testimoni, FAQ. |
+| `resources/views/home.blade.php` | Hero tinta + papan keberangkatan (data `departures` dari `HomeController`, disaring per moda), pita kota (marquee), bento rute,  search bar ringkas (tanggal pulang opsional lewat toggle), promo voucher, trust band, testimoni, FAQ. |
 | `resources/views/search/results.blade.php` | Daftar hasil (label moda + kapasitas/sisa kursi) + panel filter kiri (drawer bottom-sheet di mobile) + chip filter aktif. |
 | `resources/views/routes/show.blade.php` | Halaman rute dengan jadwal bus/shuttle, kapasitas, dan tautan detail yang membawa `mode`. |
 | `resources/views/trips/show.blade.php` | Detail trip dengan badge moda, kapasitas, dan kursi tersedia. |
@@ -55,6 +55,8 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 | `resources/views/components/flow-stepper.blade.php` | Komponen stepper 5 langkah bersama (Cari → Detail → Kursi → Pembayaran → E-tiket), lengkap dengan `aria-current` dan state teks. |
 | `resources/views/tickets/payment.blade.php` | Metode bayar, countdown 15 menit, dan stepper langkah 4. |
 | `resources/views/tickets/show.blade.php` | E-tiket cetak dengan stepper langkah 5 (atau 4 bila belum lunas). |
+| `DESIGN.md` | Spesifikasi visual "Papan Terminal": token warna, font (Barlow Condensed + Plus Jakarta Sans), komponen, gerak L2, do/don't, responsif. Rujukan utama sebelum mengubah tampilan. |
+| `public/js/app.js` | Lapisan gerak vanilla: judul split-flap, papan keberangkatan (ubin jam + rotasi 6 detik), scramble, reveal saat scroll, header mengecil, angka statistik, sorotan kartu rute, stempel salin kode e-tiket, bus di footer. Menghormati `prefers-reduced-motion`. |
 | `public/css/app.css` | Satu-satunya sumber token desain (`:root`, termasuk `--seat-tracks`) dan komponen CSS: `.btn`, `.card`, `.badge`, `.status`, `.seat-*`, `.bus-map`, `.bus-front`, `.bus-aisle`, `.bus-rear`, `.flow-steps`, `.payment-*`, `.booking-layout`, `.page-skeleton`, `.toast`. |
 
 ## Test
