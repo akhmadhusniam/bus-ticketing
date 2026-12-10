@@ -1310,7 +1310,7 @@ a:hover { text-decoration-color: var(--signal); text-decoration-thickness: 3px; 
 .price, .summary-total strong, .detail-price strong, .trip-time, .timeline-time, .trust-item strong, code {
   font-family: var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: .02em;
 }
-.price { font-size: 1.7rem; font-weight: 700; color: var(--ink); }
+.price { font-size: 1.7rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
 .trip-time { font-size: 1.9rem; font-weight: 700; line-height: 1; }
 
 /* ---------- Tombol ---------- */
@@ -1608,6 +1608,103 @@ a:hover { text-decoration-color: var(--signal); text-decoration-thickness: 3px; 
 .account-item { border-left: 6px solid var(--line-bus); }
 .toast { border-radius: var(--radius-sm); }
 
+/* ---------- Tombol sekunder & ikon ---------- */
+.btn-outline { background: transparent; border-color: var(--ink-900); color: var(--ink); }
+.btn-outline:hover { background: var(--ink-900); border-color: var(--ink-900); color: var(--board-text); }
+.btn-icon { width: 18px; height: 18px; margin-right: 8px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.badge-bus::before, .badge-shuttle::before { content: ""; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--line-bus); display: inline-block; }
+.badge-shuttle::before { background: var(--line-shuttle); }
+
+/* ---------- Detail trip: strip perjalanan ---------- */
+.journey { --line: var(--line-bus); margin: 24px 0; background: var(--ink-900); color: var(--board-text); border-radius: var(--radius-lg); overflow: hidden; }
+.journey.mode-shuttle { --line: var(--line-shuttle); }
+.journey-route { display: grid; grid-template-columns: auto minmax(120px, 1fr) auto; gap: 24px; align-items: center; padding: 28px 32px; }
+.journey-end { display: flex; flex-direction: column; gap: 2px; }
+.journey-end-to { text-align: right; align-items: flex-end; }
+.journey-label { font-family: var(--font-display); font-size: .85rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--board-dim); }
+.journey-time { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1; font-variant-numeric: tabular-nums; color: var(--signal); }
+.journey-city { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; text-transform: uppercase; letter-spacing: .04em; }
+.journey-date { color: var(--board-dim); font-size: .85rem; }
+.journey-line { position: relative; height: 4px; background: var(--line); border-radius: 2px; margin: 0 10px; }
+.journey-line::before, .journey-line::after { content: ""; position: absolute; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: var(--ink-900); border: 4px solid var(--line); transform: translateY(-50%); }
+.journey-line::before { left: -14px; }
+.journey-line::after { right: -14px; }
+.journey-line span { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); white-space: nowrap; padding: 4px 10px; border-radius: 4px; background: var(--ink-2); border: 1px solid var(--ink-3); font-family: var(--font-display); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; }
+.journey-facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; background: var(--ink-2); border-top: 1px solid var(--ink-3); }
+.journey-facts > div { padding: 16px 32px; border-right: 1px solid var(--ink-3); }
+.journey-facts > div:last-child { border-right: 0; }
+.journey-facts dt { font-family: var(--font-display); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--board-dim); }
+.journey-facts dd { margin: 2px 0 0; font-weight: 600; }
+.journey-facts .seat-progress { display: block; margin-top: 8px; background: var(--ink-3); }
+.journey-facts .seat-progress span { background: var(--signal); }
+
+/* Garis halte transit */
+.timeline { padding-left: 0; }
+.timeline li { padding-bottom: 22px; }
+.timeline li:not(:last-child)::before { left: 66px; top: 22px; bottom: -4px; width: 4px; background: var(--line-bus); border-radius: 2px; }
+.timeline li::after { content: ""; position: absolute; left: 60px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 4px solid var(--line-bus); box-sizing: border-box; }
+.timeline-time { flex: 0 0 52px; font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+.timeline-body { padding-left: 34px; }
+.timeline-body strong { font-size: 1.02rem; }
+
+/* ---------- E-tiket: boarding pass ---------- */
+.pass { --line: var(--line-bus); display: grid; grid-template-columns: minmax(0, 1fr) 260px; margin: 24px 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); }
+.pass.mode-shuttle { --line: var(--line-shuttle); }
+.pass-main { min-width: 0; }
+.pass-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 28px; background: var(--ink-900); color: var(--board-text); border-bottom: 4px solid var(--signal); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pass-brand { display: inline-flex; align-items: center; font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; text-transform: uppercase; }
+.pass-brand span { color: var(--signal); }
+.pass-brand .brand-mark { width: 26px; height: 26px; margin-right: 10px; }
+.pass-kind { font-family: var(--font-display); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--board-dim); font-size: .9rem; }
+.pass-route { display: grid; grid-template-columns: auto minmax(80px, 1fr) auto; gap: 20px; align-items: center; padding: 28px 28px 20px; }
+.pass-end { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pass-end-to { text-align: right; align-items: flex-end; }
+.pass-label { font-family: var(--font-display); font-size: .8rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--text-tertiary); }
+.pass-city { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: .95; text-transform: uppercase; overflow-wrap: anywhere; }
+.pass-time { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.pass-stop { color: var(--text-secondary); font-size: .88rem; }
+.pass-line { position: relative; height: 4px; margin: 0 8px; background: var(--line); border-radius: 2px; }
+.pass-line::before, .pass-line::after { content: ""; position: absolute; top: 50%; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 4px solid var(--line); transform: translateY(-50%); box-sizing: border-box; }
+.pass-line::before { left: -10px; }
+.pass-line::after { right: -10px; }
+.pass-duration { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); font-family: var(--font-display); font-weight: 600; letter-spacing: .08em; color: var(--text-secondary); white-space: nowrap; }
+.pass-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 28px; border-block: 2px dashed var(--border); }
+.pass-meta > div { padding: 14px 12px 14px 0; }
+.pass-meta dt { font-family: var(--font-display); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-tertiary); }
+.pass-meta dd { margin: 2px 0 0; font-weight: 700; overflow-wrap: anywhere; }
+.pass-seats { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: .06em; }
+.pass-passengers { padding: 18px 28px 22px; }
+.pass-passengers h2 { font-size: 1.3rem; margin: 0; }
+.pass-stub { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 28px 22px; text-align: center; background: var(--surface-warm); border-left: 2px dashed var(--border-strong); }
+.pass-stub::before, .pass-stub::after { content: ""; position: absolute; left: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--bg); border: 1px solid var(--border); }
+.pass-stub::before { top: -13px; }
+.pass-stub::after { bottom: -13px; }
+.pass-stub .code-stamp { margin-left: 0; }
+.pass-stub .ticket-qr { padding: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.pass-stub small { font-size: .78rem; line-height: 1.4; }
+.pass-void { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 22px 12px; border: 2px dashed var(--border-strong); border-radius: var(--radius-sm); color: var(--text-secondary); font-size: .85rem; }
+.pass-void strong { font-family: var(--font-display); font-size: 1.3rem; text-transform: uppercase; letter-spacing: .06em; color: var(--warning); }
+.ticket-card { border-top: 1px solid var(--border); }
+.ticket-actions .btn { width: auto; }
+.detail-layout aside .btn-block { margin-top: 20px; }
+
+/* ---------- Halaman error ---------- */
+.error-body { min-height: 100vh; margin: 0; background: var(--ink-900); color: var(--board-text); }
+.error-page { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; min-height: 100vh; padding: 32px 20px; box-sizing: border-box; }
+.error-brand { font-size: 1.8rem; }
+.error-board { width: min(560px, 100%); }
+.error-flaps { position: relative; z-index: 1; display: flex; justify-content: center; gap: 10px; padding: 32px 20px 8px; }
+.error-flaps .flap { min-width: 1.1em; font-family: var(--font-display); font-weight: 700; font-size: clamp(4rem, 14vw, 7rem); line-height: 1.15; border-radius: 8px; animation: flap-in .6s cubic-bezier(.3, .7, .4, 1) both; }
+.error-flaps .flap:nth-child(2) { animation-delay: .12s; }
+.error-flaps .flap:nth-child(3) { animation-delay: .24s; }
+.error-copy { position: relative; z-index: 1; padding: 12px 28px 30px; text-align: center; }
+.error-copy h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 10px; color: var(--board-text); }
+.error-copy p { margin: 0; color: var(--board-dim); }
+.error-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.error-actions .btn { width: auto; min-width: 180px; }
+.error-actions .btn-outline { border-color: var(--board-dim); color: var(--board-text); }
+.error-actions .btn-outline:hover { background: var(--board-text); color: var(--ink); border-color: var(--board-text); }
+
 /* ---------- Responsif ---------- */
 @media (max-width: 1024px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
@@ -1626,6 +1723,20 @@ a:hover { text-decoration-color: var(--signal); text-decoration-thickness: 3px; 
   .site-header nav > :first-child { margin-left: auto; } /* rata kanan tanpa memotong awal saat overflow */
   .site-header nav::-webkit-scrollbar { display: none; }
   .site-header nav a, .site-header .nav-link { white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 860px) {
+  .pass { grid-template-columns: 1fr; }
+  .pass-stub { border-left: 0; border-top: 2px dashed var(--border-strong); }
+  .pass-stub::before { top: -13px; left: -13px; }
+  .pass-stub::after { top: -13px; bottom: auto; left: auto; right: -13px; }
+  .pass-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journey-facts { grid-template-columns: 1fr; }
+  .journey-facts > div { border-right: 0; border-bottom: 1px solid var(--ink-3); }
+}
+@media print {
+  .pass { box-shadow: none; break-inside: avoid; }
+  .code-stamp { border-style: solid; }
+  .flow-steps, .ticket-page > p { display: none !important; }
 }
 @media (max-width: 720px) {
   .section { padding: 56px 0; }
@@ -1646,6 +1757,12 @@ a:hover { text-decoration-color: var(--signal); text-decoration-thickness: 3px; 
   .brand-mark { width: 26px; height: 26px; }
   .mode-option { padding: 4px 10px; }
   .board-op { display: none; }
+  .journey-route, .pass-route { grid-template-columns: 1fr; gap: 28px; }
+  .journey-end-to, .pass-end-to { text-align: left; align-items: flex-start; }
+  .journey-line, .pass-line { width: 4px; height: 44px; margin: 0 0 0 10px; }
+  .journey-line::before, .pass-line::before { left: 50%; top: -10px; transform: translateX(-50%); }
+  .journey-line::after, .pass-line::after { left: 50%; right: auto; top: auto; bottom: -10px; transform: translateX(-50%); }
+  .journey-line span, .pass-duration { left: 22px; bottom: auto; top: 50%; transform: translateY(-50%); }
   .hero-search-grid, .hero-search-grid.has-return { grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); }
 }
 

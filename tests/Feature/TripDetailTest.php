@@ -26,6 +26,9 @@ class TripDetailTest extends TestCase
 
     public function test_detail_tidak_ditemukan_menghasilkan_404(): void
     {
-        $this->get('/trip/999999')->assertNotFound();
+        $this->get('/trip/999999')
+            ->assertNotFound()
+            ->assertSee('Jalur tidak ditemukan')
+            ->assertSee('Cek tiket saya');
     }
 }

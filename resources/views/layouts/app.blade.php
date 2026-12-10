@@ -9,6 +9,17 @@
     @yield('structured_data')
     <script>document.documentElement.classList.add('js');</script>
     <meta name="theme-color" content="#0e1a2b">
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tiketku">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:title" content="@yield('title') — Tiketku">
+    <meta property="og:description" content="@yield('meta_description', 'Pesan tiket bus & shuttle antar kota: bandingkan jadwal, pilih kursi, dan terima e-tiket instan.')">
+    <meta property="og:url" content="@yield('canonical', url()->current())">
+    <meta property="og:image" content="{{ asset('images/og-tiketku.png') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">

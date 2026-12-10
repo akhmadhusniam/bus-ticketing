@@ -54,7 +54,10 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 | `resources/views/trips/booking.blade.php` | Denah skematis sesuai kapasitas (depan/belakang, gang, dek/baris), checkbox `seats[]` sebagai source of truth, form penumpang, titik naik/turun. |
 | `resources/views/components/flow-stepper.blade.php` | Komponen stepper 5 langkah bersama (Cari → Detail → Kursi → Pembayaran → E-tiket), lengkap dengan `aria-current` dan state teks. |
 | `resources/views/tickets/payment.blade.php` | Metode bayar, countdown 15 menit, dan stepper langkah 4. |
-| `resources/views/tickets/show.blade.php` | E-tiket cetak dengan stepper langkah 5 (atau 4 bila belum lunas). |
+| `resources/views/tickets/show.blade.php` | E-tiket berbentuk boarding pass (rute, jam, kursi, sobekan berisi kode + QR), siap cetak; stepper langkah 5 (atau 4 bila belum lunas). |
+| `resources/views/trips/show.blade.php` | Detail trip dengan strip perjalanan (jam besar, garis rute, durasi/jarak, sisa kursi) dan garis halte transit. |
+| `resources/views/errors/` | Halaman 403/404/419/429/500/503 bergaya papan peron; layout mandiri tanpa sesi/DB agar tetap tampil saat aplikasi bermasalah. |
+| `public/favicon.svg`, `public/images/og-tiketku.png` | Ikon tab dan gambar pratinjau tautan (Open Graph 1200×630) yang dipasang di `layouts/app.blade.php`. |
 | `DESIGN.md` | Spesifikasi visual "Papan Terminal": token warna, font (Barlow Condensed + Plus Jakarta Sans), komponen, gerak L2, do/don't, responsif. Rujukan utama sebelum mengubah tampilan. |
 | `public/js/app.js` | Lapisan gerak vanilla: judul split-flap, papan keberangkatan (ubin jam + rotasi 6 detik), scramble, reveal saat scroll, header mengecil, angka statistik, sorotan kartu rute, stempel salin kode e-tiket, bus di footer. Menghormati `prefers-reduced-motion`. |
 | `public/css/app.css` | Satu-satunya sumber token desain (`:root`, termasuk `--seat-tracks`) dan komponen CSS: `.btn`, `.card`, `.badge`, `.status`, `.seat-*`, `.bus-map`, `.bus-front`, `.bus-aisle`, `.bus-rear`, `.flow-steps`, `.payment-*`, `.booking-layout`, `.page-skeleton`, `.toast`. |

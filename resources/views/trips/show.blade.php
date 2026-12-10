@@ -5,6 +5,8 @@
     $destinationTimezone = $trip->route->destination?->timezone ?: $originTimezone;
     $depart = $trip->departure_at->copy()->setTimezone($originTimezone);
     $arrive = $trip->arrival_at->copy()->setTimezone($destinationTimezone);
+    $mode = $trip->bus->service_mode === 'shuttle' ? 'shuttle' : 'bus';
+    $seatPercent = $capacity > 0 ? (int) round($availableSeats / $capacity * 100) : 0;
 @endphp
 
 @section('title', 'Detail '.$trip->route->origin->name.' - '.$trip->route->destination->name)
@@ -23,7 +25,7 @@
         <div>
             <h1>
                 {{ $trip->bus->operator->name }}
-                <span class="badge">{{ $trip->bus->service_mode === 'shuttle' ? 'Shuttle' : 'Bus' }}</span>
+                <span class="badge badge-{{ $mode }}">{{ $mode === 'shuttle' ? 'Shuttle' : 'Bus' }}</span>
             </h1>
             <p class="muted">{{ $trip->route->origin->name }} &rarr; {{ $trip->route->destination->name }}</p>
         </div>
@@ -33,30 +35,34 @@
         </div>
     </div>
 
-    <div class="card detail-summary">
-        <div>
-            <span class="muted small">Berangkat</span>
-            <strong>{{ $depart->translatedFormat('D, d M Y · H:i') }}</strong>
-            <span class="muted small">{{ $originTimezone }}</span>
+    <section class="journey mode-{{ $mode }}" aria-label="Ringkasan perjalanan">
+        <div class="journey-route">
+            <div class="journey-end">
+                <span class="journey-label">Berangkat</span>
+                <strong class="journey-time">{{ $depart->format('H:i') }}</strong>
+                <span class="journey-city">{{ $trip->route->origin->name }}</span>
+                <span class="journey-date">{{ $depart->translatedFormat('D, d M Y') }} &middot; {{ $originTimezone }}</span>
+            </div>
+            <div class="journey-line" aria-hidden="true">
+                <span>{{ intdiv($duration, 60) }} jam {{ $duration % 60 }} menit{{ $distance ? ' · '.$distance.' km' : '' }}</span>
+            </div>
+            <div class="journey-end journey-end-to">
+                <span class="journey-label">Tiba</span>
+                <strong class="journey-time">{{ $arrive->format('H:i') }}</strong>
+                <span class="journey-city">{{ $trip->route->destination->name }}</span>
+                <span class="journey-date">{{ $arrive->translatedFormat('D, d M Y') }} &middot; {{ $destinationTimezone }}</span>
+            </div>
         </div>
-        <div>
-            <span class="muted small">Tiba</span>
-            <strong>{{ $arrive->translatedFormat('D, d M Y · H:i') }}</strong>
-            <span class="muted small">{{ $destinationTimezone }}</span>
-        </div>
-        <div>
-            <span class="muted small">Durasi</span>
-            <strong>{{ intdiv($duration, 60) }} jam {{ $duration % 60 }} menit</strong>
-        </div>
-        <div>
-            <span class="muted small">Kapasitas kursi</span>
-            <strong>{{ $capacity }} kursi &middot; tersedia {{ $availableSeats }}</strong>
-        </div>
-        <div>
-            <span class="muted small">Armada</span>
-            <strong>{{ $vehicleLabel }}</strong>
-        </div>
-    </div>
+        <dl class="journey-facts">
+            <div><dt>Durasi</dt><dd>{{ intdiv($duration, 60) }} jam {{ $duration % 60 }} menit</dd></div>
+            <div><dt>Armada</dt><dd>{{ $vehicleLabel }}</dd></div>
+            <div>
+                <dt>Kapasitas kursi</dt>
+                <dd>{{ $capacity }} kursi &middot; tersedia {{ $availableSeats }}</dd>
+                <span class="seat-progress" role="img" aria-label="Sisa {{ $availableSeats }} dari {{ $capacity }} kursi"><span style="width: {{ $seatPercent }}%"></span></span>
+            </div>
+        </dl>
+    </section>
 
     <div class="results-layout detail-layout">
         <div>
