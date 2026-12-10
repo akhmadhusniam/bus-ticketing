@@ -46,7 +46,7 @@ bookings 1─* payments
 }
 ```
 `aisle_after` menentukan gang setelah kolom tersebut; bila tidak diisi, frontend memakai `ceil(cols / 2)`.
-Opsional: `fixtures` berisi perabot non-kursi yang ikut digambar di denah, misalnya `{"kind": "driver", "row": 0, "col": 4, "deck": 1}` (`driver`, `door`, `toilet`, `stairs`). Baris boleh 0 untuk area depan. Kursi atau perabot dengan `"aisle": true` diletakkan di jalur lorong (contoh: jok belakang shuttle). `deck_labels` (`{"1": "Kabin bawah"}`) mengganti nama dek. `total_seats` pada baris `bus_layouts` harus sama dengan jumlah entri `seats`.
+Opsional: `fixtures` berisi perabot non-kursi yang ikut digambar di denah, misalnya `{"kind": "driver", "row": 0, "col": 4, "deck": 1}` (`driver`, `door`, `toilet`, `stairs`). Toilet mengikuti `buses.amenities`: disembunyikan bila bus tidak punya `toilet`, dan bila bus punya tetapi templat tidak menaruhnya, toilet otomatis diletakkan di pojok kanan belakang dek bawah. Baris boleh 0 untuk area depan. Kursi atau perabot dengan `"aisle": true` diletakkan di jalur lorong (contoh: jok belakang shuttle). `deck_labels` (`{"1": "Kabin bawah"}`) mengganti nama dek. `total_seats` pada baris `bus_layouts` harus sama dengan jumlah entri `seats`.
 
 ## 4. Catatan implementasi SQL
 

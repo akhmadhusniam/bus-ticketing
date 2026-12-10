@@ -8,16 +8,18 @@ class SeatMap
 {
     private Collection $seatsByLabel;
 
-    public function __construct(private mixed $layout, private Collection $seats)
+    /** @param array<int, string> $amenities fasilitas bus; toilet hanya digambar bila ada "toilet". */
+    public function __construct(private mixed $layout, private Collection $seats, private array $amenities = [])
     {
         $this->seatsByLabel = $seats->keyBy('seat_label');
     }
 
-    public static function from(mixed $layout, mixed $seats): self
+    public static function from(mixed $layout, mixed $seats, ?array $amenities = []): self
     {
         return new self(
             $layout,
             $seats instanceof Collection ? $seats : collect($seats),
+            $amenities ?? [],
         );
     }
 
@@ -126,7 +128,7 @@ class SeatMap
 
     private function fixtures(): Collection
     {
-        return collect((array) data_get($this->layout, 'seat_map.fixtures', []))
+        $fixtures = collect((array) data_get($this->layout, 'seat_map.fixtures', []))
             ->map(fn ($fixture) => [
                 'kind'  => (string) ($fixture['kind'] ?? 'fixture'),
                 'row'   => (int) ($fixture['row'] ?? 0),
@@ -134,6 +136,25 @@ class SeatMap
                 'deck'  => (int) ($fixture['deck'] ?? 1),
                 'aisle' => (bool) ($fixture['aisle'] ?? false),
             ]);
+
+        // Toilet mengikuti fasilitas bus: posisi dari templat bila ada, selain itu pojok kanan belakang dek bawah.
+        if (! in_array('toilet', $this->amenities, true)) {
+            return $fixtures->reject(fn (array $fixture) => $fixture['kind'] === 'toilet')->values();
+        }
+
+        if ($fixtures->contains('kind', 'toilet')) {
+            return $fixtures;
+        }
+
+        $lastRow = (int) $this->meta()->concat($fixtures)->where('deck', 1)->max('row');
+
+        return $fixtures->push([
+            'kind'  => 'toilet',
+            'row'   => $lastRow + 1,
+            'col'   => $this->columns(),
+            'deck'  => 1,
+            'aisle' => false,
+        ]);
     }
 
     private function position(array $item): string

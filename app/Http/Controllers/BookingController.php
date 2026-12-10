@@ -43,7 +43,7 @@ class BookingController extends Controller
             self::MAX_SEATS,
         );
 
-        $seatMap = SeatMap::from($trip->bus->layout, $trip->seats);
+        $seatMap = SeatMap::from($trip->bus->layout, $trip->seats, $trip->bus->amenities);
 
         return view('trips.booking', [
             'trip'            => $trip,

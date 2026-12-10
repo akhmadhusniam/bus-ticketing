@@ -143,4 +143,21 @@ class SeatMapTest extends TestCase
 
         $this->assertSame('repeat(2, minmax(44px, 58px)) 22px repeat(2, minmax(44px, 58px))', $map->gridTracks());
     }
+    public function test_toilet_follows_bus_amenities(): void
+    {
+        $seats = [['label' => '1A', 'row' => 1, 'col' => 1], ['label' => '1B', 'row' => 1, 'col' => 2]];
+        $layout = ['seat_map' => ['cols' => 2, 'aisle_after' => 1, 'seats' => $seats,
+            'fixtures' => [['kind' => 'driver', 'row' => 0, 'col' => 2]]]];
+        $kinds = fn (SeatMap $map) => collect($map->decks()[0]['rows'])
+            ->flatMap(fn ($row) => array_map(fn ($item) => [$item['kind'], $item['row'], $item['col']], $row['items']))
+            ->reject(fn ($item) => $item[0] === 'seat')->values()->all();
+
+        $this->assertSame([['driver', 0, 2]], $kinds(SeatMap::from($layout, collect(), ['ac'])));
+        $this->assertSame([['driver', 0, 2], ['toilet', 2, 2]], $kinds(SeatMap::from($layout, collect(), ['ac', 'toilet'])));
+
+        $layout['seat_map']['fixtures'][] = ['kind' => 'toilet', 'row' => 1, 'col' => 1];
+        $layout['seat_map']['seats'] = [$seats[1]];
+        $this->assertSame([['driver', 0, 2]], $kinds(SeatMap::from($layout, collect(), null)));
+        $this->assertSame([['driver', 0, 2], ['toilet', 1, 1]], $kinds(SeatMap::from($layout, collect(), ['toilet'])));
+    }
 }
