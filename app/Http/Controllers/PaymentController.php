@@ -6,9 +6,12 @@ use App\Exceptions\SeatUnavailableException;
 use App\Models\Booking;
 use App\Models\Payment;
 use App\Services\Booking\SeatLockService;
+use App\Notifications\BookingConfirmedNotification;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\Rule;
 use LogicException;
+use Throwable;
 
 class PaymentController extends Controller
 {
@@ -101,13 +104,22 @@ class PaymentController extends Controller
         ]);
 
         try {
-            app(SeatLockService::class)->confirm($booking, $payment);
+            $confirmed = app(SeatLockService::class)->confirm($booking, $payment);
         } catch (LogicException | SeatUnavailableException $exception) {
             $payment->update(['status' => 'failed', 'paid_at' => null]);
 
             return back()
                 ->withInput()
                 ->withErrors(['method' => 'Pembayaran tidak dapat diproses: '.$exception->getMessage()]);
+        }
+
+        if ($confirmed) {
+            // Payment is already committed: a mail failure must not turn into an error page.
+            try {
+                Notification::route('mail', $booking->contact_email)->notify(new BookingConfirmedNotification($booking));
+            } catch (Throwable $exception) {
+                report($exception);
+            }
         }
 
         return redirect()

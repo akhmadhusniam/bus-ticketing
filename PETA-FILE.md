@@ -9,7 +9,7 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 | Beranda / pencarian | `/`, `/cari` | `HomeController`, `SearchResultsController` | `home.blade.php`, `search/results.blade.php` |
 | Detail perjalanan | `/trip/{trip}` | `TripDetailController` | `trips/show.blade.php` |
 | Pilih kursi & penumpang | `/booking/{trip}` | `BookingController` | `trips/booking.blade.php` |
-| Pembayaran simulasi | `/pembayaran/{code}` | `PaymentController` | `tickets/payment.blade.php` |
+| Pembayaran simulasi (+ email e-tiket) | `/pembayaran/{code}` | `PaymentController` (+ `Notifications/BookingConfirmedNotification`) | `tickets/payment.blade.php` |
 | E-tiket | `/tiket/{code}` | `TicketLookupController` | `tickets/show.blade.php` |
 | Cek tiket | `/cek-tiket` | `TicketLookupController` | `tickets/lookup.blade.php` |
 | Masuk / daftar / keluar | `/masuk`, `/daftar`, `/keluar` | `AuthController` | `auth/login.blade.php`, `auth/register.blade.php` |

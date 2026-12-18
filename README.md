@@ -73,9 +73,11 @@ Buka `/admin` dengan akun ber-role `super_admin` untuk mengelola pemesanan, jadw
 & 'C:\xampp\mysql\bin\mysql.exe' -u root bus_ticketing -e "UPDATE users SET role='super_admin' WHERE email='email@anda.com'"
 ```
 
-## Lupa kata sandi
+## Email
 
-`/lupa-sandi` mengirim tautan atur ulang (berlaku 60 menit). Tanpa pengaturan `MAIL_*` di `.env`, Laravel memakai mailer `log`, jadi isi email beserta tautannya muncul di `storage/logs/laravel.log`. Untuk email sungguhan, isi `MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, dan `MAIL_FROM_ADDRESS`.
+Setelah pembayaran berhasil, e-tiket (kode booking, rute, jam berangkat, kursi, dan tautan e-tiket) dikirim ke email pemesan. `/lupa-sandi` mengirim tautan atur ulang kata sandi (berlaku 60 menit). Gagal kirim email tidak membatalkan pembayaran; galatnya dicatat di log.
+
+Tanpa pengaturan `MAIL_*` di `.env`, Laravel memakai mailer `log`, jadi isi email beserta tautannya muncul di `storage/logs/laravel.log`. Untuk email sungguhan, isi `MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, dan `MAIL_FROM_ADDRESS`.
 
 ## Penjadwalan pelepasan kursi
 
@@ -124,6 +126,7 @@ php artisan test --filter=SeatExpiryTest
 | `tests/Feature/TripDetailTest.php` | Detail trip dan halaman 404. |
 | `tests/Feature/TicketLookupTest.php` | Cek tiket dengan kode + email. |
 | `tests/Feature/AccountTest.php` | Daftar/masuk, Tiket Saya, isolasi booking per akun. |
+| `tests/Feature/BookingEmailTest.php` | E-tiket dikirim sekali ke email pemesan setelah bayar. |
 | `tests/Feature/PasswordResetTest.php` | Lupa kata sandi: kirim tautan, token salah, sandi baru dipakai masuk. |
 | `tests/Feature/AdminTest.php` | Akses admin, batal/refund pemesanan, buat & batalkan jadwal, kelola rute (titik naik/turun), armada, denah kursi, kota & terminal, operator, peran pengguna. |
 | `tests/Feature/LandingPageTest.php`, `RouteLandingTest.php` | Beranda dan halaman rute/SEO. |

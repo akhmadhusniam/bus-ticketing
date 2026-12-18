@@ -93,10 +93,12 @@ class SeatLockService
     /**
      * Dipanggil dari webhook pembayaran setelah status paid terverifikasi.
      * Idempoten: memanggil dua kali untuk booking yang sama tidak mengubah apa pun.
+     *
+     * @return bool true hanya pada panggilan yang benar-benar mengubah booking menjadi paid.
      */
-    public function confirm(Booking $booking, ?Payment $payment = null): void
+    public function confirm(Booking $booking, ?Payment $payment = null): bool
     {
-        DB::transaction(function () use ($booking, $payment) {
+        return DB::transaction(function () use ($booking, $payment) {
             /** @var Booking $locked */
             $locked = Booking::whereKey($booking->id)->lockForUpdate()->firstOrFail();
 
@@ -112,7 +114,7 @@ class SeatLockService
             if ($locked->status === 'paid') {
                 if ($seats->isNotEmpty()
                     && $seats->every(fn (TripSeat $seat) => $seat->status === 'booked')) {
-                    return;
+                    return false;
                 }
 
                 throw new LogicException('Booking sudah dibayar, tetapi status kursinya tidak konsisten.');
@@ -147,6 +149,8 @@ class SeatLockService
             foreach ($seats as $seat) {
                 $seat->update(['status' => 'booked', 'locked_until' => null]);
             }
+
+            return true;
         });
     }
 
