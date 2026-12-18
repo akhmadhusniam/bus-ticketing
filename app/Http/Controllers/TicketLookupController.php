@@ -40,17 +40,20 @@ class TicketLookupController extends Controller
         return $this->ticketView($booking);
     }
 
-    /** E-tiket langsung setelah pembayaran; email opsional tapi diverifikasi bila diisi. */
-    public function receipt(string $code)
+    /** E-tiket lewat tautan: butuh email pemesan, kecuali dibuka pemilik akun atau admin. */
+    public function receipt(Request $request, string $code)
     {
-        $query = $this->query()->where('code', $this->normalizeCode($code));
-        $email = request('email');
+        $booking = $this->query()->where('code', $this->normalizeCode($code))->firstOrFail();
+        $email = $request->query('email');
+        $user = $request->user();
 
-        if (is_string($email) && $email !== '') {
-            $query->where('contact_email', $email);
-        }
+        $allowed = (is_string($email) && strcasecmp($email, (string) $booking->contact_email) === 0)
+            || ($user && ($user->isAdmin() || (int) $booking->user_id === (int) $user->id));
 
-        return $this->ticketView($query->firstOrFail());
+        // 404, not 403, so a guessed code does not confirm that the booking exists.
+        abort_unless($allowed, 404);
+
+        return $this->ticketView($booking);
     }
 
     private function query()

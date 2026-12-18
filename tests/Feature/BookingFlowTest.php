@@ -94,7 +94,7 @@ class BookingFlowTest extends TestCase
         $this->assertSame('paid', Payment::where('booking_id', $booking->id)->firstOrFail()->status);
 
         $this->followingRedirects()
-            ->get(route('ticket.show', ['code' => $booking->code]))
+            ->get(route('ticket.show', ['code' => $booking->code, 'email' => 'pemesan@example.com']))
             ->assertOk()
             ->assertSee($booking->code)
             ->assertSee('Langkah 5 dari 5', false)

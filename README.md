@@ -124,7 +124,7 @@ php artisan test --filter=SeatExpiryTest
 | `tests/Feature/BookingFlowTest.php` | Alur booking → bayar → e-tiket dan konflik kursi. |
 | `tests/Feature/SearchFilterTest.php` | Filter dan sorting hasil pencarian. |
 | `tests/Feature/TripDetailTest.php` | Detail trip dan halaman 404. |
-| `tests/Feature/TicketLookupTest.php` | Cek tiket dengan kode + email. |
+| `tests/Feature/TicketLookupTest.php` | Cek tiket dengan kode + email; tautan e-tiket hanya untuk email pemesan, pemilik akun, atau admin. |
 | `tests/Feature/AccountTest.php` | Daftar/masuk, Tiket Saya, isolasi booking per akun. |
 | `tests/Feature/BookingEmailTest.php` | E-tiket dikirim sekali ke email pemesan setelah bayar. |
 | `tests/Feature/PasswordResetTest.php` | Lupa kata sandi: kirim tautan, token salah, sandi baru dipakai masuk. |
@@ -177,7 +177,7 @@ setup-localhost.ps1     bantu setup VirtualHost Apache
 2. Di `/trip/{trip}`, klik **Lanjut pesan**.
 3. Di `/booking/{trip}`, pilih kursi, isi penumpang, titik naik/turun, dan kontak.
 4. Kursi dikunci 15 menit; lanjut ke `/pembayaran/{code}` untuk pembayaran simulasi.
-5. Setelah bayar, e-tiket langsung tersedia di `/tiket/{code}`.
+5. Setelah bayar, e-tiket langsung tersedia di `/tiket/{code}?email=…`. Tanpa email yang cocok, halaman hanya terbuka untuk pemilik akun booking atau admin (selain itu 404).
 
 Pemesanan tetap bisa tanpa akun. Bila pelanggan masuk (`/masuk` atau `/daftar`), form kontak terisi otomatis dan pesanan tersimpan ke `bookings.user_id`, lalu tampil di **Tiket Saya** (`/akun/tiket`).
 

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\Concerns\MakesBusFixtures;
 use Tests\TestCase;
@@ -10,6 +11,25 @@ class TicketLookupTest extends TestCase
 {
     use DatabaseTransactions;
     use MakesBusFixtures;
+
+    public function test_tautan_etiket_butuh_email_atau_pemilik_akun(): void
+    {
+        $booking = $this->makeBookingWithLockedSeat($this->makeTrip(), false);
+        $url = route('ticket.show', $booking->code);
+
+        $this->get($url)->assertNotFound();
+        $this->get(route('ticket.show', ['code' => $booking->code, 'email' => 'orang.lain@example.com']))->assertNotFound();
+        $this->get(route('ticket.show', ['code' => $booking->code, 'email' => 'PEMESAN@example.com']))->assertOk();
+
+        $stranger = User::create(['name' => 'Orang Lain', 'email' => 'orang.lain@example.com', 'password' => 'rahasia123']);
+        $this->actingAs($stranger)->get($url)->assertNotFound();
+
+        $owner = User::create(['name' => 'Pemilik', 'email' => 'pemilik@example.com', 'password' => 'rahasia123']);
+        $booking->update(['user_id' => $owner->id]);
+        $this->actingAs($owner)->get($url)->assertOk()->assertSee($booking->code);
+
+        $this->actingAs($stranger->forceFill(['role' => 'super_admin']))->get($url)->assertOk();
+    }
 
     public function test_pengguna_dapat_melihat_etiket_dengan_kode_dan_email_yang_benar(): void
     {

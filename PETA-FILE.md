@@ -27,7 +27,7 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 | `app/Support/Vehicle.php` | Helper tunggal label identitas armada: `Merek Model · Tahun`, atau cukup `vehicle_model` untuk data generik. |
 | `app/Support/QrCode.php` | Generator QR lokal (versi 1-3, level L, mask 0, mode byte) untuk e-tiket tanpa API/library eksternal. |
 | `app/Http/Controllers/PaymentController.php` | Halaman bayar, simulasi `Payment`, konfirmasi kursi. |
-| `app/Http/Controllers/TicketLookupController.php` | Cari tiket dengan kode + email, tampilkan e-tiket. |
+| `app/Http/Controllers/TicketLookupController.php` | Cari tiket dengan kode + email, tampilkan e-tiket (tautan butuh email pemesan, pemilik akun, atau admin). |
 | `app/Http/Controllers/SearchResultsController.php` | Filter moda (`bus`/`shuttle`), operator, waktu, tipe bus, fasilitas, titik naik/turun, rating, sorting. |
 | `app/Services/Booking/SeatLockService.php` | `reserve`, `confirm`, `cancel`, `refund`, `releaseExpired` dengan lock database. |
 | `app/Support/Schedule.php` | Konversi waktu jadwal ke timezone kota titik. |
@@ -77,7 +77,7 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 | `tests/Feature/SearchFilterTest.php` | Filter dan sorting hasil pencarian. |
 | `tests/Feature/SearchValidationTest.php` | Validasi tanggal berdasarkan timezone kota asal. |
 | `tests/Feature/TripDetailTest.php` | Detail trip dan 404. |
-| `tests/Feature/TicketLookupTest.php` | Cek tiket dengan kode + email. |
+| `tests/Feature/TicketLookupTest.php` | Cek tiket dengan kode + email; tautan e-tiket hanya untuk email pemesan, pemilik akun, atau admin. |
 | `tests/Feature/LandingPageTest.php`, `RouteLandingTest.php`, `ExampleTest.php` | Smoke test beranda, SEO rute, root. |
 
 ## Pengetahuan penting
