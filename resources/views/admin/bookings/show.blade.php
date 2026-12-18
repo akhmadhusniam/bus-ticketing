@@ -20,6 +20,9 @@
             <dt>Pemesan</dt><dd>{{ $booking->contact_name }} · {{ $booking->contact_email }} · {{ $booking->contact_phone }}</dd>
             <dt>Akun</dt><dd>{{ $booking->user?->email ?? 'Tamu' }}</dd>
             <dt>Total</dt><dd>Rp{{ number_format($booking->total_amount, 0, ',', '.') }}</dd>
+            @if ($booking->refund_amount !== null)
+                <dt>Refund</dt><dd>Rp{{ number_format($booking->refund_amount, 0, ',', '.') }}</dd>
+            @endif
             <dt>Dibuat</dt><dd>{{ $booking->created_at?->copy()->setTimezone(env('APP_DISPLAY_TIMEZONE', 'Asia/Jakarta'))->translatedFormat('d M Y H:i') }}</dd>
         </dl>
     </div>

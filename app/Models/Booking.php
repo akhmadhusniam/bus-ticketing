@@ -16,6 +16,10 @@ class Booking extends Model
         'refunded'  => 'Dikembalikan',
     ];
 
+    /** Kebijakan pembatalan oleh pelanggan. */
+    public const CANCEL_CUTOFF_HOURS = 24;
+    public const CUSTOMER_REFUND_PERCENT = 75;
+
     protected $fillable = [
         'code',
         'user_id',
@@ -26,6 +30,7 @@ class Booking extends Model
         'contact_email',
         'contact_phone',
         'total_amount',
+        'refund_amount',
         'currency',
         'status',
         'expires_at',
@@ -68,5 +73,19 @@ class Booking extends Model
     {
         return (is_string($email) && strcasecmp($email, (string) $this->contact_email) === 0)
             || ($user && ($user->isAdmin() || (int) $this->user_id === (int) $user->id));
+    }
+
+    /** Lunas dan keberangkatan masih minimal CANCEL_CUTOFF_HOURS lagi. */
+    public function isCancellableByCustomer(): bool
+    {
+        return $this->status === 'paid'
+            && $this->trip->status !== 'cancelled'
+            && $this->trip->departure_at->greaterThanOrEqualTo(now()->addHours(self::CANCEL_CUTOFF_HOURS));
+    }
+
+    /** Dibulatkan ke bawah ke rupiah penuh. */
+    public function customerRefundAmount(): int
+    {
+        return intdiv((int) $this->total_amount * self::CUSTOMER_REFUND_PERCENT, 100);
     }
 }

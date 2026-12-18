@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Booking;
 use App\Models\User;
+use App\Services\Booking\SeatLockService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Tests\Concerns\MakesBusFixtures;
 use Tests\TestCase;
@@ -57,6 +58,49 @@ class AccountTest extends TestCase
 
         $this->post(route('logout'));
         $this->post(route('login'), ['email' => 'profil.uji@example.com', 'password' => 'baru12345'])->assertRedirect(route('account.bookings'));
+    }
+
+    public function test_pelanggan_membatalkan_tiket_lunas_dengan_refund_75_persen(): void
+    {
+        $owner = User::create(['name' => 'Pemilik', 'email' => 'batal.uji@example.com', 'password' => 'rahasia123']);
+        $fixture = $this->makeTrip();
+        $fixture['trip']->update(['departure_at' => now()->addDays(3), 'arrival_at' => now()->addDays(3)->addHours(2)]);
+        $booking = $this->makeBookingWithLockedSeat($fixture, false);
+        $booking->update(['user_id' => $owner->id, 'total_amount' => 150001]);
+        $payment = $this->paidPayment($booking->fresh());
+        $payment->update(['amount' => 150001]);
+        app(SeatLockService::class)->confirm($booking, $payment);
+
+        $other = User::create(['name' => 'Lain', 'email' => 'lain.uji@example.com', 'password' => 'rahasia123']);
+        $this->actingAs($other)->post(route('account.bookings.cancel', $booking->code))->assertNotFound();
+
+        $this->actingAs($owner)->get(route('account.bookings'))->assertSee('Batalkan')->assertSee('Rp112.500');
+        $this->post(route('account.bookings.cancel', $booking->code))->assertSessionHasNoErrors()->assertSessionHas('status');
+
+        $booking->refresh();
+        $this->assertSame('refunded', $booking->status);
+        $this->assertSame(112500, (int) $booking->refund_amount); // 75% dari 150.001, dibulatkan ke bawah
+        $this->assertSame('refunded', $payment->fresh()->status);
+        $this->assertSame('available', $fixture['seat']->fresh()->status);
+
+        $this->post(route('account.bookings.cancel', $booking->code))->assertSessionHasErrors('booking');
+    }
+
+    public function test_pembatalan_ditolak_kurang_dari_24_jam_atau_belum_lunas(): void
+    {
+        $owner = User::create(['name' => 'Pemilik', 'email' => 'batal.telat@example.com', 'password' => 'rahasia123']);
+        $fixture = $this->makeTrip();
+        $fixture['trip']->update(['departure_at' => now()->addHours(10), 'arrival_at' => now()->addHours(12)]);
+        $booking = $this->makeBookingWithLockedSeat($fixture, false);
+        $booking->update(['user_id' => $owner->id]);
+        $this->actingAs($owner);
+
+        $this->post(route('account.bookings.cancel', $booking->code))->assertSessionHasErrors('booking'); // pending
+
+        app(SeatLockService::class)->confirm($booking, $this->paidPayment($booking));
+        $this->get(route('account.bookings'))->assertDontSee('Batalkan</button>', false);
+        $this->post(route('account.bookings.cancel', $booking->code))->assertSessionHasErrors('booking');
+        $this->assertSame('paid', $booking->fresh()->status);
     }
 
     public function test_tamu_diarahkan_ke_halaman_masuk(): void

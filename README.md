@@ -12,6 +12,7 @@ Pastikan MySQL/XAMPP aktif, lalu impor skema dan data awal sekali saja:
 Get-Content database/schema.sql -Raw | mysql -u root -p
 Get-Content database/upgrade-service-mode.sql -Raw | mysql -u root bus_ticketing
 Get-Content database/upgrade-fleet-model.sql -Raw | mysql -u root bus_ticketing
+Get-Content database/upgrade-refund-amount.sql -Raw | mysql -u root bus_ticketing
 Get-Content database/seed.sql -Raw | mysql -u root -p
 ```
 
@@ -73,6 +74,10 @@ Buka `/admin` dengan akun ber-role `super_admin` untuk melihat laporan penjualan
 & 'C:\xampp\mysql\bin\mysql.exe' -u root bus_ticketing -e "UPDATE users SET role='super_admin' WHERE email='email@anda.com'"
 ```
 
+## Pembatalan oleh pelanggan
+
+Pelanggan yang masuk bisa membatalkan tiket **lunas** miliknya dari **Tiket Saya** paling lambat 24 jam sebelum berangkat. Dana dikembalikan 75% (dibulatkan ke bawah), kursi dilepas, dan jumlahnya disimpan di `bookings.refund_amount`. Refund dari panel admin tetap penuh. Aturan ada di `Booking::CANCEL_CUTOFF_HOURS` dan `CUSTOMER_REFUND_PERCENT`. Pembayaran masih simulasi, jadi refund hanya dicatat. Pemesanan tamu (tanpa akun) dibatalkan lewat admin.
+
 ## Email
 
 Setelah pembayaran berhasil, e-tiket (kode booking, rute, jam berangkat, kursi, dan tautan e-tiket) dikirim ke email pemesan. `/lupa-sandi` mengirim tautan atur ulang kata sandi (berlaku 60 menit). Gagal kirim email tidak membatalkan pembayaran; galatnya dicatat di log.
@@ -110,6 +115,7 @@ PHPUnit memakai database terpisah `bus_ticketing_test` agar data utama tidak ter
 Get-Content database/schema.sql -Raw | & 'C:\xampp\mysql\bin\mysql.exe' -u root bus_ticketing_test
 Get-Content database/upgrade-service-mode.sql -Raw | & 'C:\xampp\mysql\bin\mysql.exe' -u root bus_ticketing_test
 Get-Content database/upgrade-fleet-model.sql -Raw | & 'C:\xampp\mysql\bin\mysql.exe' -u root bus_ticketing_test
+Get-Content database/upgrade-refund-amount.sql -Raw | & 'C:\xampp\mysql\bin\mysql.exe' -u root bus_ticketing_test
 Get-Content database/seed.sql -Raw | & 'C:\xampp\mysql\bin\mysql.exe' -u root bus_ticketing_test
 php artisan test
 php artisan test --filter=SeatExpiryTest
@@ -125,7 +131,7 @@ php artisan test --filter=SeatExpiryTest
 | `tests/Feature/SearchFilterTest.php` | Filter dan sorting hasil pencarian. |
 | `tests/Feature/TripDetailTest.php` | Detail trip dan halaman 404. |
 | `tests/Feature/TicketLookupTest.php` | Cek tiket dengan kode + email; tautan e-tiket hanya untuk email pemesan, pemilik akun, atau admin. |
-| `tests/Feature/AccountTest.php` | Daftar/masuk, Tiket Saya, isolasi booking per akun, ubah profil & kata sandi. |
+| `tests/Feature/AccountTest.php` | Daftar/masuk, Tiket Saya, isolasi booking per akun, ubah profil & kata sandi, pembatalan mandiri (batas 24 jam, refund 75%). |
 | `tests/Feature/BookingEmailTest.php` | E-tiket dikirim sekali ke email pemesan setelah bayar. |
 | `tests/Feature/PasswordResetTest.php` | Lupa kata sandi: kirim tautan, token salah, sandi baru dipakai masuk. |
 | `tests/Feature/AdminTest.php` | Akses admin, laporan penjualan, batal/refund pemesanan, buat & batalkan jadwal, kelola rute (titik naik/turun), armada, denah kursi, kota & terminal, operator, peran pengguna. |
@@ -145,7 +151,7 @@ app/
   Services/Booking/     SeatLockService (inti booking)
 bootstrap/              app.php, providers.php, cache/
 config/                 konfigurasi Laravel
-database/               schema.sql, upgrade-service-mode.sql, upgrade-fleet-model.sql, seed.sql
+database/               schema.sql, upgrade-service-mode.sql, upgrade-fleet-model.sql, upgrade-refund-amount.sql, seed.sql
 docs/                   skema-database.md
 public/                 index.php, .htaccess, css/app.css
 resources/              views/, css/

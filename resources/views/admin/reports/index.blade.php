@@ -26,9 +26,10 @@
         <div class="card"><p class="muted small">Pendapatan</p><p class="admin-stat">{{ $rupiah($totals->revenue) }}</p></div>
         <div class="card"><p class="muted small">Pemesanan lunas</p><p class="admin-stat">{{ (int) $totals->bookings }}</p></div>
         <div class="card"><p class="muted small">Kursi terjual</p><p class="admin-stat">{{ (int) $totals->seats }}</p></div>
-        <div class="card"><p class="muted small">Direfund</p><p class="admin-stat">{{ $rupiah($refunded) }}</p></div>
+        <div class="card"><p class="muted small">Direfund</p><p class="admin-stat">{{ $rupiah($refunds->refunded) }}</p></div>
+        <div class="card"><p class="muted small">Potongan pembatalan</p><p class="admin-stat">{{ $rupiah($refunds->kept) }}</p></div>
     </div>
-    <p class="muted small">Pemesanan lunas yang dibuat {{ $from->translatedFormat('d M Y') }}–{{ $to->translatedFormat('d M Y') }} ({{ $from->format('T') }}). Refund tidak dihitung sebagai pendapatan.</p>
+    <p class="muted small">Pemesanan lunas yang dibuat {{ $from->translatedFormat('d M Y') }}–{{ $to->translatedFormat('d M Y') }} ({{ $from->format('T') }}). Refund tidak dihitung sebagai pendapatan; potongan pembatalan (bagian yang tidak dikembalikan) ditampilkan terpisah.</p>
 
     <div class="card">
         <h2>Per rute</h2>

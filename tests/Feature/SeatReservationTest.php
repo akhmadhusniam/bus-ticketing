@@ -100,6 +100,7 @@ class SeatReservationTest extends TestCase
 
         $this->assertSame('refunded', $booking->fresh()->status);
         $this->assertSame('refunded', $payment->fresh()->status);
+        $this->assertSame((int) $booking->total_amount, (int) $booking->fresh()->refund_amount);
         $this->assertSame('available', $fixture['seat']->fresh()->status);
     }
 

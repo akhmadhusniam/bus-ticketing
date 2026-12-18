@@ -213,6 +213,7 @@ CREATE TABLE bookings (
   contact_email    VARCHAR(255) NOT NULL,
   contact_phone    VARCHAR(30) NOT NULL,
   total_amount     BIGINT UNSIGNED NOT NULL,
+  refund_amount    BIGINT UNSIGNED NULL,           -- diisi saat refunded; bisa < total (potongan pembatalan)
   currency         CHAR(3) NOT NULL,
   status           ENUM('pending','paid','expired','cancelled','refunded') NOT NULL DEFAULT 'pending',
   expires_at       DATETIME NOT NULL,            -- batas bayar = masa kunci kursi

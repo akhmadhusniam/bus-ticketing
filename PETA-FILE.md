@@ -14,7 +14,7 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 | Cek tiket | `/cek-tiket` | `TicketLookupController` | `tickets/lookup.blade.php` |
 | Masuk / daftar / keluar | `/masuk`, `/daftar`, `/keluar` | `AuthController` | `auth/login.blade.php`, `auth/register.blade.php` |
 | Lupa kata sandi | `/lupa-sandi`, `/atur-ulang-sandi/{token}` | `PasswordResetController` (+ `Notifications/ResetPasswordNotification`) | `auth/forgot-password.blade.php`, `auth/reset-password.blade.php` |
-| Tiket saya (riwayat akun) | `/akun/tiket` | `AccountController` | `account/bookings.blade.php` |
+| Tiket saya (riwayat akun + pembatalan mandiri) | `/akun/tiket`, `/akun/tiket/{code}/batal` | `AccountController` | `account/bookings.blade.php` |
 | Profil & kata sandi | `/akun/profil`, `/akun/kata-sandi` | `AccountController` | `account/profile.blade.php` |
 | Halaman rute (SEO) | `/rute/{origin}/{destination}` | `RouteLandingController` | `routes/landing.blade.php` |
 | Panel admin (khusus `super_admin`) | `/admin`, `/admin/laporan`, `/admin/pemesanan`, `/admin/jadwal`, `/admin/rute`, `/admin/armada`, `/admin/denah`, `/admin/kota`, `/admin/operator`, `/admin/pengguna` | `Admin\DashboardController`, `Admin\ReportController`, `Admin\BookingController`, `Admin\TripController`, `Admin\RouteController`, `Admin\BusController`, `Admin\BusLayoutController`, `Admin\CityController`, `Admin\OperatorController`, `Admin\UserController` | `admin/*` |
@@ -42,6 +42,7 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 | `database/schema.sql` | Satu sumber kebenaran skema tabel, termasuk `buses.service_mode`. |
 | `database/upgrade-service-mode.sql` | SQL idempoten untuk menambah kolom/index `service_mode` pada DB yang sudah ada (tanpa `migrate`). |
 | `database/upgrade-fleet-model.sql` | SQL idempoten untuk menambah `manufacturer`, `vehicle_model`, dan `model_year` pada `buses` (tanpa `migrate`). |
+| `database/upgrade-refund-amount.sql` | SQL idempoten untuk menambah `bookings.refund_amount` (jumlah refund nyata; refund lama diisi penuh). |
 | `database/seed.sql` | Data demo: layout 40/24/14 kursi, bus + shuttle dengan identitas generik, trip 1-6, `trip_seats` sesuai kapasitas, dan booking `DEMO2026`. Jadwal trip diperbarui otomatis saat seed diimpor ulang. |
 | `docs/skema-database.md` | Penjelasan hubungan tabel. |
 

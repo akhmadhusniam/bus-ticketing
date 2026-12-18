@@ -52,6 +52,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/keluar', [AuthController::class, 'logout'])->name('logout');
     Route::get('/akun/tiket', [AccountController::class, 'bookings'])->name('account.bookings');
+    Route::post('/akun/tiket/{code}/batal', [AccountController::class, 'cancel'])->name('account.bookings.cancel');
     Route::get('/akun/profil', [AccountController::class, 'profile'])->name('account.profile');
     Route::put('/akun/profil', [AccountController::class, 'updateProfile'])->name('account.profile.update');
     Route::put('/akun/kata-sandi', [AccountController::class, 'updatePassword'])->middleware('throttle:6,1')->name('account.password.update');

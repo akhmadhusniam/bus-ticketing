@@ -55,7 +55,9 @@ class ReportController extends Controller
             'from'     => $from,
             'to'       => $to,
             'totals'   => $totals,
-            'refunded' => (int) Booking::where('status', 'refunded')->whereBetween('created_at', $range)->sum('total_amount'),
+            'refunds'  => Booking::where('status', 'refunded')->whereBetween('created_at', $range)
+                ->selectRaw('COALESCE(SUM(COALESCE(refund_amount, total_amount)), 0) AS refunded, COALESCE(SUM(total_amount - COALESCE(refund_amount, total_amount)), 0) AS kept')
+                ->first(),
             'byRoute'  => $byRoute,
             'routes'   => $routes,
             'byDay'    => $byDay,

@@ -160,10 +160,10 @@ class SeatLockService
         $this->changeTo($booking, 'cancelled');
     }
 
-    /** Tandai booking sebagai refunded, lepas kursinya, dan tandai pembayarannya. */
-    public function refund(Booking $booking): void
+    /** Tandai booking sebagai refunded, lepas kursinya, dan tandai pembayarannya. Tanpa $amount = refund penuh. */
+    public function refund(Booking $booking, ?int $amount = null): void
     {
-        $this->changeTo($booking, 'refunded');
+        $this->changeTo($booking, 'refunded', $amount);
     }
 
     /** Lepas kursi dari booking pending yang sudah lewat batas waktu. */
@@ -191,9 +191,9 @@ class SeatLockService
         });
     }
 
-    private function changeTo(Booking $booking, string $status): void
+    private function changeTo(Booking $booking, string $status, ?int $refundAmount = null): void
     {
-        DB::transaction(function () use ($booking, $status) {
+        DB::transaction(function () use ($booking, $status, $refundAmount) {
             /** @var Booking $locked */
             $locked = Booking::whereKey($booking->id)->lockForUpdate()->firstOrFail();
 
@@ -218,7 +218,13 @@ class SeatLockService
                 ]);
             }
 
-            $locked->update(['status' => $status]);
+            if ($status === 'refunded' && $locked->status !== 'paid') {
+                throw new LogicException('Hanya pemesanan lunas yang bisa di-refund.');
+            }
+
+            $locked->update(['status' => $status] + ($status === 'refunded'
+                ? ['refund_amount' => min($refundAmount ?? (int) $locked->total_amount, (int) $locked->total_amount)]
+                : []));
 
             if ($status === 'refunded') {
                 Payment::where('booking_id', $locked->id)
