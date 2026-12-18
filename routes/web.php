@@ -59,6 +59,7 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', EnsureAdmin::class])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/laporan', [Admin\ReportController::class, 'index'])->name('reports.index');
     Route::get('/pemesanan', [Admin\BookingController::class, 'index'])->name('bookings.index');
     Route::get('/pemesanan/{booking}', [Admin\BookingController::class, 'show'])->name('bookings.show');
     Route::post('/pemesanan/{booking}/batal', [Admin\BookingController::class, 'cancel'])->name('bookings.cancel');

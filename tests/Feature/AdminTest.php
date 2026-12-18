@@ -276,6 +276,34 @@ class AdminTest extends TestCase
         $this->get(route('admin.layouts.index'))->assertOk()->assertSee($used->name);
     }
 
+    public function test_laporan_penjualan_menghitung_booking_lunas_per_rute(): void
+    {
+        $this->actingAs($this->admin());
+        $today = now(env('APP_DISPLAY_TIMEZONE', 'Asia/Jakarta'))->toDateString();
+        $report = fn () => $this->get(route('admin.reports.index', ['from' => $today, 'to' => $today]))->assertOk();
+        $before = $report()->viewData('totals');
+
+        $fixture = $this->makeTrip();
+        $paid = $this->makeBookingWithLockedSeat($fixture, false);
+        $paid->update(['status' => 'paid', 'total_amount' => 150000]);
+        $paid->passengers()->create(['trip_seat_id' => $fixture['seat']->id, 'name' => 'Penumpang Laporan']);
+        $this->makeBookingWithLockedSeat($fixture, false)->update(['status' => 'refunded']);
+        $this->makeBookingWithLockedSeat($fixture, false); // pending: tidak dihitung
+
+        $response = $report();
+        $after = $response->viewData('totals');
+        $this->assertSame(150000, (int) $after->revenue - (int) $before->revenue);
+        $this->assertSame(1, (int) $after->bookings - (int) $before->bookings);
+        $this->assertSame(1, (int) $after->seats - (int) $before->seats);
+
+        $row = $response->viewData('byRoute')->firstWhere('route_id', $fixture['trip']->route_id);
+        $this->assertSame(150000, (int) $row->revenue);
+        $this->assertSame((int) $after->revenue, (int) $response->viewData('byDay')->sum('revenue'));
+        $response->assertSee($fixture['trip']->route->origin->name);
+
+        $this->get(route('admin.reports.index', ['from' => $today, 'to' => '2000-01-01']))->assertSessionHasErrors('to');
+    }
+
     public function test_admin_mengangkat_dan_mencabut_admin(): void
     {
         $admin = $this->admin();

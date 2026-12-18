@@ -67,7 +67,7 @@ CACHE_STORE=file
 
 ## Panel admin
 
-Buka `/admin` dengan akun ber-role `super_admin` untuk mengelola pemesanan, jadwal, rute (termasuk titik naik/turun), armada, denah kursi, kota & terminal, operator, serta pengguna (angkat/cabut admin di `/admin/pengguna`). Admin pertama tetap diangkat lewat database:
+Buka `/admin` dengan akun ber-role `super_admin` untuk melihat laporan penjualan (per rute dan per hari), mengelola pemesanan, jadwal, rute (termasuk titik naik/turun), armada, denah kursi, kota & terminal, operator, serta pengguna (angkat/cabut admin di `/admin/pengguna`). Admin pertama tetap diangkat lewat database:
 
 ```powershell
 & 'C:\xampp\mysql\bin\mysql.exe' -u root bus_ticketing -e "UPDATE users SET role='super_admin' WHERE email='email@anda.com'"
@@ -128,7 +128,7 @@ php artisan test --filter=SeatExpiryTest
 | `tests/Feature/AccountTest.php` | Daftar/masuk, Tiket Saya, isolasi booking per akun, ubah profil & kata sandi. |
 | `tests/Feature/BookingEmailTest.php` | E-tiket dikirim sekali ke email pemesan setelah bayar. |
 | `tests/Feature/PasswordResetTest.php` | Lupa kata sandi: kirim tautan, token salah, sandi baru dipakai masuk. |
-| `tests/Feature/AdminTest.php` | Akses admin, batal/refund pemesanan, buat & batalkan jadwal, kelola rute (titik naik/turun), armada, denah kursi, kota & terminal, operator, peran pengguna. |
+| `tests/Feature/AdminTest.php` | Akses admin, laporan penjualan, batal/refund pemesanan, buat & batalkan jadwal, kelola rute (titik naik/turun), armada, denah kursi, kota & terminal, operator, peran pengguna. |
 | `tests/Feature/LandingPageTest.php`, `RouteLandingTest.php` | Beranda dan halaman rute/SEO. |
 
 ## Peta folder

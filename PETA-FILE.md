@@ -17,7 +17,7 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 | Tiket saya (riwayat akun) | `/akun/tiket` | `AccountController` | `account/bookings.blade.php` |
 | Profil & kata sandi | `/akun/profil`, `/akun/kata-sandi` | `AccountController` | `account/profile.blade.php` |
 | Halaman rute (SEO) | `/rute/{origin}/{destination}` | `RouteLandingController` | `routes/landing.blade.php` |
-| Panel admin (khusus `super_admin`) | `/admin`, `/admin/pemesanan`, `/admin/jadwal`, `/admin/rute`, `/admin/armada`, `/admin/denah`, `/admin/kota`, `/admin/operator`, `/admin/pengguna` | `Admin\DashboardController`, `Admin\BookingController`, `Admin\TripController`, `Admin\RouteController`, `Admin\BusController`, `Admin\BusLayoutController`, `Admin\CityController`, `Admin\OperatorController`, `Admin\UserController` | `admin/*` |
+| Panel admin (khusus `super_admin`) | `/admin`, `/admin/laporan`, `/admin/pemesanan`, `/admin/jadwal`, `/admin/rute`, `/admin/armada`, `/admin/denah`, `/admin/kota`, `/admin/operator`, `/admin/pengguna` | `Admin\DashboardController`, `Admin\ReportController`, `Admin\BookingController`, `Admin\TripController`, `Admin\RouteController`, `Admin\BusController`, `Admin\BusLayoutController`, `Admin\CityController`, `Admin\OperatorController`, `Admin\UserController` | `admin/*` |
 
 ## Backend penting
 

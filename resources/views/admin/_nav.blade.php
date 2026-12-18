@@ -1,5 +1,6 @@
 <nav class="chips admin-nav" aria-label="Menu admin">
     <a class="chip" href="{{ route('admin.dashboard') }}" @if (request()->routeIs('admin.dashboard')) aria-current="page" @endif>Ringkasan</a>
+    <a class="chip" href="{{ route('admin.reports.index') }}" @if (request()->routeIs('admin.reports.*')) aria-current="page" @endif>Laporan</a>
     <a class="chip" href="{{ route('admin.bookings.index') }}" @if (request()->routeIs('admin.bookings.*')) aria-current="page" @endif>Pemesanan</a>
     <a class="chip" href="{{ route('admin.trips.index') }}" @if (request()->routeIs('admin.trips.*')) aria-current="page" @endif>Jadwal</a>
     <a class="chip" href="{{ route('admin.routes.index') }}" @if (request()->routeIs('admin.routes.*')) aria-current="page" @endif>Rute</a>
