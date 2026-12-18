@@ -125,7 +125,7 @@ php artisan test --filter=SeatExpiryTest
 | `tests/Feature/SearchFilterTest.php` | Filter dan sorting hasil pencarian. |
 | `tests/Feature/TripDetailTest.php` | Detail trip dan halaman 404. |
 | `tests/Feature/TicketLookupTest.php` | Cek tiket dengan kode + email; tautan e-tiket hanya untuk email pemesan, pemilik akun, atau admin. |
-| `tests/Feature/AccountTest.php` | Daftar/masuk, Tiket Saya, isolasi booking per akun. |
+| `tests/Feature/AccountTest.php` | Daftar/masuk, Tiket Saya, isolasi booking per akun, ubah profil & kata sandi. |
 | `tests/Feature/BookingEmailTest.php` | E-tiket dikirim sekali ke email pemesan setelah bayar. |
 | `tests/Feature/PasswordResetTest.php` | Lupa kata sandi: kirim tautan, token salah, sandi baru dipakai masuk. |
 | `tests/Feature/AdminTest.php` | Akses admin, batal/refund pemesanan, buat & batalkan jadwal, kelola rute (titik naik/turun), armada, denah kursi, kota & terminal, operator, peran pengguna. |

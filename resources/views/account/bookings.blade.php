@@ -6,7 +6,7 @@
 @section('content')
 <section class="container page">
     <h1>Tiket Saya</h1>
-    <p class="muted">Halo, {{ auth()->user()->name }}. Berikut pesanan yang dibuat dari akun ini.</p>
+    <p class="muted">Halo, {{ auth()->user()->name }}. Berikut pesanan yang dibuat dari akun ini. <a href="{{ route('account.profile') }}">Ubah profil &amp; kata sandi</a></p>
 
     @if (session('status'))
         <div class="alert alert-success" role="status">{{ session('status') }}</div>

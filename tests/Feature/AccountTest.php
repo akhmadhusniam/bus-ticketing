@@ -35,6 +35,30 @@ class AccountTest extends TestCase
         $this->assertAuthenticated();
     }
 
+    public function test_pengguna_mengubah_profil_dan_kata_sandi(): void
+    {
+        $user = User::create(['name' => 'Nama Lama', 'email' => 'profil.uji@example.com', 'password' => 'lama12345']);
+        $this->actingAs($user);
+
+        $this->get(route('account.bookings'))->assertSee(route('account.profile'));
+        $this->get(route('account.profile'))->assertOk()->assertSee('profil.uji@example.com');
+
+        $this->put(route('account.profile.update'), ['name' => 'Nama Baru', 'phone' => '0812', 'email' => 'ganti@example.com'])
+            ->assertSessionHasNoErrors();
+        $user->refresh();
+        $this->assertSame('Nama Baru', $user->name);
+        $this->assertSame('0812', $user->phone);
+        $this->assertSame('profil.uji@example.com', $user->email);
+
+        $this->put(route('account.password.update'), ['current_password' => 'salah123', 'password' => 'baru12345', 'password_confirmation' => 'baru12345'])
+            ->assertSessionHasErrorsIn('password', 'current_password');
+        $this->put(route('account.password.update'), ['current_password' => 'lama12345', 'password' => 'baru12345', 'password_confirmation' => 'baru12345'])
+            ->assertSessionHasNoErrors();
+
+        $this->post(route('logout'));
+        $this->post(route('login'), ['email' => 'profil.uji@example.com', 'password' => 'baru12345'])->assertRedirect(route('account.bookings'));
+    }
+
     public function test_tamu_diarahkan_ke_halaman_masuk(): void
     {
         $this->get(route('account.bookings'))->assertRedirect(route('login'));

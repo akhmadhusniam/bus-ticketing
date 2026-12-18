@@ -15,6 +15,7 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 | Masuk / daftar / keluar | `/masuk`, `/daftar`, `/keluar` | `AuthController` | `auth/login.blade.php`, `auth/register.blade.php` |
 | Lupa kata sandi | `/lupa-sandi`, `/atur-ulang-sandi/{token}` | `PasswordResetController` (+ `Notifications/ResetPasswordNotification`) | `auth/forgot-password.blade.php`, `auth/reset-password.blade.php` |
 | Tiket saya (riwayat akun) | `/akun/tiket` | `AccountController` | `account/bookings.blade.php` |
+| Profil & kata sandi | `/akun/profil`, `/akun/kata-sandi` | `AccountController` | `account/profile.blade.php` |
 | Halaman rute (SEO) | `/rute/{origin}/{destination}` | `RouteLandingController` | `routes/landing.blade.php` |
 | Panel admin (khusus `super_admin`) | `/admin`, `/admin/pemesanan`, `/admin/jadwal`, `/admin/rute`, `/admin/armada`, `/admin/denah`, `/admin/kota`, `/admin/operator`, `/admin/pengguna` | `Admin\DashboardController`, `Admin\BookingController`, `Admin\TripController`, `Admin\RouteController`, `Admin\BusController`, `Admin\BusLayoutController`, `Admin\CityController`, `Admin\OperatorController`, `Admin\UserController` | `admin/*` |
 
