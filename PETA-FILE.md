@@ -27,7 +27,7 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 | `app/Support/Vehicle.php` | Helper tunggal label identitas armada: `Merek Model · Tahun`, atau cukup `vehicle_model` untuk data generik. |
 | `app/Support/QrCode.php` | Generator QR lokal (versi 1-3, level L, mask 0, mode byte) untuk e-tiket tanpa API/library eksternal. |
 | `app/Http/Controllers/PaymentController.php` | Halaman bayar, simulasi `Payment`, konfirmasi kursi. |
-| `app/Http/Controllers/TicketLookupController.php` | Cari tiket dengan kode + email, tampilkan e-tiket (tautan butuh email pemesan, pemilik akun, atau admin). |
+| `app/Http/Controllers/TicketLookupController.php` | Cari tiket dengan kode + email, tampilkan e-tiket (tautan butuh email pemesan, pemilik akun, atau admin lewat `Booking::isAccessibleBy()`; halaman pembayaran memakai cek yang sama). |
 | `app/Http/Controllers/SearchResultsController.php` | Filter moda (`bus`/`shuttle`), operator, waktu, tipe bus, fasilitas, titik naik/turun, rating, sorting. |
 | `app/Services/Booking/SeatLockService.php` | `reserve`, `confirm`, `cancel`, `refund`, `releaseExpired` dengan lock database. |
 | `app/Support/Schedule.php` | Konversi waktu jadwal ke timezone kota titik. |

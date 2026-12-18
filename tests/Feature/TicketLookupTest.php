@@ -31,6 +31,20 @@ class TicketLookupTest extends TestCase
         $this->actingAs($stranger->forceFill(['role' => 'super_admin']))->get($url)->assertOk();
     }
 
+    public function test_halaman_pembayaran_tertutup_bagi_orang_lain(): void
+    {
+        $booking = $this->makeBookingWithLockedSeat($this->makeTrip(), false);
+
+        $this->get(route('payment.show', $booking->code))->assertNotFound();
+        $this->post(route('payment.pay', $booking->code), ['method' => 'qris'])->assertNotFound();
+        $this->assertSame('pending', $booking->fresh()->status);
+
+        // Tautan dari e-tiket membawa email; form bayar lalu jalan tanpa email di URL.
+        $this->get(route('payment.show', ['code' => $booking->code, 'email' => $booking->contact_email]))->assertOk();
+        $this->post(route('payment.pay', $booking->code), ['method' => 'qris'])->assertRedirect();
+        $this->assertSame('paid', $booking->fresh()->status);
+    }
+
     public function test_pengguna_dapat_melihat_etiket_dengan_kode_dan_email_yang_benar(): void
     {
         $fixture = $this->makeTrip();

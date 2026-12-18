@@ -177,7 +177,7 @@ setup-localhost.ps1     bantu setup VirtualHost Apache
 2. Di `/trip/{trip}`, klik **Lanjut pesan**.
 3. Di `/booking/{trip}`, pilih kursi, isi penumpang, titik naik/turun, dan kontak.
 4. Kursi dikunci 15 menit; lanjut ke `/pembayaran/{code}` untuk pembayaran simulasi.
-5. Setelah bayar, e-tiket langsung tersedia di `/tiket/{code}?email=…`. Tanpa email yang cocok, halaman hanya terbuka untuk pemilik akun booking atau admin (selain itu 404).
+5. Setelah bayar, e-tiket langsung tersedia di `/tiket/{code}?email=…`. Tanpa email yang cocok, halaman hanya terbuka untuk pemilik akun booking atau admin (selain itu 404). Halaman pembayaran `/pembayaran/{code}` memakai aturan yang sama, ditambah browser yang baru membuat booking tersebut (kode disimpan di session).
 
 Pemesanan tetap bisa tanpa akun. Bila pelanggan masuk (`/masuk` atau `/daftar`), form kontak terisi otomatis dan pesanan tersimpan ke `bookings.user_id`, lalu tampil di **Tiket Saya** (`/akun/tiket`).
 

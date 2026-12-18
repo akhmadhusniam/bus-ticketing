@@ -34,11 +34,11 @@ class PaymentController extends Controller
         ],
     ];
 
-    public function show(string $code)
+    public function show(Request $request, string $code)
     {
         app(SeatLockService::class)->releaseExpired();
 
-        $booking = $this->findBooking($code);
+        $booking = $this->findBooking($request, $code);
 
         if ($booking->status === 'paid') {
             return redirect()->route('ticket.show', $this->ticketParams($booking));
@@ -72,7 +72,7 @@ class PaymentController extends Controller
     {
         app(SeatLockService::class)->releaseExpired();
 
-        $booking = $this->findBooking($code);
+        $booking = $this->findBooking($request, $code);
 
         if ($booking->status === 'paid') {
             return redirect()->route('ticket.show', $this->ticketParams($booking));
@@ -127,11 +127,22 @@ class PaymentController extends Controller
             ->with('status', 'Pembayaran simulasi berhasil. E-tiket Anda siap.');
     }
 
-    private function findBooking(string $code): Booking
+    /** 404 unless this browser made the booking, or the visitor proves it (email, owner, admin). */
+    private function findBooking(Request $request, string $code): Booking
     {
         $code = strtoupper(preg_replace('/\s+/', '', $code) ?: '');
+        $booking = Booking::where('code', $code)->firstOrFail();
 
-        return Booking::where('code', $code)->firstOrFail();
+        if (in_array($booking->code, (array) $request->session()->get('booking_codes', []), true)) {
+            return $booking;
+        }
+
+        abort_unless($booking->isAccessibleBy($request->user(), $request->query('email')), 404);
+
+        // The payment form posts without ?email, so remember the proof for this session.
+        $request->session()->push('booking_codes', $booking->code);
+
+        return $booking;
     }
 
     /** @return array<string, mixed> */

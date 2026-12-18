@@ -44,14 +44,9 @@ class TicketLookupController extends Controller
     public function receipt(Request $request, string $code)
     {
         $booking = $this->query()->where('code', $this->normalizeCode($code))->firstOrFail();
-        $email = $request->query('email');
-        $user = $request->user();
-
-        $allowed = (is_string($email) && strcasecmp($email, (string) $booking->contact_email) === 0)
-            || ($user && ($user->isAdmin() || (int) $booking->user_id === (int) $user->id));
 
         // 404, not 403, so a guessed code does not confirm that the booking exists.
-        abort_unless($allowed, 404);
+        abort_unless($booking->isAccessibleBy($request->user(), $request->query('email')), 404);
 
         return $this->ticketView($booking);
     }

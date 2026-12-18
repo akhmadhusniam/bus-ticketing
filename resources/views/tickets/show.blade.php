@@ -62,7 +62,7 @@
         <div class="alert" role="status">
             Pembayaran belum diterima. Selesaikan sebelum
             {{ $booking->expires_at?->copy()->setTimezone($displayTimezone)->translatedFormat('d M Y H:i') }}.
-            <a class="btn btn-primary btn-small" href="{{ route('payment.show', $booking->code) }}">Lanjutkan pembayaran</a>
+            <a class="btn btn-primary btn-small" href="{{ route('payment.show', ['code' => $booking->code, 'email' => $booking->contact_email]) }}">Lanjutkan pembayaran</a>
         </div>
     @endif
 

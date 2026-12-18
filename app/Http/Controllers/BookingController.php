@@ -148,6 +148,9 @@ class BookingController extends Controller
                 ->withErrors(['seats' => $exception->getMessage()]);
         }
 
+        // Lets this browser open the payment page without logging in.
+        $request->session()->push('booking_codes', $booking->code);
+
         return redirect()
             ->route('payment.show', $booking->code)
             ->with('status', 'Kursi berhasil dikunci. Selesaikan pembayaran dalam 15 menit.');

@@ -62,4 +62,11 @@ class Booking extends Model
     {
         return $this->hasMany(Payment::class);
     }
+
+    /** Email pemesan yang cocok, pemilik akun, atau admin. */
+    public function isAccessibleBy(?User $user, mixed $email = null): bool
+    {
+        return (is_string($email) && strcasecmp($email, (string) $this->contact_email) === 0)
+            || ($user && ($user->isAdmin() || (int) $this->user_id === (int) $user->id));
+    }
 }

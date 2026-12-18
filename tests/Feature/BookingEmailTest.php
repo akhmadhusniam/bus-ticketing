@@ -23,8 +23,9 @@ class BookingEmailTest extends TestCase
         $booking = $this->makeBookingWithLockedSeat($fixture, expired: false);
         BookingPassenger::create(['booking_id' => $booking->id, 'trip_seat_id' => $fixture['seat']->id, 'name' => 'Penumpang Uji']);
 
-        $this->post(route('payment.pay', $booking->code), ['method' => 'qris'])->assertRedirect();
-        $this->post(route('payment.pay', $booking->code), ['method' => 'qris'])->assertRedirect();
+        $payUrl = route('payment.pay', ['code' => $booking->code, 'email' => $booking->contact_email]);
+        $this->post($payUrl, ['method' => 'qris'])->assertRedirect();
+        $this->post($payUrl, ['method' => 'qris'])->assertRedirect();
 
         Notification::assertSentOnDemandTimes(BookingConfirmedNotification::class, 1);
         Notification::assertSentOnDemand(BookingConfirmedNotification::class, function ($notification, $channels, AnonymousNotifiable $notifiable) use ($booking, $fixture) {
