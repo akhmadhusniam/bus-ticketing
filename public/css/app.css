@@ -1807,5 +1807,6 @@ a:hover { text-decoration-color: var(--signal); text-decoration-thickness: 3px; 
 .admin-scroll .table input[type="number"] { width: 110px; }
 .admin-fieldset { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; }
 .admin-fieldset legend { padding: 0 6px; font-weight: 600; font-size: .85rem; }
+.admin-fieldset > .form-grid, .admin-fieldset > p { flex-basis: 100%; }
 form.card > .check { margin-bottom: 14px; }
 .admin-scroll .table input[type="text"] { width: 100%; min-width: 200px; }

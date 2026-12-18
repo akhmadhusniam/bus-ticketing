@@ -69,6 +69,11 @@ Route::middleware(['auth', EnsureAdmin::class])->prefix('admin')->name('admin.')
     Route::post('/armada', [Admin\BusController::class, 'store'])->name('buses.store');
     Route::get('/armada/{bus}/ubah', [Admin\BusController::class, 'edit'])->name('buses.edit');
     Route::put('/armada/{bus}', [Admin\BusController::class, 'update'])->name('buses.update');
+    Route::get('/denah', [Admin\BusLayoutController::class, 'index'])->name('layouts.index');
+    Route::get('/denah/baru', [Admin\BusLayoutController::class, 'create'])->name('layouts.create');
+    Route::post('/denah', [Admin\BusLayoutController::class, 'store'])->name('layouts.store');
+    Route::get('/denah/{layout}/ubah', [Admin\BusLayoutController::class, 'edit'])->name('layouts.edit');
+    Route::put('/denah/{layout}', [Admin\BusLayoutController::class, 'update'])->name('layouts.update');
     Route::get('/kota', [Admin\CityController::class, 'index'])->name('cities.index');
     Route::get('/kota/baru', [Admin\CityController::class, 'create'])->name('cities.create');
     Route::post('/kota', [Admin\CityController::class, 'store'])->name('cities.store');

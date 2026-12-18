@@ -241,6 +241,41 @@ class AdminTest extends TestCase
         $this->assertSame('Operator Diganti', $operator->fresh()->name);
     }
 
+    public function test_admin_membuat_dan_menyusun_ulang_denah_kursi(): void
+    {
+        $this->actingAs($this->admin());
+        $grid = ['name' => 'Denah Uji 2-1', 'decks' => 1, 'rows' => 3, 'cols' => 3, 'aisle_after' => 2, 'seat_type' => 'semi_sleeper'];
+
+        $this->get(route('admin.layouts.create'))->assertOk();
+        $this->post(route('admin.layouts.store'), $grid + ['skip' => '3c'])->assertSessionHasNoErrors();
+        $layout = BusLayout::where('name', 'Denah Uji 2-1')->firstOrFail();
+        $this->assertSame(8, $layout->total_seats);
+        $this->assertCount(8, $layout->seat_map['seats']);
+        $this->assertNotContains('3C', array_column($layout->seat_map['seats'], 'label'));
+        $this->get(route('admin.layouts.edit', $layout))->assertOk()->assertSee('Pratinjau')->assertSee('2B');
+
+        $this->post(route('admin.layouts.store'), $grid + ['skip' => '9Z'])->assertSessionHasErrors('skip');
+        $this->post(route('admin.layouts.store'), ['aisle_after' => 3] + $grid)->assertSessionHasErrors('aisle_after');
+
+        // Dua dek: label diawali L/U agar unik per trip.
+        $this->put(route('admin.layouts.update', $layout), ['rebuild' => '1', 'decks' => 2] + $grid)->assertSessionHasNoErrors();
+        $labels = array_column($layout->fresh()->seat_map['seats'], 'label');
+        $this->assertSame(18, $layout->fresh()->total_seats);
+        $this->assertContains('L1A', $labels);
+        $this->assertContains('U3C', $labels);
+
+        // Tanpa centang "susun ulang" hanya nama yang berubah.
+        $this->put(route('admin.layouts.update', $layout), ['name' => 'Denah Baru', 'rows' => 1] + $grid)->assertSessionHasNoErrors();
+        $this->assertSame('Denah Baru', $layout->fresh()->name);
+        $this->assertSame(18, $layout->fresh()->total_seats);
+
+        // Denah armada yang punya jadwal mendatang terkunci.
+        $used = $this->makeTrip()['trip']->bus->layout;
+        $this->put(route('admin.layouts.update', $used), ['rebuild' => '1'] + $grid)->assertSessionHasErrors('rebuild');
+        $this->assertSame(4, $used->fresh()->total_seats);
+        $this->get(route('admin.layouts.index'))->assertOk()->assertSee($used->name);
+    }
+
     public function test_admin_mengangkat_dan_mencabut_admin(): void
     {
         $admin = $this->admin();
