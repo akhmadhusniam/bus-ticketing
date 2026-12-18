@@ -240,4 +240,25 @@ class AdminTest extends TestCase
         $this->assertFalse($operator->fresh()->is_active);
         $this->assertSame('Operator Diganti', $operator->fresh()->name);
     }
+
+    public function test_admin_mengangkat_dan_mencabut_admin(): void
+    {
+        $admin = $this->admin();
+        $admin->save();
+        $customer = User::create(['name' => 'Calon Admin', 'email' => 'calon.admin@example.com', 'password' => 'rahasia123']);
+
+        $this->actingAs($admin);
+        $this->get(route('admin.users.index', ['q' => 'calon.admin']))->assertOk()->assertSee('Calon Admin');
+
+        $this->post(route('admin.users.role', $customer), ['role' => 'super_admin'])->assertSessionHasNoErrors();
+        $this->assertTrue($customer->fresh()->isAdmin());
+
+        $this->post(route('admin.users.role', $customer), ['role' => 'operator_admin'])->assertSessionHasErrors('role');
+
+        $this->post(route('admin.users.role', $customer), ['role' => 'customer']);
+        $this->assertFalse($customer->fresh()->isAdmin());
+
+        $this->post(route('admin.users.role', $admin), ['role' => 'customer'])->assertSessionHasErrors('role');
+        $this->assertTrue($admin->fresh()->isAdmin());
+    }
 }

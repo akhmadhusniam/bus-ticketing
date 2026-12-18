@@ -1799,6 +1799,7 @@ a:hover { text-decoration-color: var(--signal); text-decoration-thickness: 3px; 
 .admin-stat { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--text); }
 .admin-filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin-bottom: 20px; }
 .admin-filter .field { flex: 1 1 220px; }
+.admin-inline-form { display: flex; gap: 8px; align-items: center; }
 .admin-scroll { overflow-x: auto; }
 .page .card + .card, .page .card + .ticket-actions { margin-top: 20px; }
 .admin-scroll .table select, .admin-scroll .table input[type="number"], .admin-scroll .table input[type="text"] { height: 40px; padding: 0 10px; font-size: .95rem; color: var(--text); border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }

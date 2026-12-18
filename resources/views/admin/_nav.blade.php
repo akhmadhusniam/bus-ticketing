@@ -6,6 +6,7 @@
     <a class="chip" href="{{ route('admin.buses.index') }}" @if (request()->routeIs('admin.buses.*')) aria-current="page" @endif>Armada</a>
     <a class="chip" href="{{ route('admin.cities.index') }}" @if (request()->routeIs('admin.cities.*')) aria-current="page" @endif>Kota &amp; terminal</a>
     <a class="chip" href="{{ route('admin.operators.index') }}" @if (request()->routeIs('admin.operators.*')) aria-current="page" @endif>Operator</a>
+    <a class="chip" href="{{ route('admin.users.index') }}" @if (request()->routeIs('admin.users.*')) aria-current="page" @endif>Pengguna</a>
 </nav>
 
 @if (session('status'))

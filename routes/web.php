@@ -79,6 +79,8 @@ Route::middleware(['auth', EnsureAdmin::class])->prefix('admin')->name('admin.')
     Route::post('/operator', [Admin\OperatorController::class, 'store'])->name('operators.store');
     Route::get('/operator/{operator}/ubah', [Admin\OperatorController::class, 'edit'])->name('operators.edit');
     Route::put('/operator/{operator}', [Admin\OperatorController::class, 'update'])->name('operators.update');
+    Route::get('/pengguna', [Admin\UserController::class, 'index'])->name('users.index');
+    Route::post('/pengguna/{user}/peran', [Admin\UserController::class, 'updateRole'])->name('users.role');
 });
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
