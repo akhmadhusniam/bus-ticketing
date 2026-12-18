@@ -35,7 +35,33 @@ class BookingFlowTest extends TestCase
             ->assertSee('mobile-checkout-bar', false)
             ->assertSee('0 dari 4 kursi dipilih', false)
             ->assertSee('Data penumpang')
+            ->assertSee('id="passenger-template"', false)
+            ->assertSee('Saya juga penumpang')
             ->assertSee('Lanjut ke pembayaran');
+    }
+
+    public function test_penumpang_dipasangkan_ke_kursi_sesuai_label_bukan_urutan(): void
+    {
+        $fixture = $this->makeTrip();
+        $payload = ['seats' => ['1A', '2B'], 'passenger' => [
+            ['seat' => '2B', 'name' => 'Budi di 2B'],
+            ['seat' => '1A', 'name' => 'Ani di 1A', 'gender' => 'female'],
+        ]] + $this->payload($fixture);
+
+        $this->post(route('booking.store', $fixture['trip']), ['passenger' => [['seat' => '2A', 'name' => 'Salah'], ['seat' => '1A', 'name' => 'Ani']]] + $payload)
+            ->assertSessionHasErrors('seats');
+
+        $this->post(route('booking.store', $fixture['trip']), $payload)->assertSessionHasNoErrors();
+
+        $names = Booking::where('trip_id', $fixture['trip']->id)->firstOrFail()
+            ->passengers()->with('seat')->get()->mapWithKeys(fn ($p) => [$p->seat->seat_label => $p->name]);
+        $this->assertSame(['1A' => 'Ani di 1A', '2B' => 'Budi di 2B'], $names->sortKeys()->all());
+
+        // Setelah error validasi, kartu dirender ulang per kursi dengan isian lama.
+        $this->post(route('booking.store', $fixture['trip']), ['contact_email' => 'bukan-email'] + $payload);
+        $this->get(route('booking.show', $fixture['trip']))
+            ->assertSee('data-seat="2B"', false)
+            ->assertSee('value="Budi di 2B"', false);
     }
 
     public function test_pemesanan_membuat_booking_pending_dan_mengunci_kursi(): void

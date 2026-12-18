@@ -5,7 +5,6 @@
     $destinationTimezone = $trip->route->destination?->timezone ?: $originTimezone;
     $depart = $trip->departure_at->copy()->setTimezone($originTimezone);
     $arrive = $trip->arrival_at->copy()->setTimezone($destinationTimezone);
-    $passengerForms = max($passengerCount, count(old('passenger', [])));
     $limit = min(8, max(1, $seatCount));
     $aisleColumn = $seatMap->aisleAfter() > 0 ? $seatMap->aisleAfter() + 1 : null;
 @endphp
@@ -188,34 +187,52 @@
                 </div>
 
                 <div class="card">
+                    <h2>Data pemesan</h2>
+                    <p class="muted small">Kode booking dan e-tiket akan dikirim ke email ini.</p>
+                    <div class="form-grid">
+                        <label class="field">
+                            Nama pemesan
+                            <input type="text" name="contact_name" id="contact-name" value="{{ old('contact_name', auth()->user()?->name) }}" maxlength="120" required>
+                        </label>
+                        <label class="field">
+                            Email
+                            <input type="email" name="contact_email" value="{{ old('contact_email', auth()->user()?->email) }}" maxlength="150" required>
+                        </label>
+                        <label class="field">
+                            Nomor telepon
+                            <input type="tel" name="contact_phone" value="{{ old('contact_phone', auth()->user()?->phone) }}" maxlength="30" required>
+                        </label>
+                    </div>
+                    <label class="check" data-js-only hidden>
+                        <input type="checkbox" name="contact_is_passenger" value="1" id="contact-is-passenger" @checked(old('contact_is_passenger'))>
+                        Saya juga penumpang (isi nama saya di kursi pertama)
+                    </label>
+                </div>
+                <div class="card">
                     <h2>Data penumpang</h2>
-                    <p class="muted small">Isi sesuai identitas yang akan ditunjukkan saat naik.</p>
+                    <p class="muted small">Satu isian untuk setiap kursi yang dipilih. Isi nama sesuai identitas yang ditunjukkan saat naik.</p>
 
-                    @for ($i = 0; $i < $passengerForms; $i++)
-                        <fieldset class="passenger-card">
-                            <legend>Penumpang {{ $i + 1 }}</legend>
-                            <div class="form-grid">
-                                <label class="field">
-                                    Nama lengkap
-                                    <input type="text" name="passenger[{{ $i }}][name]"
-                                           value="{{ old('passenger.'.$i.'.name') }}" maxlength="120" required>
-                                </label>
-                                <label class="field">
-                                    Umur <span class="muted">(opsional)</span>
-                                    <input type="number" name="passenger[{{ $i }}][age]"
-                                           value="{{ old('passenger.'.$i.'.age') }}" min="1" max="120">
-                                </label>
-                                <label class="field">
-                                    Jenis kelamin <span class="muted">(opsional)</span>
-                                    <select name="passenger[{{ $i }}][gender]">
-                                        <option value="">Pilih</option>
-                                        <option value="male" @selected(old('passenger.'.$i.'.gender') === 'male')>Laki-laki</option>
-                                        <option value="female" @selected(old('passenger.'.$i.'.gender') === 'female')>Perempuan</option>
-                                    </select>
-                                </label>
-                            </div>
-                        </fieldset>
-                    @endfor
+                    @php
+                        // Restore cards after a validation error, keyed by the seat each one belonged to.
+                        $oldPassengers = collect(old('passenger', []))->filter(fn ($p) => is_array($p) && ! empty($p['seat']))->keyBy('seat');
+                    @endphp
+                    <fieldset id="passenger-list" class="passenger-list" data-js-only hidden disabled>
+                        <legend class="visually-hidden">Penumpang per kursi</legend>
+                        @foreach (array_values(array_filter((array) old('seats', []), 'is_string')) as $i => $label)
+                            @include('trips._passenger-card', ['i' => $i, 'seat' => $label, 'values' => $oldPassengers->get($label, [])])
+                        @endforeach
+                    </fieldset>
+                    <p class="muted" id="passenger-empty" data-js-only hidden>Pilih kursi di denah untuk mengisi data penumpang.</p>
+                    <template id="passenger-template">
+                        @include('trips._passenger-card', ['i' => 0, 'seat' => 'TEMPLATE', 'values' => []])
+                    </template>
+
+                    {{-- Tanpa JS: isian per urutan, dipasangkan ke kursi sesuai urutan di denah. --}}
+                    <noscript>
+                        @for ($i = 0; $i < $passengerCount; $i++)
+                            @include('trips._passenger-card', ['i' => $i, 'seat' => '', 'values' => old('passenger.'.$i, [])])
+                        @endfor
+                    </noscript>
                 </div>
 
                 <div class="card">
@@ -252,24 +269,6 @@
                     </div>
                 </div>
 
-                <div class="card">
-                    <h2>Data pemesan</h2>
-                    <p class="muted small">Kode booking dan e-tiket akan dikirim ke email ini.</p>
-                    <div class="form-grid">
-                        <label class="field">
-                            Nama pemesan
-                            <input type="text" name="contact_name" value="{{ old('contact_name', auth()->user()?->name) }}" maxlength="120" required>
-                        </label>
-                        <label class="field">
-                            Email
-                            <input type="email" name="contact_email" value="{{ old('contact_email', auth()->user()?->email) }}" maxlength="150" required>
-                        </label>
-                        <label class="field">
-                            Nomor telepon
-                            <input type="tel" name="contact_phone" value="{{ old('contact_phone', auth()->user()?->phone) }}" maxlength="30" required>
-                        </label>
-                    </div>
-                </div>
             </div>
 
             <aside class="sticky-summary">
@@ -281,7 +280,7 @@
                     <dl class="info-list">
                         <dt>Operator</dt><dd>{{ $trip->bus->operator->name }}</dd>
                         <dt>Rute</dt><dd>{{ $trip->route->origin->name }} &rarr; {{ $trip->route->destination->name }}</dd>
-                        <dt>Penumpang</dt><dd>{{ $passengerCount }} orang</dd>
+                        <dt>Penumpang</dt><dd><span id="passenger-count">{{ count((array) old('seats', [])) }}</span> orang</dd>
                     </dl>
                     <div class="summary-total">
                         <span>Total</span>
@@ -328,8 +327,74 @@
             }
         };
 
+        const passengerList = document.getElementById('passenger-list');
+        const passengerEmpty = document.getElementById('passenger-empty');
+        const passengerTemplate = document.getElementById('passenger-template');
+        const passengerCount = document.getElementById('passenger-count');
+        const contactName = document.getElementById('contact-name');
+        const contactIsPassenger = document.getElementById('contact-is-passenger');
+        const parked = new Map(); // kartu kursi yang dilepas, agar isiannya kembali saat dipilih lagi
+        let contactCard = null;
+
+        form.querySelectorAll('[data-js-only]').forEach((el) => { el.hidden = false; });
+        passengerList.disabled = false;
+
+        const applyContact = () => {
+            if (!contactIsPassenger || !contactIsPassenger.checked) return;
+            if (!contactCard || !passengerList.contains(contactCard)) {
+                contactCard = passengerList.querySelector('.passenger-card');
+            }
+            const input = contactCard?.querySelector('[data-field="name"]');
+            if (input) input.value = contactName.value;
+        };
+
+        const cardFor = (label) => {
+            const card = Array.from(passengerList.querySelectorAll('.passenger-card')).find((item) => item.dataset.seat === label)
+                || parked.get(label)
+                || passengerTemplate.content.firstElementChild.cloneNode(true);
+            parked.delete(label);
+            card.dataset.seat = label;
+            card.querySelector('[data-field="seat"]').value = label;
+            return card;
+        };
+
+        // Satu kartu per kursi terpilih, urut seperti di denah; nama field diberi nomor ulang.
+        const syncPassengers = (selected) => {
+            const labels = selected.map((box) => box.dataset.label);
+
+            passengerList.querySelectorAll('.passenger-card').forEach((card) => {
+                if (!labels.includes(card.dataset.seat)) {
+                    parked.set(card.dataset.seat, card);
+                    card.remove();
+                }
+            });
+
+            labels.forEach((label, i) => {
+                const card = cardFor(label);
+                passengerList.appendChild(card);
+                card.querySelector('[data-passenger-title]').textContent = 'Kursi ' + label + ' · Penumpang ' + (i + 1);
+                card.querySelectorAll('[data-field]').forEach((field) => {
+                    field.name = 'passenger[' + i + '][' + field.dataset.field + ']';
+                });
+            });
+
+            passengerEmpty.hidden = labels.length > 0;
+            if (passengerCount) passengerCount.textContent = labels.length;
+            applyContact();
+        };
+
+        contactIsPassenger?.addEventListener('change', applyContact);
+        contactName?.addEventListener('input', applyContact);
+        passengerList.addEventListener('input', (event) => {
+            // Nama penumpang pertama diubah manual: berhenti menyalin nama pemesan.
+            if (contactIsPassenger?.checked && contactCard && contactCard.contains(event.target) && event.target.dataset.field === 'name') {
+                contactIsPassenger.checked = false;
+            }
+        });
+
         const refresh = () => {
             const selected = checkboxes.filter((box) => box.checked);
+            syncPassengers(selected);
 
             counter.textContent = selected.length + ' dari ' + limit + ' kursi dipilih';
             list.replaceChildren();

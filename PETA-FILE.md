@@ -8,7 +8,7 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 |---|---|---|---|
 | Beranda / pencarian | `/`, `/cari` | `HomeController`, `SearchResultsController` | `home.blade.php`, `search/results.blade.php` |
 | Detail perjalanan | `/trip/{trip}` | `TripDetailController` | `trips/show.blade.php` |
-| Pilih kursi & penumpang | `/booking/{trip}` | `BookingController` | `trips/booking.blade.php` |
+| Pilih kursi & penumpang | `/booking/{trip}` | `BookingController` | `trips/booking.blade.php`, `trips/_passenger-card.blade.php` |
 | Pembayaran simulasi (+ email e-tiket) | `/pembayaran/{code}` | `PaymentController` (+ `Notifications/BookingConfirmedNotification`) | `tickets/payment.blade.php` |
 | E-tiket | `/tiket/{code}` | `TicketLookupController` | `tickets/show.blade.php` |
 | Cek tiket | `/cek-tiket` | `TicketLookupController` | `tickets/lookup.blade.php` |
@@ -55,7 +55,8 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 | `resources/views/search/results.blade.php` | Daftar hasil (label moda + kapasitas/sisa kursi) + panel filter kiri (drawer bottom-sheet di mobile) + chip filter aktif. |
 | `resources/views/routes/show.blade.php` | Halaman rute dengan jadwal bus/shuttle, kapasitas, dan tautan detail yang membawa `mode`. |
 | `resources/views/trips/show.blade.php` | Detail trip dengan badge moda, kapasitas, dan kursi tersedia. |
-| `resources/views/trips/booking.blade.php` | Denah skematis sesuai kapasitas (depan/belakang, gang, dek/baris), checkbox `seats[]` sebagai source of truth, form penumpang, titik naik/turun. |
+| `resources/views/trips/booking.blade.php` | Denah skematis sesuai kapasitas (depan/belakang, gang, dek/baris), checkbox `seats[]` sebagai source of truth, data pemesan (+ "Saya juga penumpang"), satu kartu penumpang per kursi terpilih (JS; `passenger[i][seat]` dipasangkan per label di server, fallback `<noscript>` per urutan), titik naik/turun. |
+| `resources/views/trips/_passenger-card.blade.php` | Markup satu kartu penumpang, dipakai server, `<template>` JS, dan fallback `<noscript>`. |
 | `resources/views/components/flow-stepper.blade.php` | Komponen stepper 5 langkah bersama (Cari → Detail → Kursi → Pembayaran → E-tiket), lengkap dengan `aria-current` dan state teks. |
 | `resources/views/tickets/payment.blade.php` | Metode bayar, countdown 15 menit, dan stepper langkah 4. |
 | `resources/views/tickets/show.blade.php` | E-tiket berbentuk boarding pass (rute, jam, kursi, sobekan berisi kode + QR), siap cetak; stepper langkah 5 (atau 4 bila belum lunas). |
@@ -70,7 +71,7 @@ Ringkasan cepat letak fitur dan berkas yang paling sering disentuh. Struktur Lar
 
 | Berkas | Fungsi |
 |---|---|
-| `tests/Feature/BookingFlowTest.php` | Halaman booking (denah, legenda, counter, `seats[]`), pending booking, pembayaran, konflik kursi. |
+| `tests/Feature/BookingFlowTest.php` | Halaman booking (denah, legenda, counter, `seats[]`), penumpang dipasangkan per label kursi, pending booking, pembayaran, konflik kursi. |
 | `tests/Unit/SeatMapTest.php` | Grouping dek/baris, gang, status/simbol, fallback kursi, kapasitas 40/24/14, dan rentang harga. |
 | `tests/Feature/AccountTest.php` | Daftar, masuk/keluar, redirect tamu, booking tersimpan ke `user_id` dan hanya terlihat pemiliknya. |
 | `tests/Feature/ModeFilterTest.php` | Pencarian `mode=bus` vs `mode=shuttle` beserta kapasitas yang tampil. |

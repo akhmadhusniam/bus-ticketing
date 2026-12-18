@@ -127,7 +127,7 @@ php artisan test --filter=SeatExpiryTest
 | `tests/Feature/SeatReservationTest.php` | Validasi kursi/penumpang/stop, batal, refund, selisih jumlah pembayaran. |
 | `tests/Feature/SearchValidationTest.php` | Validasi tanggal berdasarkan timezone kota asal. |
 | `tests/Feature/ExampleTest.php` | Smoke test halaman utama `/`. |
-| `tests/Feature/BookingFlowTest.php` | Alur booking → bayar → e-tiket dan konflik kursi. |
+| `tests/Feature/BookingFlowTest.php` | Alur booking → bayar → e-tiket, konflik kursi, penumpang dipasangkan per label kursi. |
 | `tests/Feature/SearchFilterTest.php` | Filter dan sorting hasil pencarian. |
 | `tests/Feature/TripDetailTest.php` | Detail trip dan halaman 404. |
 | `tests/Feature/TicketLookupTest.php` | Cek tiket dengan kode + email; tautan e-tiket hanya untuk email pemesan, pemilik akun, atau admin. |

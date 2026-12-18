@@ -87,6 +87,7 @@ class BookingController extends Controller
             'passenger.*.name'      => ['required', 'string', 'max:120'],
             'passenger.*.age'       => ['nullable', 'integer', 'min:1', 'max:120'],
             'passenger.*.gender'    => ['nullable', Rule::in(['male', 'female'])],
+            'passenger.*.seat'      => ['nullable', 'string', 'max:20'],
             'boarding_stop_id'      => ['required', 'integer', Rule::in($boardingIds)],
             'dropping_stop_id'      => ['required', 'integer', Rule::in($droppingIds)],
             'contact_name'          => ['required', 'string', 'max:120'],
@@ -123,6 +124,17 @@ class BookingController extends Controller
             $data['seats'],
         ));
         $passengers = array_values($data['passenger']);
+
+        // Form with JS labels each passenger with its seat; pair by label instead of by position.
+        $bySeat = collect($passengers)->filter(fn ($p) => ! empty($p['seat']))->keyBy('seat');
+        if ($bySeat->isNotEmpty()) {
+            if ($bySeat->count() !== count($passengers) || $bySeat->keys()->sort()->values()->all() !== collect($seatLabels)->sort()->values()->all()) {
+                return back()
+                    ->withInput()
+                    ->withErrors(['seats' => 'Data penumpang tidak cocok dengan kursi yang dipilih. Periksa kembali isian per kursi.']);
+            }
+            $passengers = array_map(fn ($label) => $bySeat[$label], $seatLabels);
+        }
 
         if (count($seatLabels) !== count($passengers)) {
             return back()
