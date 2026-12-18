@@ -19,6 +19,7 @@
             <input type="date" name="to" value="{{ $to->toDateString() }}" required>
         </label>
         <button class="btn" type="submit">Tampilkan</button>
+        <a class="btn btn-outline" href="{{ route('admin.reports.index', ['from' => $from->toDateString(), 'to' => $to->toDateString(), 'format' => 'csv']) }}" data-no-loader>Unduh CSV</a>
     </form>
 
     <div class="admin-stats">

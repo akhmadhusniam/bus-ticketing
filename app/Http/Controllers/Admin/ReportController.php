@@ -29,6 +29,10 @@ class ReportController extends Controller
         $seats = '(SELECT COUNT(*) FROM booking_passengers bp WHERE bp.booking_id = bookings.id)';
         $paid = fn () => Booking::where('bookings.status', 'paid')->whereBetween('bookings.created_at', $range);
 
+        if ($request->query('format') === 'csv') {
+            return $this->csv($paid(), $from, $to, $timezone);
+        }
+
         $totals = $paid()->selectRaw("COUNT(*) AS bookings, COALESCE(SUM(total_amount), 0) AS revenue, COALESCE(SUM($seats), 0) AS seats")->first();
 
         $byRoute = $paid()
@@ -56,5 +60,41 @@ class ReportController extends Controller
             'routes'   => $routes,
             'byDay'    => $byDay,
         ]);
+    }
+
+    private function csv($query, Carbon $from, Carbon $to, string $timezone)
+    {
+        $name = 'penjualan-'.$from->toDateString().'-sd-'.$to->toDateString().'.csv';
+
+        return response()->streamDownload(function () use ($query, $timezone) {
+            $out = fopen('php://output', 'w');
+            fwrite($out, "\xEF\xBB\xBF"); // BOM so Excel reads UTF-8 (the → arrow, accented names)
+            fputcsv($out, ['Kode', 'Tanggal (WIB)', 'Rute', 'Operator', 'Kursi', 'Total (Rp)', 'Email pemesan']);
+
+            $query->with(['trip.route.origin', 'trip.route.destination', 'trip.route.operator'])
+                ->withCount('passengers')
+                ->orderBy('bookings.created_at')
+                ->lazy()
+                ->each(function ($booking) use ($out, $timezone) {
+                    $route = $booking->trip->route;
+                    fputcsv($out, array_map([$this, 'cell'], [
+                        $booking->code,
+                        $booking->created_at->copy()->setTimezone($timezone)->format('Y-m-d H:i'),
+                        $route->origin->name.' → '.$route->destination->name,
+                        $route->operator?->name,
+                        $booking->passengers_count,
+                        $booking->total_amount,
+                        $booking->contact_email,
+                    ]));
+                });
+
+            fclose($out);
+        }, $name, ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
+    /** Spreadsheet apps run cells starting with = + - @ as formulas; customer-typed text must not. */
+    private function cell(mixed $value): mixed
+    {
+        return is_string($value) && preg_match('/^[=+\-@\t\r]/', $value) ? "'".$value : $value;
     }
 }

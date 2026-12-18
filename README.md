@@ -67,7 +67,7 @@ CACHE_STORE=file
 
 ## Panel admin
 
-Buka `/admin` dengan akun ber-role `super_admin` untuk melihat laporan penjualan (per rute dan per hari), mengelola pemesanan, jadwal, rute (termasuk titik naik/turun), armada, denah kursi, kota & terminal, operator, serta pengguna (angkat/cabut admin di `/admin/pengguna`). Admin pertama tetap diangkat lewat database:
+Buka `/admin` dengan akun ber-role `super_admin` untuk melihat laporan penjualan (per rute dan per hari, bisa diunduh CSV per booking), mengelola pemesanan, jadwal, rute (termasuk titik naik/turun), armada, denah kursi, kota & terminal, operator, serta pengguna (angkat/cabut admin di `/admin/pengguna`). Admin pertama tetap diangkat lewat database:
 
 ```powershell
 & 'C:\xampp\mysql\bin\mysql.exe' -u root bus_ticketing -e "UPDATE users SET role='super_admin' WHERE email='email@anda.com'"

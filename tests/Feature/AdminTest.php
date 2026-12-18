@@ -302,6 +302,15 @@ class AdminTest extends TestCase
         $response->assertSee($fixture['trip']->route->origin->name);
 
         $this->get(route('admin.reports.index', ['from' => $today, 'to' => '2000-01-01']))->assertSessionHasErrors('to');
+
+        $paid->update(['contact_email' => '=HYPERLINK("x")@example.com']);
+        $csv = $this->get(route('admin.reports.index', ['from' => $today, 'to' => $today, 'format' => 'csv']))
+            ->assertOk()->assertDownload('penjualan-'.$today.'-sd-'.$today.'.csv')->streamedContent();
+        $this->assertStringStartsWith("\xEF\xBB\xBFKode,", $csv);
+        $this->assertStringContainsString($paid->code.',', $csv);
+        $this->assertStringContainsString(',1,150000,', $csv);
+        $this->assertStringContainsString("'=HYPERLINK", $csv);
+        $this->assertSame((int) $after->bookings + 1, substr_count(trim($csv), "\n") + 1);
     }
 
     public function test_admin_mengangkat_dan_mencabut_admin(): void
